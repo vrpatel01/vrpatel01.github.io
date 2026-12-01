@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <span class="crumb">Dashboards / Portfolio / <b>{{ profile.name }}</b></span>
+  <span class="sp"></span>
+  <label class="var" for="role">role <span id="role">{{ profile.focus | map('lower') | join(' · ') }}</span></label>
+  <button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
+</div>
+
+<main id="main">
+  {{ c.hero(profile) }}
+  <div class="grid">
+    {{ c.stats(facts | selectattr('id', 'in', ['tests', 'adrs', 'readers', 'nodes']) | list) }}
+    {{ c.projects(projects) }}
+    {{ c.featured(featured) }}
+    {{ c.history(history, credentials, projects) }}
+    {{ c.notes(notes) }}
+    {{ c.credentials(credentials) }}
+    {{ c.stack(profile) }}
+    {{ c.contact(profile) }}
+  </div>
+</main>
+<footer>{{ profile.name }} · 2026 · numbers dated and sourced above</footer>
+{% endblock %}

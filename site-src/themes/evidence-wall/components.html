@@ -1,0 +1,44 @@
+{# Evidence wall components. Each macro renders pinned cards. data-links names the cards a string should join. #}
+{% macro hero(profile) %}
+<section class="card c-intro" id="intro" aria-labelledby="h1"><span class="pin"></span>
+  <p class="label">Case file · {{ profile.location }}</p>
+  <h1 id="h1">{{ profile.name }}</h1>
+  <p class="lead">{{ profile.role }}: {{ profile.focus_phrase }}. I build systems that say plainly what they do, then write down why I built them that way.</p>
+  <span class="note">follow the red strings →</span>
+</section>
+{% endmacro %}
+
+{% macro featured(p) %}
+<article class="card c-daka" id="c-{{ p.id }}"><span class="pin"></span>
+  <p class="label">Featured · {{ p.kind | lower }}</p>
+  <h2>{{ p.title }}</h2>
+  <p>{{ p.summary }} A person presses every button.</p>
+  <div class="stats">{% for f in facts_for(p.id) %}<div title="As of {{ f.as_of }}. Source: {{ f.source }}"><b>{{ f.value }}</b><span>{{ f.label.split(',')[0] }}</span></div>{% endfor %}</div>
+  {% if p.links %}<a href="{{ p.links[0].url | href }}" style="display:inline-block;margin-top:.9rem;font-weight:600">{{ p.links[0].label }} →</a>{% endif %}
+</article>
+{% endmacro %}
+
+{% macro notes(items) %}
+{% for n in items %}
+<article class="card c-adr" id="c-{{ n.id }}" data-links="c-{{ n.project }}"><span class="pin"></span><span class="id">{{ n.id }}</span><h3>{{ n.title }}</h3><p>{{ n.summary }}</p></article>
+{% endfor %}
+{% endmacro %}
+
+{% macro projects(items) %}
+{% for p in items %}
+<article class="card c-proj" id="c-{{ p.id }}"{% if p.related %} data-links="{% for r in p.related %}c-{{ r }}{{ ',' if not loop.last }}{% endfor %}"{% endif %}><span class="pin"></span><p class="label">{{ p.kind }}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="stat">{{ p.status | status | lower }}</span></article>
+{% endfor %}
+{% endmacro %}
+
+{% macro history(items) %}
+<article class="card c-hist" id="hist"><span class="pin"></span><p class="label">Earlier work</p>
+  <ul>{% for h in items %}<li><span>{{ h.year }}</span>{{ h.title }}{% if h.kind == 'project' and h.link %}. {{ h.summary.split('. ')[0] }}{% endif %}</li>{% endfor %}</ul></article>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<article class="card c-cred" id="cred"><span class="pin"></span><p class="label">Credentials</p><ul>{% for c in items %}<li>{{ c.short }}{% if c.note %} ({{ c.note }}){% endif %}</li>{% endfor %}</ul></article>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<article class="card c-contact" id="contact"><span class="pin"></span><h3>Say hi</h3><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a><p><a href="{{ profile.links.linkedin }}">LinkedIn</a> · <a href="{{ profile.links.github }}">GitHub</a></p></article>
+{% endmacro %}

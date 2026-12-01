@@ -1,0 +1,32 @@
+<style>
+#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
+#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary:hover{border-color:#ffb454}
+#vp-switch[open] summary{border-color:#ffb454}
+#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
+#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
+#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
+#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
+#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
+</style>
+<details id="vp-switch">
+  <summary aria-label="Change theme. Current theme: {{ theme.label }}">Theme: {{ theme.label }}</summary>
+  <nav class="vp-panel" aria-label="Themes">
+    {%- for t in themes %}
+    <a href="{{ root }}{{ t.id }}/"{% if t.id == theme.id %} aria-current="page"{% endif %}>{{ t.label }}</a>
+    {%- endfor %}
+    <div class="vp-sep" role="separator"></div>
+    <button type="button" id="vp-shuffle">Shuffle</button>
+  </nav>
+</details>
+<script>
+(function(){var K={{ site.session_key|tojson }},ME={{ theme.id|tojson }},IDS={{ theme_ids|tojson }},ROOT={{ root|tojson }},file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script>

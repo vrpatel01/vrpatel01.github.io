@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#readme">Skip to README</a>
+<header class="gh"><div class="in">
+  <div class="path">{{ c.folder() }}<a href="{{ profile.links.github }}">{{ profile.handle }}</a><span aria-hidden="true">/</span><b>portfolio</b><span class="badge">Public</span><span class="sp"></span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div>
+  <nav class="tabs" aria-label="Repository sections"><a href="#readme" aria-current="page">README</a><a href="#projects">Projects <span class="c">{{ projects | length }}</span></a><a href="#decisions">Decisions <span class="c">{{ notes | length }}</span></a><a href="#history">History</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="layout">
+<main>
+  <div class="box" aria-label="Files">
+    <div class="bh"><span class="who">{{ profile.first_name | lower }}</span><span class="msg">Add {{ featured.title }} case study and homelab status</span></div>
+    <table class="tree"><tbody>
+      <tr><td class="nm">{{ c.folder() }}<a href="#projects">projects/</a></td><td class="ds">{{ projects | map(attribute='title') | join(', ') }}</td><td class="wh">2026</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#decisions">decisions/</a></td><td class="ds">{{ notes | map(attribute='id') | join(', ') }}</td><td class="wh">2026</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#history">history/</a></td><td class="ds">Internships, research, earlier projects</td><td class="wh">2022 – 2023</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#credentials">credentials/</a></td><td class="ds">Cloud and security coursework</td><td class="wh">2020 – 2022</td></tr>
+      <tr><td class="nm">{{ c.file() }}<a href="#readme">README.md</a></td><td class="ds">Who I am and how I work</td><td class="wh">today</td></tr>
+      <tr><td class="nm">{{ c.file() }}<a href="#contact">CONTACT.md</a></td><td class="ds">Email, LinkedIn, GitHub</td><td class="wh">today</td></tr>
+    </tbody></table>
+  </div>
+
+  <article class="box readme" id="readme">
+    <div class="bh">README.md</div>
+    <div class="md">
+      {{ c.hero(profile) }}
+
+      <h2 id="projects">Projects</h2>
+      {{ c.projects(projects) }}
+      {{ c.featured(featured) }}
+
+      <h2 id="decisions">Decisions</h2>
+      {{ c.notes(notes) }}
+
+      <h2 id="history">History</h2>
+      {{ c.history(history) }}
+
+      <h2 id="credentials">Credentials</h2>
+      {{ c.credentials(credentials) }}
+
+      <h2 id="contact">Contact</h2>
+      {{ c.contact(profile) }}
+    </div>
+  </article>
+</main>
+
+<aside class="side" aria-label="About">
+  <section><h2>About</h2><p>{{ profile.focus | join(', ') }}. Writes down the decisions behind the systems built here.</p>
+    <ul class="topics">{% for s in profile.stack[:6] %}<li>{{ s | lower }}</li>{% endfor %}</ul></section>
+  <section><h2>Details</h2><ul class="l"><li><b>Location</b>{{ profile.location }}</li><li><b>Focus</b>{{ profile.focus[:2] | join(' · ') }}</li><li><b>Email</b><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a></li></ul></section>
+</aside>
+</div>
+<footer>© 2026 {{ profile.name }} · a portfolio laid out like a repository</footer>
+{% endblock %}

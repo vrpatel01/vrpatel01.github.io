@@ -1,0 +1,15 @@
+{
+  "id": "evidence-wall",
+  "label": "Evidence wall",
+  "description": "Pinned cards joined by string.",
+  "fonts_href": "https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+  "default_mode": "dark",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "in_rotation": true,
+  "weight": 1.0,
+  "inspiration": "original design, prototype j-evidence-wall",
+  "license": "original"
+}

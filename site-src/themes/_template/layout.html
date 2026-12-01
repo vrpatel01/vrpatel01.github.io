@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="bar"><strong>{{ profile.name }}</strong><button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></header>
+  <main id="main">
+    <section>{{ c.hero(profile) }}</section>
+    <section aria-labelledby="work-h"><h2 id="work-h">Work</h2>{{ c.featured(featured) }}{{ c.projects(others) }}</section>
+    <section aria-labelledby="hist-h"><h2 id="hist-h">History</h2>{{ c.history(history) }}</section>
+    <section aria-labelledby="notes-h"><h2 id="notes-h">Notes</h2>{{ c.notes(notes) }}</section>
+    <section aria-labelledby="cred-h"><h2 id="cred-h">Credentials</h2>{{ c.credentials(credentials) }}</section>
+    <section aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2>{{ c.contact(profile) }}</section>
+  </main>
+</div>
+{% endblock %}

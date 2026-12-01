@@ -1,0 +1,210 @@
+"""Tests for the data/theme static site. Run from site/:  python -m unittest discover -s tests -t .
+
+Offline and fast. Browser checks (overflow, random landing) live in scripts/check_browser.py.
+"""
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import re
+import shutil
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+import build
+
+ROOT = Path(__file__).resolve().parent.parent
+_SITE = __import__("json").loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+LIVE = (ROOT / _SITE["passthrough_from"]).resolve()
+BANNED_FILE = ROOT / _SITE["banned_file"]
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs, self.h1, self.attrs = [], 0, {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "a" and "href" in a:
+            self.hrefs.append(a["href"])
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "html":
+            self.attrs["lang"] = a.get("lang")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.attrs["canonical"] = a.get("href")
+
+
+class SiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp())
+        cls.out = cls.tmp / "dist"
+        cls.report = build.build(cls.out)
+        cls.data = build.load_data()
+        cls.themes = build.load_themes()
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    # ---- data -----------------------------------------------------------
+    def test_data_is_valid(self):
+        self.assertEqual(build.validate_data(self.data), [])
+
+    def test_missing_field_is_reported(self):
+        d = copy.deepcopy(self.data)
+        del d["projects"][0]["summary"]
+        self.assertTrue(any("summary missing" in e for e in build.validate_data(d)))
+
+    def test_fact_without_date_or_source_is_refused(self):
+        d = copy.deepcopy(self.data)
+        d["facts"][0]["as_of"] = ""
+        self.assertTrue(any("needs a date and a source" in e for e in build.validate_data(d)))
+
+    def test_facts_are_not_stale(self):
+        limit = dt.date.today() - dt.timedelta(days=120)
+        for f in self.data["facts"]:
+            self.assertGreaterEqual(dt.date.fromisoformat(f["as_of"]), limit, f"fact {f['id']} is over 120 days old: re-check it")
+
+    def test_summaries_fit_small_tiles(self):
+        for p in self.data["projects"]:
+            self.assertLessEqual(len(p["summary"]), 160, p["id"])
+
+    # ---- themes ---------------------------------------------------------
+    def test_every_theme_meets_the_contract(self):
+        for t in self.themes:
+            self.assertEqual(build.validate_theme(t), [], t["id"])
+
+    def test_missing_macro_is_caught(self):
+        t = copy.deepcopy(self.themes[0])
+        tmp = self.tmp / "badtheme"
+        shutil.copytree(t["_dir"], tmp)
+        c = tmp / "components.html"
+        c.write_text(c.read_text(encoding="utf-8").replace("macro contact(", "macro contactx("), encoding="utf-8")
+        t["_dir"] = tmp
+        self.assertTrue(any("missing macro contact()" in e for e in build.validate_theme(t)))
+
+    def test_scaffold_builds_and_stays_out_of_rotation(self):
+        themes_dir = self.tmp / "themes"
+        shutil.copytree(build.THEMES, themes_dir)
+        orig = build.THEMES
+        build.THEMES = themes_dir
+        try:
+            build.new_theme("trial-theme")
+            ts = build.load_themes()
+            t = next(x for x in ts if x["id"] == "trial-theme")
+            self.assertFalse(t["in_rotation"])
+            self.assertEqual(build.validate_theme(t), [])
+            html = build.render(self.data, ts, t, False)
+            self.assertIn("<h1>Vipul Patel</h1>", html)
+            ctx = build.context(self.data, ts, t, False)
+            self.assertNotIn("trial-theme", ctx["theme_ids"])
+        finally:
+            build.THEMES = orig
+
+    def test_fallback_must_be_in_rotation(self):
+        themes = copy.deepcopy(self.themes)
+        for t in themes:
+            if t["id"] == self.data["site"]["fallback_theme"]:
+                t["in_rotation"] = False
+        ctx = build.context(self.data, themes, themes[0], True)
+        self.assertNotIn(self.data["site"]["fallback_theme"], ctx["theme_ids"])  # build() refuses this state (checked in build)
+
+    # ---- output ---------------------------------------------------------
+    def pages(self):
+        return [self.out / "index.html"] + [self.out / t["id"] / "index.html" for t in self.themes]
+
+    def test_pages_exist(self):
+        for p in self.pages():
+            self.assertTrue(p.exists(), p)
+        self.assertTrue((self.out / ".nojekyll").exists())
+
+    def test_banned_strings_never_reach_output(self):
+        if not BANNED_FILE.exists():
+            self.skipTest(f"{BANNED_FILE.name} not present (it is deliberately never committed)")
+        banned = __import__("json").loads(BANNED_FILE.read_text(encoding="utf-8"))
+        self.assertTrue(banned, "banned list is empty")
+        for p in self.out.rglob("*.html"):
+            if "inbox-tracker" in p.parts:
+                continue
+            text = p.read_text(encoding="utf-8")
+            for s in banned:
+                self.assertNotIn(s, text, f"{s!r} found in {p.relative_to(self.out)}")
+
+    def test_each_page_is_a_complete_document(self):
+        for p in self.pages():
+            html = p.read_text(encoding="utf-8")
+            parser = Links()
+            parser.feed(html)
+            rel = p.relative_to(self.out)
+            self.assertEqual(parser.h1, 1, f"{rel}: expected exactly one h1")
+            self.assertEqual(parser.attrs.get("lang"), "en", rel)
+            self.assertEqual(parser.attrs.get("canonical"), self.data["site"]["base_url"], rel)
+            self.assertIn("<title>", html)
+            self.assertIn('class="skip"', html, f"{rel}: no skip link")
+            self.assertIn('id="vp-switch"', html, f"{rel}: no theme switcher")
+            self.assertIn('id="theme"', html, f"{rel}: no light/dark toggle")
+
+    def test_index_is_fallback_theme_with_chooser(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn("sessionStorage", html)
+        self.assertIn('name="portfolio-theme" content="%s"' % self.data["site"]["fallback_theme"], html)
+        self.assertIn("I build backend and platform systems", html)  # real content for crawlers and no-JS
+
+    def test_theme_pages_do_not_redirect(self):
+        for t in self.themes:
+            html = (self.out / t["id"] / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("location.replace", html, t["id"])
+
+    def test_rotation_weights_in_chooser(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        m = re.search(r'var T=(\[.*?\]),F=', html, re.S)
+        self.assertIsNotNone(m)
+        import json
+        T = json.loads(m.group(1))
+        self.assertEqual({x["id"] for x in T}, {t["id"] for t in self.themes if t["in_rotation"]})
+        self.assertEqual(next(x for x in T if x["id"] == "swiss")["weight"], 0.5)
+
+    def test_internal_links_resolve(self):
+        missing = []
+        for p in self.pages():
+            parser = Links()
+            parser.feed(p.read_text(encoding="utf-8"))
+            for h in parser.hrefs:
+                if re.match(r"^(https?:|mailto:|#|javascript:)", h) or h == "":
+                    continue
+                path = unquote(urlparse(h).path)
+                target = (p.parent / path).resolve()
+                if target.is_dir():
+                    target = target / "index.html"
+                if not target.exists():
+                    missing.append(f"{p.relative_to(self.out)} -> {h}")
+        if not LIVE.exists():
+            self.skipTest("live repo not present, so passthrough files (inbox-tracker, pdf) are not copied")
+        self.assertEqual(missing, [])
+
+    def test_inbox_tracker_is_byte_identical_to_live(self):
+        if not LIVE.exists():
+            self.skipTest("live repo not present")
+        for f in (LIVE / "inbox-tracker").rglob("*"):
+            if f.is_file():
+                out = self.out / "inbox-tracker" / f.relative_to(LIVE / "inbox-tracker")
+                self.assertEqual(out.read_bytes(), f.read_bytes(), out.name)
+
+    def test_no_dead_links_in_output(self):
+        for p in self.pages():
+            parser = Links()
+            parser.feed(p.read_text(encoding="utf-8"))
+            self.assertNotIn("#", parser.hrefs, f"{p.relative_to(self.out)} has a dead '#' link")
+
+    def test_placeholder_links_are_counted(self):
+        self.assertEqual(self.report["placeholder_links"], sum(1 for p in self.data["projects"] for l in p["links"] if not l["url"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

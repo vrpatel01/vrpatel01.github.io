@@ -1,0 +1,15 @@
+{
+  "id": "editorial",
+  "label": "Editorial",
+  "description": "Warm paper, serif headlines, magazine feature.",
+  "fonts_href": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap",
+  "default_mode": "light",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "in_rotation": true,
+  "weight": 1.0,
+  "inspiration": "original design, prototype a-editorial",
+  "license": "original"
+}

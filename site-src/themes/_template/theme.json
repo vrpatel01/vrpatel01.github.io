@@ -1,0 +1,12 @@
+{
+  "id": "template",
+  "label": "Template",
+  "description": "Starting point for a new theme. Plain, readable, every component present.",
+  "fonts_href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap",
+  "default_mode": "light",
+  "modes": ["light", "dark"],
+  "in_rotation": false,
+  "weight": 1.0,
+  "inspiration": "WRITE WHERE THIS DESIGN CAME FROM (URL or description). Rebuild in your own markup; do not copy code or assets unless the licence allows it.",
+  "license": "original"
+}

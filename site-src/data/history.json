@@ -1,0 +1,66 @@
+[
+  {
+    "id": "3fa",
+    "year": "2023",
+    "period": "2023",
+    "kind": "project",
+    "approx": true,
+    "start": "2022-01",
+    "end": "2023-12",
+    "title": "Three-factor authentication system",
+    "summary": "A web service that adds an image-grid graphical password as a third login factor. Published in IJSER.",
+    "incident": "Passwords alone were not enough for login",
+    "incident_detail": "Two-factor methods for the second step can be bypassed, and graphical passwords are easier to remember over time.",
+    "resolved": "Shipped a web service that adds an image-grid graphical password as a third login factor, and published the method in IJSER.",
+    "link": {
+      "label": "Paper",
+      "url": "pdf/research paper 2.pdf"
+    },
+    "research_note": "Two papers, one in IJSER."
+  },
+  {
+    "id": "aplus",
+    "year": "2023",
+    "period": "Jan - Mar 2023",
+    "kind": "internship",
+    "approx": false,
+    "start": "2023-01",
+    "end": "2023-03",
+    "title": "Python intern, A Plus Topper",
+    "summary": "Extended existing Django applications with new features.",
+    "incident": "Django apps needed new features",
+    "resolved": "Extended existing Django applications as a Python intern at A Plus Topper (Jan to Mar 2023).",
+    "link": null
+  },
+  {
+    "id": "dairy",
+    "year": "2022",
+    "period": "2022",
+    "kind": "project",
+    "approx": true,
+    "start": "2022-01",
+    "end": "2023-12",
+    "title": "Smart Dairy",
+    "summary": "Automated feeding and temperature control for a dairy farm, with a web client for remote monitoring.",
+    "incident": "A dairy farm needed hands-free feeding and temperature control",
+    "resolved": "Built Smart Dairy with a web client for remote monitoring.",
+    "link": {
+      "label": "GitHub",
+      "url": "https://github.com/vrpatel01/Smart_Dary"
+    }
+  },
+  {
+    "id": "rfm",
+    "year": "2022",
+    "period": "Jun - Jul 2022",
+    "kind": "internship",
+    "approx": false,
+    "start": "2022-06",
+    "end": "2022-07",
+    "title": "Python developer intern, RFM Marketers",
+    "summary": "Worked on existing Django apps, maintained the repository and merged development into production.",
+    "incident": "Production lagged behind development",
+    "resolved": "As a Python developer intern at RFM Marketers, maintained the repository and merged development into production (Jun to Jul 2022).",
+    "link": null
+  }
+]

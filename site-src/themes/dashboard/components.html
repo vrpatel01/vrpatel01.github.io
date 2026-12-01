@@ -1,0 +1,78 @@
+{# Dashboard components. Each macro renders one or more panels. #}
+{% macro hero(profile) %}
+<div class="title">
+  <h1>{{ profile.name }}</h1>
+  <p class="sub">{{ profile.role }}. {{ profile.focus | join(', ') }}. {{ profile.location }}.</p>
+</div>
+{% endmacro %}
+
+{# stats: panels for chosen facts, coloured in turn #}
+{% macro stats(items) %}
+{% for f in items %}
+{% set col = ['g','o','b','y'][loop.index0 % 4] %}
+<section class="panel stat {{ col }} s3" aria-labelledby="st{{ loop.index }}" title="Source: {{ f.source }}"><div class="ph"><h2 id="st{{ loop.index }}">{% set t = f.label.split(',')[0] %}{{ t[0] | upper }}{{ t[1:] }}</h2><small>{{ f.project }}</small></div><div class="pb"><div class="v">{{ f.value }}</div><div class="l">{{ f.detail }}</div><div class="src">as of {{ f.as_of }}</div></div></section>
+{% endfor %}
+{% endmacro %}
+
+{# featured: the guardrails panel of the featured project #}
+{% macro featured(p) %}
+<section class="panel s4" aria-labelledby="g-h"><div class="ph"><h2 id="g-h">Guardrails built into {{ p.title }}</h2><small>by design</small></div>
+  <div class="pb"><ul class="plain">
+    {% for g in p.guardrails %}<li class="rule"><span class="id">{{ g.id }}</span><div><b>{{ g.title }}</b><span>{{ g.text }}</span></div></li>{% endfor %}
+  </ul></div></section>
+{% endmacro %}
+
+{% macro projects(items) %}
+<section class="panel s8" aria-labelledby="pr-h"><div class="ph"><h2 id="pr-h">Projects</h2><small>{{ items | length }} rows</small></div>
+  <div class="pb" style="padding:0"><table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="hide-s">What it does</th></tr></thead>
+    <tbody>
+      {% for p in items %}
+      <tr><td class="n">{% if p.links %}<a href="{{ p.links[0].url | href }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td><span class="pill {{ 'ok' if p.status == 'active' else 'wip' }}">{{ p.status | status | lower }}</span></td><td class="hide-s">{{ p.summary }}</td></tr>
+      {% endfor %}
+    </tbody></table></div></section>
+{% endmacro %}
+
+{# history: a state timeline drawn from the dates in the data. 120px per year, origin 2020. #}
+{% macro history(items, creds=[], projs=[]) %}
+{% macro xpos(s) %}{{ (120 * ((s[:4] | int) - 2020 + ((s[5:7] | int) - 1) / 12)) | round(1) }}{% endmacro %}
+<section class="panel s12" aria-labelledby="tl-h"><div class="ph"><h2 id="tl-h">Career timeline</h2><small>2020 – 2026</small></div>
+  <div class="pb">
+    <svg class="tl" viewBox="0 0 960 190" role="img" aria-label="Timeline of certificates, internships and projects from 2020 to 2026. Dashed bars have approximate dates.">
+      <text class="lab" x="0" y="48">Courses</text><text class="lab" x="0" y="88">Internships</text><text class="lab" x="0" y="128">Projects</text>
+      <g transform="translate(90 0)">
+        <g class="grid">{% for y in range(7) %}<line x1="{{ y * 120 }}" y1="20" x2="{{ y * 120 }}" y2="150"/>{% endfor %}</g>
+        {% for y in range(7) %}<text x="{{ y * 120 }}" y="172" text-anchor="middle">{{ 2020 + y }}</text>{% endfor %}
+        {% for c in creds %}<rect class="b1" x="{{ xpos(c.date) }}" y="36" width="10" height="16" rx="2"><title>{{ c.title }}, {{ c.date_label }}</title></rect>{% endfor %}
+        {% for h in items if h.kind == 'internship' %}{% set x0 = xpos(h.start) | float %}{% set x1 = xpos(h.end) | float %}<rect class="b2" x="{{ x0 }}" y="76" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2"><title>{{ h.title }}, {{ h.period }}</title></rect>{% endfor %}
+        {% for h in items if h.kind == 'project' %}{% set x0 = xpos(h.start) | float %}{% set x1 = xpos(h.end) | float %}<rect x="{{ x0 }}" y="116" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill="none" stroke="var(--orange)" stroke-dasharray="4 3"><title>{{ h.title }}, dates approximate</title></rect>{% endfor %}
+        {% for p in projs if p.start is defined %}{% set x0 = xpos(p.start) | float %}{% set x1 = xpos(p.end) | float %}<rect class="b3" x="{{ x0 }}" y="116" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill-opacity=".75"><title>{{ p.title }}, from {{ p.start }}</title></rect>{% endfor %}
+      </g>
+    </svg>
+    <div class="legend"><span><i style="background:var(--blue)"></i>courses and certificates</span><span><i style="background:var(--green)"></i>internships</span><span><i style="background:var(--orange)"></i>projects (dashed: earlier projects with approximate dates)</span></div>
+  </div></section>
+{% endmacro %}
+
+{% macro notes(items) %}
+<section class="panel s6" aria-labelledby="dc-h"><div class="ph"><h2 id="dc-h">Decisions</h2><small>ADR log</small></div>
+  <div class="pb"><ul class="plain">
+    {% for n in items %}<li class="rule"><span class="id">{{ n.id }}</span><div><b>{{ n.title }}</b><span>{{ n.summary }}</span></div></li>{% endfor %}
+  </ul></div></section>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<section class="panel s3" aria-labelledby="cr-h"><div class="ph"><h2 id="cr-h">Credentials</h2><small>{{ items | length }}</small></div>
+  <div class="pb"><ul class="plain">
+    {% for c in items %}<li class="rule"><span class="id">{{ c.date[:4] }}</span><div><b>{{ c.short }}</b>{% if c.note %}<span>{{ c.note }}</span>{% endif %}</div></li>{% endfor %}
+  </ul></div></section>
+{% endmacro %}
+
+{% macro stack(profile) %}
+<section class="panel s3" aria-labelledby="sk-h"><div class="ph"><h2 id="sk-h">Stack</h2><small>tags</small></div>
+  <div class="pb"><ul class="chips">{% for s in profile.stack %}<li>{{ s }}</li>{% endfor %}</ul></div></section>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<section class="panel s12" aria-labelledby="ct-h"><div class="ph"><h2 id="ct-h">Contact</h2><small>open</small></div>
+  <div class="pb"><dl class="kv"><dt>email</dt><dd><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a></dd><dt>linkedin</dt><dd><a href="{{ profile.links.linkedin }}">{{ profile.links.linkedin.rstrip('/').split('/')[-1] }}</a></dd><dt>github</dt><dd><a href="{{ profile.links.github }}">{{ profile.handle }}</a></dd></dl></div></section>
+{% endmacro %}

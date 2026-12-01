@@ -1,0 +1,146 @@
+[
+  {
+    "id": "daka",
+    "title": "DAKA",
+    "full_title": "DAKA, a job-search assistant that stops at Submit",
+    "featured": true,
+    "status": "active",
+    "kind": "Case study",
+    "year": "2026",
+    "summary": "A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.",
+    "body": [
+      "Finds roles across about twenty job-board formats, tracks the people who can refer me, and prepares an answer sheet that never invents an answer. A person presses every button.",
+      "Resume claims are checked against a source file, and posting text is treated as data, never instructions."
+    ],
+    "case_study": {
+      "problem": "Job hunting is a pipeline problem: hundreds of postings, dozens of contacts, follow-ups that quietly lapse. Tools that automate it end up sending things you never reviewed.",
+      "built": "A local CRM and portal with a ranked \"do next\" queue, role discovery across about twenty job-board formats, and resume tooling that checks every claim against a source file.",
+      "principle": "Automation proposes; the person decides. Every submit and every accepted suggestion is a human choice.",
+      "pride_title": "Decision I'm proudest of",
+      "pride": "Treating job-posting text as data, never instructions. Some postings carry text aimed at AI readers; the system flags it and never obeys it.",
+      "stack_title": "Stack",
+      "stack": "Python, SQLite, a stdlib web portal, headless-browser tests, an architecture test that fails the build when module boundaries are crossed."
+    },
+    "guardrails": [
+      {
+        "id": "G-01",
+        "title": "Stops at Submit",
+        "text": "A person presses every button."
+      },
+      {
+        "id": "G-02",
+        "title": "Send guard",
+        "text": "Daily caps and a halt switch only I can clear."
+      },
+      {
+        "id": "G-03",
+        "title": "Posting text is data",
+        "text": "Never obeyed, even when it addresses an AI."
+      },
+      {
+        "id": "G-04",
+        "title": "Claims checked",
+        "text": "Resume bullets trace to a source file."
+      }
+    ],
+    "features": [
+      "Role discovery across about twenty job-board formats",
+      "Resume truthfulness checks against a source file",
+      "Send guard and halt switch that only I can clear"
+    ],
+    "tags": [
+      "Python",
+      "SQLite",
+      "Architecture tests",
+      "Local-first"
+    ],
+    "links": [
+      {
+        "label": "Case study",
+        "url": null
+      },
+      {
+        "label": "Architecture",
+        "url": null
+      },
+      {
+        "label": "ADRs",
+        "url": null
+      }
+    ],
+    "start": "2026-06",
+    "end": "2026-11",
+    "related": []
+  },
+  {
+    "id": "homelab",
+    "title": "Kubernetes homelab",
+    "featured": false,
+    "status": "in_progress",
+    "kind": "Infrastructure",
+    "year": "2026",
+    "summary": "3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.",
+    "body": [
+      "Three-node k3d cluster on WSL2 with Traefik ingress, kube-prometheus-stack, a custom Grafana dashboard and an alert rule. GitOps with Argo CD is next."
+    ],
+    "tags": [
+      "k3d",
+      "Helm",
+      "Prometheus",
+      "Grafana"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/vrpatel01/homelab"
+      }
+    ],
+    "start": "2026-07",
+    "end": "2026-11",
+    "related": [
+      "portala"
+    ]
+  },
+  {
+    "id": "inbox-tracker",
+    "title": "Inbox Tracker",
+    "featured": false,
+    "status": "active",
+    "kind": "Tool",
+    "year": "2026",
+    "summary": "Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.",
+    "body": [
+      "A read-only Gmail tracker for bills, subscriptions and application updates. It cannot send, label or delete, and the data stays on my own machine."
+    ],
+    "tags": [
+      "Python",
+      "Gmail API (read-only)",
+      "Privacy by design"
+    ],
+    "links": [
+      {
+        "label": "Privacy policy",
+        "url": "inbox-tracker/privacy.html"
+      }
+    ],
+    "related": []
+  },
+  {
+    "id": "portala",
+    "title": "Portala",
+    "featured": false,
+    "status": "in_progress",
+    "kind": "Platform",
+    "year": "2026",
+    "summary": "Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.",
+    "body": [
+      "A zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end."
+    ],
+    "tags": [
+      "Kubernetes",
+      "Zero trust"
+    ],
+    "links": [],
+    "related": []
+  }
+]

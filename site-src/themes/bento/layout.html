@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#grid">Skip to content</a>
+<div class="top"><span class="mark"><i></i>{{ profile.handle }}</span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">dark / light</button></div>
+
+<main class="grid" id="grid">
+  {{ c.hero(profile) }}
+  {{ c.featured(featured) }}
+  {{ c.stat(facts_for(featured.id)[0]) }}
+  {{ c.projects(others) }}
+  {{ c.history(history) }}
+  {{ c.credentials(credentials) }}
+  {{ c.now(profile) }}
+  {{ c.notes(notes) }}
+  {{ c.contact(profile) }}
+</main>
+<footer>© 2026 {{ profile.name }}</footer>
+{% endblock %}

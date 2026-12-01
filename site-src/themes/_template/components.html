@@ -1,0 +1,35 @@
+{# NOTE: macros named like context data (projects, history, notes, credentials, featured) shadow that data inside this file; pass data in as macro arguments.
+   Required macros: hero, featured, projects, history, notes, credentials, contact.
+   Add extra macros freely; layout.html decides what to call and in what order.
+   Data you can use: profile, featured, others, projects, facts_for(id), history, notes, credentials.
+   Link data: use {{ url | href }} so site-relative links work from every theme folder. #}
+{% macro hero(profile) %}
+<h1>{{ profile.name }}</h1>
+<p>{{ profile.lead }}</p>
+{% endmacro %}
+
+{% macro featured(p) %}
+<h3>{{ p.title }}</h3>
+<p>{{ p.summary }}</p>
+<ul class="plain">{% for f in facts_for(p.id) %}<li><strong>{{ f.value }}</strong> {{ f.label }} <span class="muted">(as of {{ f.as_of }})</span></li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro projects(items) %}
+<ul class="plain">{% for p in items %}<li><strong>{{ p.title }}</strong> <span class="muted">{{ p.status | status }}</span><br>{{ p.summary }}</li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro history(items) %}
+<ul class="plain">{% for h in items %}<li><strong>{{ h.title }}</strong> <span class="muted">{{ h.period }}</span><br>{{ h.summary }}</li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro notes(items) %}
+<ul class="plain">{% for n in items %}<li><strong>{{ n.id }}</strong> {{ n.title }}<br>{{ n.summary }}</li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<ul class="plain">{% for c in items %}<li>{{ c.title }}{% if c.note %} ({{ c.note }}){% endif %} <span class="muted">{{ c.date_label }}</span></li>{% endfor %}</ul>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<p><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a> · <a href="{{ profile.links.linkedin }}">LinkedIn</a> · <a href="{{ profile.links.github }}">GitHub</a></p>
+{% endmacro %}

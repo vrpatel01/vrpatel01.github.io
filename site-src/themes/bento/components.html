@@ -1,0 +1,92 @@
+{# Bento components. Every component renders one or more grid tiles. #}
+{% macro hero(profile) %}
+{% set tw = profile.tagline.split(' ') %}
+<section class="tile intro" aria-labelledby="h1">
+  <div>
+    <p class="k"><span>{{ profile.location }}</span><span>{{ profile.role }}</span></p>
+    <h1 id="h1">{{ profile.name }}<br><span>{{ tw[:2] | join(' ') }}</span><br>{{ tw[2:] | join(' ') }}</h1>
+    <p class="sub">{{ profile.role }} across {{ profile.focus_phrase }}. I write down the decisions, and add the tests that keep them true.</p>
+  </div>
+  <div class="badges">
+    {% for f in profile.focus %}<span class="badge on">{{ f }}</span>{% endfor %}
+    {% for s in profile.stack[:4] %}<span class="badge">{{ s }}</span>{% endfor %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro featured(p) %}
+<{{ 'a' if p.links else 'div' }} class="tile daka"{% if p.links %} href="{{ p.links[0].url | href }}"{% endif %} aria-labelledby="dk">
+  <p class="k"><span>Featured · {{ p.kind | lower }}</span>{% if p.links %}<span class="go">Read →</span>{% endif %}</p>
+  <h2 id="dk">{{ p.full_title }}</h2>
+  <p>{{ p.case_study.principle }}</p>
+  <svg class="flow" viewBox="0 0 520 120" role="img" aria-label="Pipeline: Find, Reach, Prepare. A dashed line marks the human decision boundary before send and submit.">
+    <rect class="box" x="4" y="30" width="96" height="44" rx="8"/><text x="52" y="57" text-anchor="middle">Find</text>
+    <path class="arr" d="M100 52h34"/>
+    <rect class="box" x="134" y="30" width="96" height="44" rx="8"/><text x="182" y="57" text-anchor="middle">Reach</text>
+    <path class="arr" d="M230 52h34"/>
+    <rect class="box" x="264" y="30" width="96" height="44" rx="8"/><text x="312" y="57" text-anchor="middle">Prepare</text>
+    <line class="guard" x1="387" y1="10" x2="387" y2="104"/>
+    <text class="gl" x="387" y="118" text-anchor="middle" style="fill:var(--accent)">you decide</text>
+    <path class="arr" d="M360 52h54"/>
+    <rect class="hi" x="414" y="30" width="102" height="44" rx="8"/><text class="hit" x="465" y="57" text-anchor="middle">Send / Submit</text>
+  </svg>
+</{{ 'a' if p.links else 'div' }}>
+{% endmacro %}
+
+{% macro stat(f) %}
+<section class="tile stats" aria-label="{{ f.label }}">
+  <p class="k"><span>Tests</span></p>
+  <div class="big">{{ f.value.rstrip('+') }}{% if f.value.endswith('+') %}<small>+</small>{% endif %}</div>
+  <p>{{ f.label }}, as of {{ f.as_of }}.</p>
+</section>
+{% endmacro %}
+
+{% macro projects(items) %}
+{% for p in items %}
+<{{ 'a' if p.links else 'div' }} class="tile p-{{ p.id }}"{% if p.links %} href="{{ p.links[0].url | href }}"{% endif %}><p class="k"><span>{{ p.kind }}</span>{% if p.links %}<span class="go">↗</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="status">{{ p.status | status | lower }}</span></{{ 'a' if p.links else 'div' }}>
+{% endfor %}
+{% endmacro %}
+
+{% macro history(items) %}
+<section class="tile early" aria-labelledby="eh">
+  <p class="k"><span id="eh">Earlier work</span><span>2022 – 2023</span></p>
+  <ul>
+    {% for h in items %}<li>{{ h.title }}<span>{{ h.period }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% for h in items if h.research_note is defined %}
+<{{ 'a' if h.link else 'div' }} class="tile research"{% if h.link %} href="{{ h.link.url | href }}"{% endif %}><p class="k"><span>Research</span>{% if h.link %}<span class="go">↗</span>{% endif %}</p><h3>{{ h.title }} with image-grid graphical passwords</h3><p>{{ h.research_note }}</p></{{ 'a' if h.link else 'div' }}>
+{% endfor %}
+{% endmacro %}
+
+{% macro notes(items) %}
+<section class="tile principle" aria-labelledby="ph">
+  <p class="k"><span id="ph">How I work</span></p>
+  <h3>{{ profile.principle.title }}</h3>
+  <p>{{ profile.principle.text.rstrip('.') }} ({{ items | map(attribute='id') | join(', ') }}).</p>
+</section>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<section class="tile cred" aria-labelledby="ch">
+  <p class="k"><span id="ch">Credentials</span></p>
+  <ul>
+    {% for c in items[:3] %}<li>{{ c.short }}{% if c.note %} · {{ c.note }}{% endif %}<span>{{ c.date[:4] }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{% macro now(profile) %}
+<section class="tile now" aria-labelledby="nh">
+  <p class="k"><span id="nh">Now</span></p>
+  <h3>{{ profile.now.title }}</h3>
+  <p>{{ profile.now.text }}</p>
+</section>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<section class="tile contact" aria-labelledby="ct">
+  <div><p class="k"><span>Contact</span></p><h2 id="ct">Let's talk about your systems.</h2></div>
+  <div class="row"><a class="btn p" href="mailto:{{ profile.links.email }}">Email me</a><a class="btn" href="{{ profile.links.linkedin }}">LinkedIn</a><a class="btn" href="{{ profile.links.github }}">GitHub</a></div>
+</section>
+{% endmacro %}

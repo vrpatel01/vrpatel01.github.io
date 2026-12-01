@@ -1,0 +1,61 @@
+{# Swiss components. #}
+{% macro hero(profile) %}
+<section class="hero" aria-labelledby="name">
+  <div class="meta"><span>{{ profile.role }}</span><span>{{ profile.focus | join(' · ') | upper }}</span><span>{{ profile.location }}</span></div>
+  <h1 id="name">{{ profile.first_name }}<br><span>{{ profile.last_name }}</span></h1>
+  <div class="row">
+    <p>I build systems that say what they do, then write the tests and decision records that keep them honest.</p>
+    <div class="r">Currently<br>{{ profile.currently | join('<br>' | safe) }}</div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro featured(p) %}
+<article class="proj big">
+  <div class="l"><span class="yr">{{ p.kind }} · {{ p.year }}</span><h3>{{ p.title }}</h3></div>
+  <div class="r">
+    <p>{{ p.summary }} A person presses every button.</p>
+    <ul class="tags">{% for t in p.tags[:3] %}<li class="tag">{{ t }}</li>{% endfor %}<li class="st">{{ p.status | status }}</li></ul>
+    <div class="nums">
+      {% for f in facts_for(p.id) %}<div title="As of {{ f.as_of }}. Source: {{ f.source }}"><b>{{ f.value }}</b><span>{{ f.label.split(',')[0] }}</span></div>{% endfor %}
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro projects(items) %}
+{% for p in items %}
+<article class="proj"><div class="l"><span class="yr">{{ p.kind }} · {{ p.year }}</span><h3>{{ p.title }}</h3></div><div class="r"><p>{{ p.summary }}</p><ul class="tags">{% for t in p.tags[:2] %}<li class="tag">{{ t }}</li>{% endfor %}<li class="st">{{ p.status | status }}</li></ul></div></article>
+{% endfor %}
+{% endmacro %}
+
+{% macro history(items) %}
+<ul class="list">
+  {% for h in items %}
+  <li><span class="d">{{ h.period }}</span><div><b>{{ h.title }}</b><span class="n">{{ h.summary }}</span></div>{% if h.link %}<a href="{{ h.link.url | href }}">{{ h.link.label }} ↗</a>{% elif h.kind == 'internship' %}<span class="tag">Internship</span>{% else %}<span></span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro notes(items) %}
+<ul class="list">
+  {% for n in items %}
+  <li><span class="d">{{ n.id }}</span><div><b>{{ n.title }}</b><span class="n">{{ n.summary }}</span></div>{% if n.link %}<a href="{{ n.link | href }}">Read ↗</a>{% else %}<span></span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<ul class="list">
+  {% for c in items %}
+  <li><span class="d">{{ c.date_label }}</span><div><b>{{ c.title }}</b><span class="n">{{ c.issuer }}{% if c.note %} · {{ c.note }}{% endif %}</span></div><span></span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<section class="contact" id="contact" aria-labelledby="c-h">
+  <h2 id="c-h">Let's build something checkable.</h2>
+  <a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a>
+</section>
+{% endmacro %}

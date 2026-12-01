@@ -1,0 +1,84 @@
+{# Editorial components. Contract: hero, featured, projects, history, notes, credentials, contact. #}
+{% macro hero(profile) %}
+<div class="hero">
+  <h1>{{ profile.headline_lead }}<em>{{ profile.headline_em }}</em></h1>
+  <p class="lead">{{ profile.lead }}</p>
+  <dl class="facts">
+    <div><dt>Focus</dt><dd>{{ profile.focus | join(' · ') }}</dd></div>
+    <div><dt>Based in</dt><dd>{{ profile.location }}</dd></div>
+    <div><dt>Currently</dt><dd>{{ profile.currently_line }}</dd></div>
+  </dl>
+</div>
+{% endmacro %}
+
+{% macro featured(p) %}
+{% set cs = p.case_study %}
+<article class="feature">
+  <div class="num" aria-hidden="true">01</div>
+  <div class="body">
+    <p class="eyebrow">{{ p.kind }}</p>
+    <h3>{{ p.title }}</h3>
+    <p class="standfirst">{{ p.summary }}</p>
+    <div class="two">
+      <div><h4>The problem</h4><p>{{ cs.problem }}</p></div>
+      <div><h4>What I built</h4><p>{{ cs.built }}</p></div>
+    </div>
+    <blockquote>{{ cs.principle }}</blockquote>
+    <div class="stats" role="list">
+      {% for f in facts_for(p.id) %}
+      <div role="listitem" title="As of {{ f.as_of }}. Source: {{ f.source }}"><b>{{ f.value }}</b><span>{{ f.label }}</span></div>
+      {% endfor %}
+    </div>
+    <div class="two">
+      <div><h4>{{ cs.pride_title }}</h4><p>{{ cs.pride }}</p></div>
+      <div><h4>{{ cs.stack_title }}</h4><p>{{ cs.stack }}</p></div>
+    </div>
+    <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% for l in p.links[:2] %}<a class="btn{{ ' ghost' if not loop.first }}" href="{{ l.url | href }}">{{ l.label }}</a>{% endfor %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro projects(items) %}
+<ul class="rows">
+  {% for p in items %}
+  <li><span class="when">{{ p.year }}</span><div><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div><span class="st live">{{ p.status | status }}</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro history(items) %}
+<ul class="rows">
+  {% for h in items %}
+  <li><span class="when">{{ h.year }}</span><div><h3>{{ h.title }}</h3><p>{{ h.summary }}</p></div>{% if h.link %}<a href="{{ h.link.url | href }}">{{ h.link.label }} ↗</a>{% elif h.kind == 'internship' %}<span class="st">Internship</span>{% else %}<span></span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro notes(items) %}
+<ul class="rows adr">
+  {% for n in items %}
+  <li><span class="when">{{ n.id }}</span><div><h3>{{ n.title }}</h3><p>{{ n.summary }}</p></div></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<p class="eyebrow" style="margin-bottom:.75rem">Credentials</p>
+<ul class="cert">
+  {% for c in items %}
+  <li>{{ c.title }}{% if c.note %} ({{ c.note }}){% endif %}<span>{{ c.date_label }}</span></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<div class="contact" id="contact">
+  <div class="wrap" style="padding-top:clamp(3rem,7vw,5.5rem);padding-bottom:1rem">
+    <p class="eyebrow">Contact</p>
+    <h2>Have a systems problem worth solving?</h2>
+    <a class="mail" href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a>
+    <footer><span>© 2026 {{ profile.name }}</span><span><a href="{{ profile.links.linkedin }}">LinkedIn</a> · <a href="{{ profile.links.github }}">GitHub</a></span></footer>
+  </div>
+</div>
+{% endmacro %}

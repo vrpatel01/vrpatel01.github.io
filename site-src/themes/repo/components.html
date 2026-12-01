@@ -1,0 +1,49 @@
+{# Repo components. These fill the README body; layout.html owns the header, file tree and sidebar. #}
+{% macro hero(profile) %}
+<h1>{{ profile.name }}</h1>
+<p>{{ profile.role }}: {{ profile.focus_phrase }}. {{ profile.pitch }}</p>
+<blockquote>Currently building {% for c in profile.currently %}<strong>{{ c }}</strong>{{ ' and a ' if loop.first and not loop.last }}{% endfor %}. Based in {{ profile.location }}.</blockquote>
+{% endmacro %}
+
+{% macro featured(p) %}
+<h3>{{ p.title }} in numbers <code>as of {{ facts_for(p.id)[0].as_of }}</code></h3>
+<ul>
+  {% for f in facts_for(p.id) %}<li title="Source: {{ f.source }}">{{ f.value }} {{ f.label }}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro projects(items) %}
+<table>
+  <thead><tr><th>Project</th><th>What it is</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for p in items %}
+    <tr><td>{% if p.links %}<a href="{{ p.links[0].url | href }}">{{ p.id }}</a>{% else %}{{ p.id }}{% endif %}</td><td>{{ p.summary }}</td><td><span class="st {{ 'ok' if p.status == 'active' else 'wip' }}">{{ p.status | status | lower }}</span></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro history(items) %}
+<ul>
+  {% for h in items %}<li><strong>{{ h.year }}</strong> · {{ h.title }}. {{ h.summary }}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro notes(items) %}
+<ul>
+  {% for n in items %}<li><code>{{ n.id }}</code> <strong>{{ n.title }}.</strong> {{ n.summary }}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro credentials(items) %}
+<ul>
+  {% for c in items %}<li><strong>{{ c.date_label }}</strong> · {{ c.title }}{% if c.note %} ({{ c.note }}){% endif %}</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro contact(profile) %}
+<p><a href="mailto:{{ profile.links.email }}">{{ profile.links.email }}</a> · <a href="{{ profile.links.linkedin }}">LinkedIn</a> · <a href="{{ profile.links.github }}">GitHub</a></p>
+{% endmacro %}
+
+{% macro folder() %}<svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg>{% endmacro %}
+{% macro file() %}<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25z"/></svg>{% endmacro %}

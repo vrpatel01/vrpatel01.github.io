@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme.default_mode }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if is_index %}
+<script>{{ chooser_js|safe }}</script>
+{%- endif %}
+<title>{{ profile.name }} · {{ site.title_suffix }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="portfolio-theme" content="{{ theme.id }}">
+<link rel="canonical" href="{{ site.base_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ theme.fonts_href }}" rel="stylesheet">
+<style>
+{{ css|safe }}
+</style>
+{%- block head %}{% endblock %}
+</head>
+<body>
+{%- block body %}{% endblock %}
+{% include "switcher.html" %}
+<script>
+(function(){var r=document.documentElement,k='pt-mode-{{ theme.id }}',b=document.getElementById('theme');
+try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
+if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+</script>
+{%- block scripts %}{% endblock %}
+</body>
+</html>

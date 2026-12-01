@@ -1,0 +1,15 @@
+{
+  "id": "repo",
+  "label": "Repo",
+  "description": "Laid out like a source repository.",
+  "fonts_href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+  "default_mode": "dark",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "in_rotation": true,
+  "weight": 1.0,
+  "inspiration": "original design, prototype i-repo",
+  "license": "original"
+}

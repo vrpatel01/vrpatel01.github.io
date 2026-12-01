@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ADR-007",
+    "title": "Typed answers never press keys",
+    "summary": "A newline in typed text acted as Enter and submitted a form. Found by a browser test, fixed, asserted.",
+    "detail": "A real-browser test showed a newline in typed text acted as Enter and submitted a form. Fixed, asserted by test, and job postings are now read as data and never obeyed.",
+    "link": null,
+    "project": "daka"
+  },
+  {
+    "id": "ADR-008",
+    "title": "Say \"not enough yet\" until it is true",
+    "summary": "No success rate is shown below five decided applications. Small samples are not findings.",
+    "detail": "No success rate is shown below five decided applications, and no channel is called better below twenty. Small samples are not findings.",
+    "link": null,
+    "project": "daka"
+  },
+  {
+    "id": "ADR-001",
+    "title": "Structure by funnel stage",
+    "summary": "Module boundaries live in config and a test fails the build when they are crossed.",
+    "detail": "Organise by funnel stage on a stable core. Module boundaries live in a config file and a test fails the build when they are crossed, so the structure cannot quietly drift.",
+    "link": null,
+    "project": "daka"
+  }
+]

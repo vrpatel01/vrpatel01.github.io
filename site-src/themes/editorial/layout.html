@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#work">Skip to work</a>
+<div class="wrap">
+  <header class="mast">
+    <a class="brand" href="{{ root or './' }}">{{ profile.name }}</a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a><a href="#earlier">Earlier</a><a href="#notes">Notes</a><a class="keep" href="#contact">Contact</a>
+      <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode">Light / Dark</button>
+    </nav>
+  </header>
+
+  <main>
+    {{ c.hero(profile) }}
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="eyebrow">2025 – now</span></div>
+      {{ c.featured(featured) }}
+    </section>
+
+    <section aria-labelledby="more-h">
+      <div class="sec-head"><h2 id="more-h">More builds</h2><span class="eyebrow">Infrastructure &amp; tooling</span></div>
+      {{ c.projects(others) }}
+    </section>
+
+    <section id="earlier" aria-labelledby="earlier-h">
+      <div class="sec-head"><h2 id="earlier-h">Earlier work</h2><span class="eyebrow">2022 – 2023</span></div>
+      {{ c.history(history) }}
+    </section>
+
+    <section id="notes" aria-labelledby="notes-h">
+      <div class="sec-head"><h2 id="notes-h">Engineering notes</h2><span class="eyebrow">How I decide</span></div>
+      <div class="cols">
+        {{ c.notes(notes) }}
+        <div>{{ c.credentials(credentials) }}</div>
+      </div>
+    </section>
+  </main>
+</div>
+{{ c.contact(profile) }}
+{% endblock %}

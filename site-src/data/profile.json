@@ -1,0 +1,51 @@
+{
+  "name": "Vipul Patel",
+  "first_name": "Vipul",
+  "last_name": "Patel",
+  "handle": "vrpatel01",
+  "role": "Software engineer",
+  "focus": [
+    "Backend",
+    "Platform",
+    "AI tooling"
+  ],
+  "location": "Pune, India",
+  "headline_lead": "I build backend and platform systems, and ",
+  "headline_em": "write down why.",
+  "tagline": "builds systems you can check.",
+  "pitch": "I build backend, platform and AI tooling, and document the decisions behind them.",
+  "lead": "Software engineer working across Python services, cloud infrastructure and AI tooling. I care about systems that say plainly what they do, what they don't, and how you can check.",
+  "about": [
+    "I'm a software engineer who likes the unglamorous half of systems: the boundaries, the checks, the runbooks. Most of my recent work is Python services and local Kubernetes infrastructure, with a habit of writing down each decision as I make it.",
+    "The project I'd point you to first is DAKA, a job-search assistant built around one rule: it prepares, and a person decides. The rest of this page is what I built around that idea, and what came before it."
+  ],
+  "currently": [
+    "DAKA",
+    "Kubernetes homelab"
+  ],
+  "currently_line": "Building DAKA and a Kubernetes homelab",
+  "stack": [
+    "Python",
+    "SQLite",
+    "Django",
+    "Kubernetes",
+    "k3d",
+    "Helm",
+    "Prometheus",
+    "Grafana"
+  ],
+  "links": {
+    "email": "01vipulrpatel@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/vip13/",
+    "github": "https://github.com/vrpatel01"
+  },
+  "now": {
+    "title": "Moving the homelab to GitOps",
+    "text": "Argo CD next, then a small service of my own with metrics."
+  },
+  "principle": {
+    "title": "Automation proposes. A person decides.",
+    "text": "Every design choice gets an ADR."
+  },
+  "focus_phrase": "backend, platform and AI tooling"
+}

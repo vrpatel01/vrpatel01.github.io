@@ -1,0 +1,7 @@
+[
+  {"id": "tests", "project": "daka", "value": "2,600+", "label": "automated tests", "detail": "across 134 test files", "as_of": "2026-11-17", "source": "daka repo: 2,690 test functions in 134 files"},
+  {"id": "adrs", "project": "daka", "value": "11", "label": "written design decisions (ADRs)", "detail": "written up as ADRs", "as_of": "2026-11-17", "source": "daka/docs/adr"},
+  {"id": "readers", "project": "daka", "value": "~20", "label": "job-board readers, canary-checked weekly", "detail": "checked weekly by a canary", "as_of": "2026-11-17", "source": "daka discovery notes (ADR-005, ADR-006)"},
+  {"id": "modules", "project": "daka", "value": "138", "label": "Python modules, boundaries enforced by a test", "detail": "Python modules in funnel-stage domains", "as_of": "2026-11-17", "source": "daka repo: 138 .py files under src/"},
+  {"id": "nodes", "project": "homelab", "value": "3", "label": "nodes in the homelab cluster", "detail": "k3d on WSL2, Prometheus + Grafana", "as_of": "2026-11-17", "source": "homelab repo"}
+]

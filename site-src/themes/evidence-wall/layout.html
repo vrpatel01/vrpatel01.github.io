@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#wall">Skip to the wall</a>
+<div class="top"><span class="t hand">the wall · {{ profile.name | lower }}</span><button class="toggle" id="theme" type="button" aria-label="Toggle board colour">Board colour</button></div>
+
+<main>
+<div class="wall" id="wall">
+  <svg class="strings" aria-hidden="true"></svg>
+  {{ c.hero(profile) }}
+  {{ c.featured(featured) }}
+  {{ c.notes(notes) }}
+  {{ c.projects(others) }}
+  {{ c.history(history) }}
+  {{ c.credentials(credentials) }}
+  {{ c.contact(profile) }}
+</div>
+</main>
+<footer>© 2026 {{ profile.name }}. Strings link a project to the decisions or work it relates to.</footer>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+var wall=document.getElementById('wall'),svg=wall.querySelector('svg.strings');
+function top(el){var w=wall.getBoundingClientRect(),p=el.querySelector('.pin').getBoundingClientRect();return {x:p.left-w.left+p.width/2,y:p.top-w.top+p.height/2}}
+function bottom(el){var w=wall.getBoundingClientRect(),c=el.getBoundingClientRect();return {x:c.left-w.left+c.width/2,y:c.bottom-w.top-2}}
+function draw(){if(getComputedStyle(svg).display==='none')return;var w=wall.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+w.width+' '+w.height);var d='';
+ [].slice.call(wall.querySelectorAll('[data-links]')).forEach(function(el){el.getAttribute('data-links').split(',').forEach(function(id){var o=document.getElementById(id);if(!o)return;
+  var a=el,b=o,ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  if(ra.top>rb.top+40){var t=a;a=b;b=t;ra=a.getBoundingClientRect();rb=b.getBoundingClientRect()}
+  var same=Math.abs(ra.top-rb.top)<40,p,q,sag;
+  if(same){p=top(a);q=top(b);sag=-16}else{p=bottom(a);q=top(b);sag=Math.min(40,Math.hypot(q.x-p.x,q.y-p.y)*.12);d+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5" fill="var(--string)"/>'}
+  d+='<path d="M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+' Q'+((p.x+q.x)/2).toFixed(1)+' '+((p.y+q.y)/2+sag).toFixed(1)+' '+q.x.toFixed(1)+' '+q.y.toFixed(1)+'"/>'})});
+ svg.innerHTML=d}
+addEventListener('resize',draw);addEventListener('load',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if('ResizeObserver' in window)new ResizeObserver(draw).observe(wall);draw();
+})();
+</script>
+{% endblock %}

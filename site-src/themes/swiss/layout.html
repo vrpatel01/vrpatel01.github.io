@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "components.html" as c with context %}
+{% block body %}
+<a class="skip" href="#work">Skip to work</a>
+<div class="frame">
+  <header class="bar">
+    <span>VP / Portfolio / 2026</span>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#before">Before</a><a href="#notes">Notes</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">Invert</button>
+  </header>
+
+  <main>
+    {{ c.hero(profile) }}
+
+    <section class="sec" id="work" aria-labelledby="w-h">
+      <h2 id="w-h"><b>01</b>Work</h2>
+      <div>
+        {{ c.featured(featured) }}
+        {{ c.projects(others) }}
+      </div>
+    </section>
+
+    <section class="sec" id="before" aria-labelledby="b-h">
+      <h2 id="b-h"><b>02</b>Before</h2>
+      {{ c.history(history) }}
+    </section>
+
+    <section class="sec" id="notes" aria-labelledby="n-h">
+      <h2 id="n-h"><b>03</b>Notes</h2>
+      {{ c.notes(notes) }}
+    </section>
+
+    <section class="sec" id="credentials" aria-labelledby="k-h">
+      <h2 id="k-h"><b>04</b>Credentials</h2>
+      {{ c.credentials(credentials) }}
+    </section>
+
+    {{ c.contact(profile) }}
+  </main>
+  <footer><span>© 2026 {{ profile.name }}</span><span><a href="{{ profile.links.linkedin }}">LinkedIn</a> / <a href="{{ profile.links.github }}">GitHub</a></span></footer>
+</div>
+{% endblock %}

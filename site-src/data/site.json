@@ -1,0 +1,14 @@
+{
+  "title_suffix": "Software engineer",
+  "description": "Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.",
+  "base_url": "https://vrpatel01.github.io/",
+  "fallback_theme": "editorial",
+  "session_key": "vp-theme",
+  "passthrough": [
+    "inbox-tracker",
+    "pdf"
+  ],
+  "passthrough_from": "..",
+  "output_dir": "..",
+  "banned_file": ".banned.json"
+}

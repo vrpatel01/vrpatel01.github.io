@@ -1,0 +1,15 @@
+{
+  "id": "bento",
+  "label": "Bento",
+  "description": "Modular tiles, glanceable, dark-first.",
+  "fonts_href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap",
+  "default_mode": "dark",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "in_rotation": true,
+  "weight": 1.0,
+  "inspiration": "original design, prototype c-bento",
+  "license": "original"
+}
