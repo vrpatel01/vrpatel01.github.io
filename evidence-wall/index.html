@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Vipul Patel · Software engineer</title>
+<meta name="description" content="Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.">
+<meta name="portfolio-theme" content="evidence-wall">
+<link rel="canonical" href="https://vrpatel01.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"]{--board:#1b2126;--dot:#2a3238;--ink:#e8ecef;--muted:#9aa5ae;--string:#ff5a4d;--chip:#2a3238;color-scheme:dark}
+:root[data-theme="light"]{--board:#d9bf94;--dot:#c9ac7e;--ink:#2a2118;--muted:#5f4f3a;--string:#b3261a;--chip:#c9ac7e;color-scheme:light}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--board);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px;color:var(--ink);font:400 1rem/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:#0b4fa8}
+:focus-visible{outline:3px solid #ffb454;outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:#ffb454;color:#000;padding:.5rem 1rem;z-index:30}
+.skip:focus{left:0}
+.hand{font-family:Caveat,cursive}
+.top{max-width:84rem;margin:0 auto;padding:1rem clamp(1rem,3vw,2rem);display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.top .t{font:700 1.7rem Caveat,cursive;color:var(--ink)}
+.toggle{background:var(--chip);border:1px solid rgba(128,128,128,.4);color:var(--ink);font:500 .8rem Inter,sans-serif;padding:.35rem .8rem;border-radius:999px;cursor:pointer}
+.toggle:hover{border-color:#ffb454}
+.wall{position:relative;max-width:84rem;margin:0 auto;padding:.5rem clamp(1rem,3vw,2rem) 4rem;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.9rem 1.6rem;align-items:start}
+svg.strings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+svg.strings path{fill:none;stroke:var(--string);stroke-width:2;stroke-linecap:round;opacity:.9}
+.card{position:relative;z-index:1;background:#fffdf5;color:#26231d;padding:1.5rem 1.3rem 1.2rem;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.25),0 8px 18px rgba(0,0,0,.28);transform:rotate(var(--r,0deg));transition:transform .2s}
+.card:hover{transform:rotate(0) translateY(-3px);z-index:3}
+.pin{position:absolute;top:-.55rem;left:50%;width:1.1rem;height:1.1rem;margin-left:-.55rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9d94,#d3281b 60%,#7d130b);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.card h2,.card h3{margin:0;font-family:Inter,sans-serif;letter-spacing:-.01em}
+.card p{margin:.45rem 0 0;font-size:.92rem;color:#4a443a}
+.label{font:500 .66rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a7164;margin:0 0 .4rem}
+.note{font-family:Caveat,cursive;font-size:1.35rem;color:#b3261a;line-height:1.1;margin-top:.6rem;display:block}
+.c-intro{grid-column:1/4;--r:-1deg}
+.c-intro h1{margin:.2rem 0 .4rem;font:700 clamp(2.1rem,4vw,3.2rem)/1.02 Inter,sans-serif;letter-spacing:-.03em}
+.c-intro .lead{font-size:1.05rem;color:#26231d;margin:0}
+.c-daka{grid-column:4/7;--r:.8deg;background:#fff8e1}
+.c-daka h2{font-size:1.9rem;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem .8rem;margin:.9rem 0 0;padding:.8rem 0 0;border-top:1px dashed #b9b1a1}
+.stats b{display:block;font:500 1.5rem/1 "JetBrains Mono",monospace;color:#26231d}
+.stats span{font-size:.74rem;color:#6b6457}
+.c-adr{grid-column:span 2}
+.c-adr .id{font:600 .75rem "JetBrains Mono",monospace;color:#b3261a}
+.c-adr h3{font-size:1.02rem;margin:.1rem 0 0;line-height:1.25}
+.c-adr:nth-of-type(odd){--r:-1.4deg}.c-adr:nth-of-type(even){--r:1.1deg}
+.c-proj{grid-column:span 2}
+.c-proj h3{font-size:1.15rem}
+.stat{display:inline-block;margin-top:.7rem;font:500 .72rem "JetBrains Mono",monospace;padding:.12rem .55rem;border:1px solid #26231d;border-radius:99px}
+.c-hist{grid-column:span 3;grid-row:span 2;--r:-.6deg;background:#f1f5ff}
+.c-hist ul{margin:.3rem 0 0;padding:0;list-style:none}
+.c-hist li{display:grid;grid-template-columns:5.6rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid #d6dcec;font-size:.9rem}
+.c-hist li:first-child{border-top:0}
+.c-hist li span{font:500 .72rem "JetBrains Mono",monospace;color:#5c6785;padding-top:.15rem}
+.c-cred{grid-column:span 3;--r:1.2deg;background:#eefaf0}
+.c-cred ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.9rem}
+.c-contact{grid-column:span 3;--r:-1deg;background:#ffe9e6;text-align:left}
+.c-contact a{font-weight:600;word-break:break-word}
+.c-contact h3{font:700 1.45rem Caveat,cursive;margin-bottom:.2rem}
+@media (max-width:1000px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.c-hist{grid-row:auto}.c-intro,.c-daka,.c-hist{grid-column:1/-1}.c-adr,.c-proj,.c-cred,.c-contact{grid-column:span 1}svg.strings{display:none}}
+@media (max-width:620px){.wall{grid-template-columns:1fr}.c-adr,.c-proj,.c-cred,.c-contact{grid-column:1}.card{transform:none}}
+footer{max-width:84rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 2.5rem;color:var(--muted);font-size:.82rem}
+
+</style></head>
+<body><a class="skip" href="#wall">Skip to the wall</a>
+<div class="top"><span class="t hand">the wall · vipul patel</span><button class="toggle" id="theme" type="button" aria-label="Toggle board colour">Board colour</button></div>
+
+<main>
+<div class="wall" id="wall">
+  <svg class="strings" aria-hidden="true"></svg>
+  <section class="card c-intro" id="intro" aria-labelledby="h1"><span class="pin"></span>
+  <p class="label">Case file · Pune, India</p>
+  <h1 id="h1">Vipul Patel</h1>
+  <p class="lead">Software engineer: backend, platform and AI tooling. I build systems that say plainly what they do, then write down why I built them that way.</p>
+  <span class="note">follow the red strings →</span>
+</section>
+
+  <article class="card c-daka" id="c-daka"><span class="pin"></span>
+  <p class="label">Featured · case study</p>
+  <h2>DAKA</h2>
+  <p>A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit. A person presses every button.</p>
+  <div class="stats"><div title="As of 2026-11-17. Source: daka repo: 2,690 test functions in 134 files"><b>2,600+</b><span>automated tests</span></div><div title="As of 2026-11-17. Source: daka/docs/adr"><b>11</b><span>written design decisions (ADRs)</span></div><div title="As of 2026-11-17. Source: daka discovery notes (ADR-005, ADR-006)"><b>~20</b><span>job-board readers</span></div><div title="As of 2026-11-17. Source: daka repo: 138 .py files under src/"><b>138</b><span>Python modules</span></div></div>
+</article>
+
+  <article class="card c-adr" id="c-ADR-007" data-links="c-daka"><span class="pin"></span><span class="id">ADR-007</span><h3>Typed answers never press keys</h3><p>A newline in typed text acted as Enter and submitted a form. Found by a browser test, fixed, asserted.</p></article>
+<article class="card c-adr" id="c-ADR-008" data-links="c-daka"><span class="pin"></span><span class="id">ADR-008</span><h3>Say &#34;not enough yet&#34; until it is true</h3><p>No success rate is shown below five decided applications. Small samples are not findings.</p></article>
+<article class="card c-adr" id="c-ADR-001" data-links="c-daka"><span class="pin"></span><span class="id">ADR-001</span><h3>Structure by funnel stage</h3><p>Module boundaries live in config and a test fails the build when they are crossed.</p></article>
+
+  <article class="card c-proj" id="c-homelab" data-links="c-portala"><span class="pin"></span><p class="label">Infrastructure</p><h3>Kubernetes homelab</h3><p>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</p><span class="stat">in progress</span></article>
+<article class="card c-proj" id="c-inbox-tracker"><span class="pin"></span><p class="label">Tool</p><h3>Inbox Tracker</h3><p>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</p><span class="stat">active</span></article>
+<article class="card c-proj" id="c-portala"><span class="pin"></span><p class="label">Platform</p><h3>Portala</h3><p>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p><span class="stat">in progress</span></article>
+
+  <article class="card c-hist" id="hist"><span class="pin"></span><p class="label">Earlier work</p>
+  <ul><li><span>2023</span>Three-factor authentication system. A web service that adds an image-grid graphical password as a third login factor</li><li><span>2023</span>Python intern, A Plus Topper</li><li><span>2022</span>Smart Dairy. Automated feeding and temperature control for a dairy farm, with a web client for remote monitoring.</li><li><span>2022</span>Python developer intern, RFM Marketers</li></ul></article>
+
+  <article class="card c-cred" id="cred"><span class="pin"></span><p class="label">Credentials</p><ul><li>Google Compute Engine</li><li>AWS Academy Architecting</li><li>NPTEL Cloud Computing (85%)</li><li>Usable Security</li><li>Algorithmic Toolbox</li></ul></article>
+
+  <article class="card c-contact" id="contact"><span class="pin"></span><h3>Say hi</h3><a href="mailto:01vipulrpatel@gmail.com">01vipulrpatel@gmail.com</a><p><a href="https://www.linkedin.com/in/vip13/">LinkedIn</a> · <a href="https://github.com/vrpatel01">GitHub</a></p></article>
+
+</div>
+</main>
+<footer>© 2026 Vipul Patel. Strings link a project to the decisions or work it relates to.</footer>
+<style>
+#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
+#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary:hover{border-color:#ffb454}
+#vp-switch[open] summary{border-color:#ffb454}
+#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
+#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
+#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
+#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
+#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
+</style>
+<details id="vp-switch">
+  <summary aria-label="Change theme. Current theme: Evidence wall">Theme: Evidence wall</summary>
+  <nav class="vp-panel" aria-label="Themes">    <a href="../bento/">Bento</a>    <a href="../dashboard/">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/" aria-current="page">Evidence wall</a>    <a href="../repo/">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
+    <button type="button" id="vp-shuffle">Shuffle</button>
+  </nav>
+</details>
+<script>
+(function(){var K="vp-theme",ME="evidence-wall",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script><script>
+(function(){var r=document.documentElement,k='pt-mode-evidence-wall',b=document.getElementById('theme');
+try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
+if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+</script><script>
+(function(){
+var wall=document.getElementById('wall'),svg=wall.querySelector('svg.strings');
+function top(el){var w=wall.getBoundingClientRect(),p=el.querySelector('.pin').getBoundingClientRect();return {x:p.left-w.left+p.width/2,y:p.top-w.top+p.height/2}}
+function bottom(el){var w=wall.getBoundingClientRect(),c=el.getBoundingClientRect();return {x:c.left-w.left+c.width/2,y:c.bottom-w.top-2}}
+function draw(){if(getComputedStyle(svg).display==='none')return;var w=wall.getBoundingClientRect();svg.setAttribute('viewBox','0 0 '+w.width+' '+w.height);var d='';
+ [].slice.call(wall.querySelectorAll('[data-links]')).forEach(function(el){el.getAttribute('data-links').split(',').forEach(function(id){var o=document.getElementById(id);if(!o)return;
+  var a=el,b=o,ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+  if(ra.top>rb.top+40){var t=a;a=b;b=t;ra=a.getBoundingClientRect();rb=b.getBoundingClientRect()}
+  var same=Math.abs(ra.top-rb.top)<40,p,q,sag;
+  if(same){p=top(a);q=top(b);sag=-16}else{p=bottom(a);q=top(b);sag=Math.min(40,Math.hypot(q.x-p.x,q.y-p.y)*.12);d+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5" fill="var(--string)"/>'}
+  d+='<path d="M'+p.x.toFixed(1)+' '+p.y.toFixed(1)+' Q'+((p.x+q.x)/2).toFixed(1)+' '+((p.y+q.y)/2+sag).toFixed(1)+' '+q.x.toFixed(1)+' '+q.y.toFixed(1)+'"/>'})});
+ svg.innerHTML=d}
+addEventListener('resize',draw);addEventListener('load',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+if('ResizeObserver' in window)new ResizeObserver(draw).observe(wall);draw();
+})();
+</script>
+</body>
+</html>

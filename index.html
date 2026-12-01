@@ -1,590 +1,256 @@
-<!DOCTYPE html>
-<!--
-	Dopetrope by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-  <title>Vipul Patel</title>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <link rel="stylesheet" href="assets/css/main.css" />
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><script>(function(){try{
+var T=[{"id": "bento", "weight": 1.0}, {"id": "dashboard", "weight": 1.0}, {"id": "editorial", "weight": 1.0}, {"id": "evidence-wall", "weight": 1.0}, {"id": "repo", "weight": 1.0}, {"id": "swiss", "weight": 0.5}],F="editorial",K="vp-theme";
+var ids=T.map(function(t){return t.id});
+var m=location.search.match(/[?&]theme=([\w-]+)/),c=null;
+if(m&&ids.indexOf(m[1])>-1)c=m[1];
+if(!c){try{c=sessionStorage.getItem(K)}catch(e){}}
+if(!c||ids.indexOf(c)<0){
+  var s=0,i;for(i=0;i<T.length;i++)s+=T[i].weight;
+  var r=Math.random()*s;c=T[T.length-1].id;
+  for(i=0;i<T.length;i++){r-=T[i].weight;if(r<0){c=T[i].id;break}}
+}
+try{sessionStorage.setItem(K,c)}catch(e){}
+if(c!==F){location.replace(c+'/'+(location.protocol==='file:'?'index.html':'')+location.hash)}
+}catch(e){}})();
+</script><title>Vipul Patel · Software engineer</title>
+<meta name="description" content="Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.">
+<meta name="portfolio-theme" content="editorial">
+<link rel="canonical" href="https://vrpatel01.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="light"]{
+  --bg:#f6f1e7; --bg-2:#efe8d9; --ink:#1d1a16; --muted:#666054; --rule:#d8cfbd;
+  --accent:#a93f25; --accent-ink:#ffffff; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --bg-2:#1d1a14; --ink:#efe9dc; --muted:#a69e8d; --rule:#322e25;
+  --accent:#e58a68; --accent-ink:#15130f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.serif{font-family:Fraunces,Georgia,serif;font-variation-settings:"opsz" 144}
+.eyebrow{font:600 .75rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
-<body class="homepage is-preload">
-  <div id="page-wrapper">
-    <!-- Header -->
-    <section id="header" style="color: midnightblue;">
-      <!-- Logo -->
-      <h1><a href="index.html">Portfolio</a></h1>
+/* masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--ink)}
+.mast .brand{font:500 1.15rem Fraunces,serif;text-decoration:none}
+.mast nav{display:flex;gap:1.5rem;align-items:center}
+.mast nav a{font-size:.9rem;text-decoration:none;color:var(--muted)}
+.mast nav a:hover{color:var(--ink)}
+.toggle{font:500 .8rem Inter,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);padding:.35rem .7rem;border-radius:999px;cursor:pointer}
+.toggle:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:640px){.mast nav a:not(.keep){display:none}}
 
-      <!-- Banner -->
-      <section id="banner">
-        <header>
-          <h2>Hi. This is Vipul.</h2>
-          <p>An aspiring Devops Engineer</p>
-        </header>
-      </section>
+/* hero */
+.hero{padding:clamp(3rem,9vw,7rem) 0 clamp(2.5rem,6vw,4.5rem);display:grid;gap:2.5rem 0;grid-template-columns:repeat(12,minmax(0,1fr))}
+.hero h1{grid-column:1/-1;margin:0;font:500 clamp(2.6rem,7.4vw,5.6rem)/1.02 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.02em;max-width:16ch}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lead{grid-column:1/8;font-size:1.25rem;line-height:1.6;margin:0}
+.facts{grid-column:9/-1;margin:0;display:grid;gap:.9rem;align-content:start;border-left:1px solid var(--rule);padding-left:1.5rem}
+.facts dt{font:600 .7rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:.15rem 0 0}
+@media (max-width:860px){.lead,.facts{grid-column:1/-1}.facts{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:1.25rem}}
 
-      <!-- Intro -->
-      <section id="intro" class="container">
-        <div class="row">
-          <div class="col-4 col-12-medium">
-            <section class="first">
-              <i class="icon solid featured fa-cog"></i>
-              <header>
-                <h2>DevOps</h2>
-              </header>
-              <p>
-                As a DevOps professional, I am skilled in utilizing tools such
-                as Jenkins, Ansible, and Docker to automate and streamline the
-                software development and deployment process, resulting in
-                increased efficiency and reliability..
-              </p>
-            </section>
-          </div>
-          <div class="col-4 col-12-medium">
-            <section class="middle">
-              <i class="icon solid featured alt fa-bolt"></i>
-              <header>
-                <h2>Python Devloper</h2>
-              </header>
-              <p>
-                Expertise in developing and maintaining efficient and scalable
-                Python applications utilizing various frameworks such as
-                Django and Flask.
-              </p>
-            </section>
-          </div>
-          <div class="col-4 col-12-medium">
-            <section class="last">
-              <i class="icon solid featured alt2 fa-star"></i>
-              <header>
-                <h2>Cybersecurity Enthusiast</h2>
-              </header>
-              <p>
-                As a cybersecurity enthusiast, I am passionate about staying
-                up-to-date with the latest security trends and techniques to
-                ensure the protection of sensitive information and systems.
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
+/* sections */
+section{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2rem;gap:1rem}
+h2{font:500 clamp(1.7rem,3.4vw,2.4rem)/1.15 Fraunces,serif;margin:0;letter-spacing:-.01em}
+
+/* feature */
+.feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 0}
+.feature .num{grid-column:1/3;font:400 clamp(3rem,7vw,5.5rem)/1 Fraunces,serif;color:var(--accent);font-variation-settings:"opsz" 144}
+.feature .body{grid-column:3/-1;padding-left:1.5rem}
+.feature h3{font:500 clamp(2rem,4.6vw,3.4rem)/1.05 Fraunces,serif;margin:0 0 .6rem;letter-spacing:-.015em}
+.standfirst{font-size:1.25rem;line-height:1.55;margin:0 0 1.5rem;max-width:44rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.two h4{font:600 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.two p{margin:0;font-size:1rem}
+blockquote{margin:2rem 0;padding:0 0 0 1.25rem;border-left:3px solid var(--accent);font:italic 400 1.5rem/1.4 Fraunces,serif;max-width:40rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0;padding:1.25rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.stats b{display:block;font:500 2.2rem/1 Fraunces,serif;font-variation-settings:"opsz" 144}
+.stats span{font-size:.82rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.tags li{font-size:.78rem;border:1px solid var(--rule);padding:.2rem .65rem;border-radius:999px;color:var(--muted)}
+.btn{display:inline-block;margin-top:1.5rem;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.2rem;font-weight:600;font-size:.92rem;text-decoration:none;border-radius:2px}
+.btn:hover{color:var(--accent-ink);filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink);margin-left:.5rem}
+.btn.ghost:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:860px){.feature .num{grid-column:1/-1}.feature .body{grid-column:1/-1;padding-left:0}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+/* list rows */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem 2rem;padding:1.35rem 0;border-top:1px solid var(--rule);align-items:baseline}
+.rows li:first-child{border-top:0}
+.rows .when{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rows h3{font:500 1.35rem/1.25 Fraunces,serif;margin:0 0 .25rem}
+.rows p{margin:0;color:var(--muted);font-size:.98rem;max-width:42rem}
+.rows .st{font-size:.78rem;border:1px solid var(--rule);padding:.15rem .6rem;border-radius:999px;color:var(--muted);white-space:nowrap}
+.rows .st.live{border-color:var(--accent);color:var(--accent)}
+@media (max-width:640px){.rows li{grid-template-columns:1fr}.rows .st{justify-self:start}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cert{list-style:none;padding:0;margin:0}
+.cert li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--rule);font-size:.98rem}
+.cert li:first-child{border-top:0}
+.cert span{color:var(--muted);white-space:nowrap;font-size:.85rem}
+
+/* contact */
+.contact{background:var(--bg-2);border-top:1px solid var(--ink)}
+.contact h2{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.05;max-width:18ch}
+.contact .mail{display:inline-block;margin-top:1.5rem;font:500 clamp(1.2rem,3vw,1.8rem) Fraunces,serif}
+footer{padding:1.5rem 0 2.5rem;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+.rows.adr li{grid-template-columns:5rem 1fr}
+@media (max-width:640px){.rows.adr li{grid-template-columns:1fr}}
+
+</style></head>
+<body><a class="skip" href="#work">Skip to work</a>
+<div class="wrap">
+  <header class="mast">
+    <a class="brand" href="./">Vipul Patel</a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a><a href="#earlier">Earlier</a><a href="#notes">Notes</a><a class="keep" href="#contact">Contact</a>
+      <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode">Light / Dark</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+  <h1>I build backend and platform systems, and <em>write down why.</em></h1>
+  <p class="lead">Software engineer working across Python services, cloud infrastructure and AI tooling. I care about systems that say plainly what they do, what they don&#39;t, and how you can check.</p>
+  <dl class="facts">
+    <div><dt>Focus</dt><dd>Backend · Platform · AI tooling</dd></div>
+    <div><dt>Based in</dt><dd>Pune, India</dd></div>
+    <div><dt>Currently</dt><dd>Building DAKA and a Kubernetes homelab</dd></div>
+  </dl>
+</div>
+
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="sec-head"><h2 id="work-h">Selected work</h2><span class="eyebrow">2025 – now</span></div>
+      <article class="feature">
+  <div class="num" aria-hidden="true">01</div>
+  <div class="body">
+    <p class="eyebrow">Case study</p>
+    <h3>DAKA</h3>
+    <p class="standfirst">A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.</p>
+    <div class="two">
+      <div><h4>The problem</h4><p>Job hunting is a pipeline problem: hundreds of postings, dozens of contacts, follow-ups that quietly lapse. Tools that automate it end up sending things you never reviewed.</p></div>
+      <div><h4>What I built</h4><p>A local CRM and portal with a ranked &#34;do next&#34; queue, role discovery across about twenty job-board formats, and resume tooling that checks every claim against a source file.</p></div>
+    </div>
+    <blockquote>Automation proposes; the person decides. Every submit and every accepted suggestion is a human choice.</blockquote>
+    <div class="stats" role="list">
+      <div role="listitem" title="As of 2026-11-17. Source: daka repo: 2,690 test functions in 134 files"><b>2,600+</b><span>automated tests</span></div>
+      <div role="listitem" title="As of 2026-11-17. Source: daka/docs/adr"><b>11</b><span>written design decisions (ADRs)</span></div>
+      <div role="listitem" title="As of 2026-11-17. Source: daka discovery notes (ADR-005, ADR-006)"><b>~20</b><span>job-board readers, canary-checked weekly</span></div>
+      <div role="listitem" title="As of 2026-11-17. Source: daka repo: 138 .py files under src/"><b>138</b><span>Python modules, boundaries enforced by a test</span></div>
+    </div>
+    <div class="two">
+      <div><h4>Decision I&#39;m proudest of</h4><p>Treating job-posting text as data, never instructions. Some postings carry text aimed at AI readers; the system flags it and never obeys it.</p></div>
+      <div><h4>Stack</h4><p>Python, SQLite, a stdlib web portal, headless-browser tests, an architecture test that fails the build when module boundaries are crossed.</p></div>
+    </div>
+    <ul class="tags"><li>Python</li><li>SQLite</li><li>Architecture tests</li><li>Local-first</li></ul>
+  </div>
+</article>
+
     </section>
 
-    <!-- Main -->
-    <section id="main">
-      <div class="container">
-        <div class="row">
-          <!-- Portfolio -->
-          <div class="col-12">
-            <section>
-              <header class="major">
-                <h2>My Project</h2>
-              </header>
-
-              <div class="row">
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/authez_login.jpg" alt="" /></a>
-                    <header>
-                      <h3>Three Factor Authentication System</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        An authentication system for secure login using three
-                        levels of authentication available as a web service.
-                      </li>
-                      <li>Followed an agile development model.</li>
-                      <li>
-                        Published research paper on multi factor
-                        authentication systems in IJSER volume 13, issue 3 ,
-                        March 2022
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://vipul13project.pythonanywhere.com/" class="button alt">live web app</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/dairy_fan.jpg" alt="" /></a>
-                    <header>
-                      <h3>Smart Dairy System</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        Smart Dary is for automated dairy farm management that includes automatic feeding and
-                        temperature control systems to improve farm efficiency.
-                      </li>
-                      <li>
-                        The system features a web client for remote monitoring and control, allowing farmers to keep an
-                        eye on their farm from anywhere at any time.
-                      </li>
-                      <li>
-                        Smart Dary is easy to set up and use, requiring minimal effort and providing access through a
-                        provided IP address.
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://github.com/vrpatel01/Smart_Dary" class="button alt">Github</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-              </div>
-
-
-            </section>
-          </div>
-
-          <div class="col-12">
-            <!-- Internships -->
-            <section>
-              <header class="major">
-                <h2>Internships</h2>
-              </header>
-
-              <div class="row">
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/rfm_python.png" alt="" /></a>
-                    <header>
-                      <h3>RFM Marketers</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        Python Developer, June 4, 2022 - July 30, 2022
-                        During my internship at RFM Marketers, I worked as a Python developer on existing Django
-                        applications to enhance their functionality and add new features. It was a great opportunity for
-                        me to work on real-world projects and apply my skills in a professional setting.
-                      </li>
-                      <li>
-                        My responsibilities also included helping other interns with their problems and communication,
-                        which helped me to develop my interpersonal skills and teamwork abilities. Additionally, I was
-                        responsible for maintaining the repository and merging the development into production.
-                      </li>
-                      <li>
-                        Working on the project not only helped me gain experience in Python and Django development but
-                        also taught me valuable skills in project management, communication, and collaboration.
-                      </li>
-                      <li>
-
-                        Overall, the internship at RFM Marketers provided me with an enriching experience and gave me
-                        the opportunity to work on challenging projects while learning from experienced professionals..
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="./pdf/Vipul RFM .pdf" class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-
-                  </section>
-                </div>
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/aplus.jpg.png" alt="" /></a>
-                    <header>
-                      <h3>A + Topper</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        Python Intern, Jan 2, 2023 - March, 31, 2023
-                      </li>
-
-                      <li>
-                        As a Python Intern at A Plus Topper, I has gained valuable experience in the tech industry. I
-                        have honed my skills and knowledge of Python and Django by working on real-world projects. My
-                        contributions to enhancing the functionality of existing applications and adding new features
-                        have been noteworthy. Moreover, I have effectively communicated with fellow interns, and they
-                        helped me alot troubleshoot problems.
-                      </li>
-                      <li>
-                        Overall, my internship at A Plus Topper has been an excellent learning experience that has
-                        prepared mr for a successful career in the tech industry. With my expertise in Python and Django
-                        and my interest in emerging technologies such as Cloud Computing and DevOps, I am well-equipped
-                        to take on new challenges in the field.
-                      </li>
-
-
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://onlinecalculator.guide/author/vipul-patel/"
-                            class="button alt">Recognization</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-              </div>
-
-
-            </section>
-          </div>
-
-
-
-          <div class="col-12">
-            <!-- Research -->
-            <section>
-              <header class="major">
-                <h2>Research</h2>
-              </header>
-
-              <div class="row">
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/paper 2.jpg" alt="" /></a>
-                    <header>
-                      <h3>Three-Factor Authentication using Image-Grid Graphical Password</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        February 2023<br>
-                        Authentication plays a vital role in ensuring the security of our online presence in the high-tech digital world.
-                      </li>
-                      <li>
-                        Two-factor authentication is no longer sufficient as existing methods for the second factor can be easily bypassed.
-                      </li>
-                      <li>
-                        This paper proposes a three-factor authentication method that incorporates a graphical password as the third factor to enhance security..
-                      </li>
-                      <li>
-                        Graphical passwords offer both security and ease of use, making them an effective choice for strengthening authentication measures.
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="./pdf/research paper 2.pdf" class="button alt">Article</a>
-                        </li>
-                      </ul>
-                    </footer>
-
-                  </section>
-                </div>
-
-                <div class="col-6 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/paper 1.jpg" alt="" /></a>
-                    <header>
-                      <h3>Three-Factor Authentication Using Graphical Password</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        Python Intern, Jan 2, 2023 -
-                      </li>
-
-                      <li>
-                        Digitization is spreading extensively in modern society, making authentication a crucial aspect of keeping the process secure.                    
-                      <li>
-                        Multi-Factor Authentication (MFA) combines different authentication methods to create a more secure authentication system.                
-                      <li>
-                        MFA adds an extra layer of security to the authentication process, enhancing overall protection.
-                      </li>
-                      <li>
-                        The paper surveys existing authentication methods, identifies gaps, and proposes a graphical authentication method as a third factor, leveraging the ease of remembering graphical passwords over an extended period.
-                      </li>
-
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="./pdf/Three Factor Authentication Using Graphical Password.pdf"
-                            class="button alt">Article</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-              </div>
-
-
-            </section>
-          </div>
-
-
-
-          <div class="col-12">
-            <!-- Courses -->
-            <section>
-              <header class="major">
-                <h2>Courses</h2>
-              </header>
-
-              <div class="row">
-
-                <div class="col-4 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/algotool.png" alt="" /></a>
-                    <header>
-                      <h3>Algorithmic Toolbox</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        April 8, 2020
-                      </li>
-                      <li>
-                        Essential algorithmic techniques
-                      </li>
-                      <li>
-                        Design efficient algorithms
-                      </li>
-                      <li>
-                        Practice solving algorithmic interview problems
-                      </li>
-                      <li>
-                        Implement efficient and reliable solutions
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://coursera.org/share/ef32394a2c4be9e5f6da712e0dde16a5"
-                            class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-
-                  </section>
-                </div>
-
-                <div class="col-4 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/gce.png" alt="" /></a>
-                    <header>
-                      <h3>Architecting with Google Compute Engine</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        November 22, 2022
-                      </li>
-
-                      <li>
-                        Google Cloud Fundamentals: Core Infrastructure
-                      </li>
-                      <li>
-                        Reliable Google Cloud Infrastructure: Design and Process
-                      </li>
-                      <li>
-                        Essential Google Cloud Infrastructure: Core Services
-                      </li>
-                      <li>
-                        Essential Google Cloud Infrastructure: Foundation
-                      </li>
-
-
-
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://coursera.org/share/0e076b7e6efaebe698868852cafcf441"
-                            class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-
-
-                <div class="col-4 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/usable.png" alt="" /></a>
-                    <header>
-                      <h3>Usable Security</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        March 11, 2021
-                      </li>
-                      <li>
-                        Cybersecurity
-                      </li>
-                      <li>
-                        Usability
-                      </li>
-                      <li>
-                        Privacy</li>
-                      <li>
-
-                        User Interface</li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://coursera.org/share/ef32394a2c4be9e5f6da712e0dde16a5"
-                            class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-
-                  </section>
-                </div>
-
-              </div>
-
-              <br>
-
-              <div class="row">
-
-                <div class="col-4 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/nptel.png" alt="" /></a>
-                    <header>
-                      <h3>Cloud Computing NPTEL</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        Jul - Oct 2022 (12 Weks)
-                      </li>
-                      <li>
-                        Course by IIT KGP
-                      </li>
-                      <li>
-                        Cloud Concepts and Applications
-                      </li>
-                      <li>
-                        Passed with 85% score
-                      </li>
-                      <li>
-                        Among top 1 %
-                      </li>
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://nptel.ac.in/noc/E_Certificate/NPTEL22CS87S6384007610068297"
-                            class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-
-                  </section>
-                </div>
-
-                <div class="col-4 col-6-large col-12-medium">
-                  <section class="box">
-                    <a href="#" class="image featured"><img src="images/aws.png" alt="" /></a>
-                    <header>
-                      <h3>AWS Academy Cloud Architecting</h3>
-                    </header>
-                    <ul>
-                      <li>
-                        November 13, 2022
-                      </li>
-
-                      <li>
-                        Architecting Solutions On AWS
-                      </li>
-                      <li>
-                        AWS Cloud Best Practices
-                      </li>
-                      <li>
-                        Building Infrastructure On AWS
-                      </li>
-
-
-
-                    </ul>
-
-                    <footer>
-                      <ul class="actions">
-                        <li>
-                          <a href="https://www.credly.com/go/o9WohcuP" class="button alt">Certificate</a>
-                        </li>
-                      </ul>
-                    </footer>
-                  </section>
-                </div>
-
-              </div>
-
-
-            </section>
-          </div>
-
-          <div class="col-4 col-12-medium">
-            <section>
-              <ul class="social" <li>
-                <a class="icon brands fa-linkedin-in" href="https://www.linkedin.com/in/vip13/"><span class="label">LinkedIn</span></a>
-                </li>
-              </ul>
-              <ul class="contact">
-                <li>
-                  <h3>Address</h3>
-                  <p>
-                    Alandi Pune<br />
-                    Dehu Phata <br />
-                  </p>
-                </li>
-                <li>
-                  <h3>Mail</h3>
-                  <p>01vipulrpatel@gmail.com</p>
-                </li>
-                <li>
-                  <h3>Phone</h3>
-                  <p>9325748622</p>
-                </li>
-              </ul>
-            </section>
-          </div>
-          <div class="col-12">
-            <!-- Copyright -->
-            <div id="copyright">
-              <ul class="links">
-                <li>&copy; Untitled. All rights reserved.</li>
-                <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
+    <section aria-labelledby="more-h">
+      <div class="sec-head"><h2 id="more-h">More builds</h2><span class="eyebrow">Infrastructure &amp; tooling</span></div>
+      <ul class="rows">
+  <li><span class="when">2026</span><div><h3>Kubernetes homelab</h3><p>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</p></div><span class="st live">In progress</span></li>
+  <li><span class="when">2026</span><div><h3>Inbox Tracker</h3><p>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</p></div><span class="st live">Active</span></li>
+  <li><span class="when">2026</span><div><h3>Portala</h3><p>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p></div><span class="st live">In progress</span></li>
+</ul>
+
+    </section>
+
+    <section id="earlier" aria-labelledby="earlier-h">
+      <div class="sec-head"><h2 id="earlier-h">Earlier work</h2><span class="eyebrow">2022 – 2023</span></div>
+      <ul class="rows">
+  <li><span class="when">2023</span><div><h3>Three-factor authentication system</h3><p>A web service that adds an image-grid graphical password as a third login factor. Published in IJSER.</p></div><a href="pdf/research paper 2.pdf">Paper ↗</a></li>
+  <li><span class="when">2023</span><div><h3>Python intern, A Plus Topper</h3><p>Extended existing Django applications with new features.</p></div><span class="st">Internship</span></li>
+  <li><span class="when">2022</span><div><h3>Smart Dairy</h3><p>Automated feeding and temperature control for a dairy farm, with a web client for remote monitoring.</p></div><a href="https://github.com/vrpatel01/Smart_Dary">GitHub ↗</a></li>
+  <li><span class="when">2022</span><div><h3>Python developer intern, RFM Marketers</h3><p>Worked on existing Django apps, maintained the repository and merged development into production.</p></div><span class="st">Internship</span></li>
+</ul>
+
+    </section>
+
+    <section id="notes" aria-labelledby="notes-h">
+      <div class="sec-head"><h2 id="notes-h">Engineering notes</h2><span class="eyebrow">How I decide</span></div>
+      <div class="cols">
+        <ul class="rows adr">
+  <li><span class="when">ADR-007</span><div><h3>Typed answers never press keys</h3><p>A newline in typed text acted as Enter and submitted a form. Found by a browser test, fixed, asserted.</p></div></li>
+  <li><span class="when">ADR-008</span><div><h3>Say &#34;not enough yet&#34; until it is true</h3><p>No success rate is shown below five decided applications. Small samples are not findings.</p></div></li>
+  <li><span class="when">ADR-001</span><div><h3>Structure by funnel stage</h3><p>Module boundaries live in config and a test fails the build when they are crossed.</p></div></li>
+</ul>
+
+        <div><p class="eyebrow" style="margin-bottom:.75rem">Credentials</p>
+<ul class="cert">
+  <li>Architecting with Google Compute Engine<span>Nov 2022</span></li>
+  <li>AWS Academy Cloud Architecting<span>Nov 2022</span></li>
+  <li>NPTEL Cloud Computing, IIT Kharagpur (85%)<span>Oct 2022</span></li>
+  <li>Usable Security<span>Mar 2021</span></li>
+  <li>Algorithmic Toolbox<span>Apr 2020</span></li>
+</ul>
+</div>
       </div>
     </section>
+  </main>
+</div>
+<div class="contact" id="contact">
+  <div class="wrap" style="padding-top:clamp(3rem,7vw,5.5rem);padding-bottom:1rem">
+    <p class="eyebrow">Contact</p>
+    <h2>Have a systems problem worth solving?</h2>
+    <a class="mail" href="mailto:01vipulrpatel@gmail.com">01vipulrpatel@gmail.com</a>
+    <footer><span>© 2026 Vipul Patel</span><span><a href="https://www.linkedin.com/in/vip13/">LinkedIn</a> · <a href="https://github.com/vrpatel01">GitHub</a></span></footer>
   </div>
+</div>
 
-  <!-- Scripts -->
-  <script src="assets/js/jquery.min.js"></script>
-  <script src="assets/js/jquery.dropotron.min.js"></script>
-  <script src="assets/js/browser.min.js"></script>
-  <script src="assets/js/breakpoints.min.js"></script>
-  <script src="assets/js/util.js"></script>
-  <script src="assets/js/main.js"></script>
-</body>
-
+<style>
+#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
+#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary:hover{border-color:#ffb454}
+#vp-switch[open] summary{border-color:#ffb454}
+#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
+#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
+#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
+#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
+#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
+</style>
+<details id="vp-switch">
+  <summary aria-label="Change theme. Current theme: Editorial">Theme: Editorial</summary>
+  <nav class="vp-panel" aria-label="Themes">    <a href="bento/">Bento</a>    <a href="dashboard/">Dashboard</a>    <a href="editorial/" aria-current="page">Editorial</a>    <a href="evidence-wall/">Evidence wall</a>    <a href="repo/">Repo</a>    <a href="swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
+    <button type="button" id="vp-shuffle">Shuffle</button>
+  </nav>
+</details>
+<script>
+(function(){var K="vp-theme",ME="editorial",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="",file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script><script>
+(function(){var r=document.documentElement,k='pt-mode-editorial',b=document.getElementById('theme');
+try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
+if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+</script></body>
 </html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Vipul Patel · Software engineer</title>
+<meta name="description" content="Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.">
+<meta name="portfolio-theme" content="dashboard">
+<link rel="canonical" href="https://vrpatel01.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"]{
+  --bg:#0b0c0f; --panel:#15171c; --panel-h:#1b1e24; --line:#2a2e36; --ink:#c9ced8; --strong:#f2f4f8; --muted:#8b93a1;
+  --green:#73bf69; --orange:#ff9830; --blue:#6ea6ff; --red:#f2495c; --yellow:#f2cc0c; color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eef0f3; --panel:#ffffff; --panel-h:#f6f7f9; --line:#d8dce3; --ink:#2b323d; --strong:#0d1117; --muted:#5a6575;
+  --green:#1f7a2e; --orange:#a85a00; --blue:#1b57c4; --red:#b3122a; --yellow:#7a6200; color-scheme:light;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .94rem/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--orange);color:#000;padding:.5rem 1rem;z-index:20}
+.skip:focus{left:0}
+.m{font-family:"JetBrains Mono",ui-monospace,monospace}
+.top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem clamp(.8rem,2vw,1.4rem);border-bottom:1px solid var(--line);background:var(--panel)}
+.crumb{font:.8rem "JetBrains Mono",monospace;color:var(--muted)}
+.crumb b{color:var(--strong);font-weight:500}
+.top .sp{flex:1}
+.var{display:flex;align-items:center;gap:.5rem;font:.75rem "JetBrains Mono",monospace;color:var(--muted)}
+.var span{background:var(--bg);border:1px solid var(--line);color:var(--strong);padding:.2rem .6rem;border-radius:3px}
+.toggle{background:var(--bg);border:1px solid var(--line);color:var(--ink);font:.75rem "JetBrains Mono",monospace;padding:.25rem .65rem;border-radius:3px;cursor:pointer}
+.toggle:hover{border-color:var(--orange);color:var(--orange)}
+main{padding:clamp(.8rem,2vw,1.4rem);max-width:96rem;margin:0 auto}
+.title{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;margin:.2rem 0 1.1rem}
+h1{margin:0;font:600 clamp(1.5rem,2.6vw,2rem)/1.15 Inter,sans-serif;color:var(--strong);letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.75rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem .8rem;border-bottom:1px solid var(--line);font:500 .8rem Inter,sans-serif;color:var(--strong)}
+.ph small{font:.68rem "JetBrains Mono",monospace;color:var(--muted);font-weight:400}
+.pb{padding:.9rem .9rem 1rem;flex:1}
+h2{margin:0;font:inherit}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media (max-width:1100px){.s3{grid-column:span 6}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media (max-width:560px){.s3{grid-column:span 12}}
+.stat .v{font:500 2.7rem/1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.stat .l{margin-top:.5rem;color:var(--muted);font-size:.82rem}
+.stat.g .v{color:var(--green)}.stat.o .v{color:var(--orange)}.stat.b .v{color:var(--blue)}.stat.y .v{color:var(--yellow)}
+.stat .src{margin-top:.8rem;font:.68rem "JetBrains Mono",monospace;color:var(--muted)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.4rem .6rem;border-bottom:1px solid var(--line)}
+td{padding:.65rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--panel-h)}
+td.n{color:var(--strong);font-weight:500;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font:.72rem "JetBrains Mono",monospace;padding:.1rem .55rem;border-radius:3px;border:1px solid var(--line);white-space:nowrap}
+.pill::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--green)}.pill.wip{color:var(--orange)}
+@media (max-width:700px){.hide-s{display:none}}
+/* timeline */
+.tl{width:100%;height:auto;display:block}
+.tl text{font:10px "JetBrains Mono",monospace;fill:var(--muted)}
+.tl .lab{fill:var(--ink);font-size:10.5px}
+.tl .grid{stroke:var(--line);stroke-width:1}
+.tl .b1{fill:var(--blue)}.tl .b2{fill:var(--green)}.tl .b3{fill:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.7rem;font:.7rem "JetBrains Mono",monospace;color:var(--muted)}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+/* lists */
+ul.plain{list-style:none;margin:0;padding:0}
+.rule{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .id{font:.7rem "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap;padding-top:.15rem;min-width:4.4rem}
+.rule b{color:var(--strong);font-weight:500;display:block}
+.rule span{color:var(--muted);font-size:.84rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips li{list-style:none;font:.72rem "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);padding:.2rem .6rem;border-radius:3px}
+.kv{display:grid;grid-template-columns:7rem 1fr;gap:.45rem .8rem;font-size:.9rem;margin:0}
+.kv dt{color:var(--muted);font:.72rem "JetBrains Mono",monospace;padding-top:.15rem}.kv dd{margin:0;color:var(--strong)}
+footer{padding:1.2rem clamp(.8rem,2vw,1.4rem) 2rem;font:.72rem "JetBrains Mono",monospace;color:var(--muted);text-align:center}
+
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="top">
+  <span class="crumb">Dashboards / Portfolio / <b>Vipul Patel</b></span>
+  <span class="sp"></span>
+  <label class="var" for="role">role <span id="role">backend · platform · ai tooling</span></label>
+  <button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
+</div>
+
+<main id="main">
+  <div class="title">
+  <h1>Vipul Patel</h1>
+  <p class="sub">Software engineer. Backend, Platform, AI tooling. Pune, India.</p>
+</div>
+
+  <div class="grid">
+    <section class="panel stat g s3" aria-labelledby="st1" title="Source: daka repo: 2,690 test functions in 134 files"><div class="ph"><h2 id="st1">Automated tests</h2><small>daka</small></div><div class="pb"><div class="v">2,600+</div><div class="l">across 134 test files</div><div class="src">as of 2026-11-17</div></div></section>
+<section class="panel stat o s3" aria-labelledby="st2" title="Source: daka/docs/adr"><div class="ph"><h2 id="st2">Written design decisions (ADRs)</h2><small>daka</small></div><div class="pb"><div class="v">11</div><div class="l">written up as ADRs</div><div class="src">as of 2026-11-17</div></div></section>
+<section class="panel stat b s3" aria-labelledby="st3" title="Source: daka discovery notes (ADR-005, ADR-006)"><div class="ph"><h2 id="st3">Job-board readers</h2><small>daka</small></div><div class="pb"><div class="v">~20</div><div class="l">checked weekly by a canary</div><div class="src">as of 2026-11-17</div></div></section>
+<section class="panel stat y s3" aria-labelledby="st4" title="Source: homelab repo"><div class="ph"><h2 id="st4">Nodes in the homelab cluster</h2><small>homelab</small></div><div class="pb"><div class="v">3</div><div class="l">k3d on WSL2, Prometheus + Grafana</div><div class="src">as of 2026-11-17</div></div></section>
+
+    <section class="panel s8" aria-labelledby="pr-h"><div class="ph"><h2 id="pr-h">Projects</h2><small>4 rows</small></div>
+  <div class="pb" style="padding:0"><table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="hide-s">What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="n">DAKA</td><td><span class="pill ok">active</span></td><td class="hide-s">A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.</td></tr>
+      <tr><td class="n"><a href="https://github.com/vrpatel01/homelab">Kubernetes homelab</a></td><td><span class="pill wip">in progress</span></td><td class="hide-s">3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</td></tr>
+      <tr><td class="n"><a href="../inbox-tracker/privacy.html">Inbox Tracker</a></td><td><span class="pill ok">active</span></td><td class="hide-s">Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</td></tr>
+      <tr><td class="n">Portala</td><td><span class="pill wip">in progress</span></td><td class="hide-s">Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</td></tr>
+    </tbody></table></div></section>
+
+    <section class="panel s4" aria-labelledby="g-h"><div class="ph"><h2 id="g-h">Guardrails built into DAKA</h2><small>by design</small></div>
+  <div class="pb"><ul class="plain">
+<li class="rule"><span class="id">G-01</span><div><b>Stops at Submit</b><span>A person presses every button.</span></div></li><li class="rule"><span class="id">G-02</span><div><b>Send guard</b><span>Daily caps and a halt switch only I can clear.</span></div></li><li class="rule"><span class="id">G-03</span><div><b>Posting text is data</b><span>Never obeyed, even when it addresses an AI.</span></div></li><li class="rule"><span class="id">G-04</span><div><b>Claims checked</b><span>Resume bullets trace to a source file.</span></div></li>  </ul></div></section>
+
+    <section class="panel s12" aria-labelledby="tl-h"><div class="ph"><h2 id="tl-h">Career timeline</h2><small>2020 – 2026</small></div>
+  <div class="pb">
+    <svg class="tl" viewBox="0 0 960 190" role="img" aria-label="Timeline of certificates, internships and projects from 2020 to 2026. Dashed bars have approximate dates.">
+      <text class="lab" x="0" y="48">Courses</text><text class="lab" x="0" y="88">Internships</text><text class="lab" x="0" y="128">Projects</text>
+      <g transform="translate(90 0)">
+        <g class="grid"><line x1="0" y1="20" x2="0" y2="150"/><line x1="120" y1="20" x2="120" y2="150"/><line x1="240" y1="20" x2="240" y2="150"/><line x1="360" y1="20" x2="360" y2="150"/><line x1="480" y1="20" x2="480" y2="150"/><line x1="600" y1="20" x2="600" y2="150"/><line x1="720" y1="20" x2="720" y2="150"/></g>
+<text x="0" y="172" text-anchor="middle">2020</text><text x="120" y="172" text-anchor="middle">2021</text><text x="240" y="172" text-anchor="middle">2022</text><text x="360" y="172" text-anchor="middle">2023</text><text x="480" y="172" text-anchor="middle">2024</text><text x="600" y="172" text-anchor="middle">2025</text><text x="720" y="172" text-anchor="middle">2026</text><rect class="b1" x="340.0" y="36" width="10" height="16" rx="2"><title>Architecting with Google Compute Engine, Nov 2022</title></rect><rect class="b1" x="340.0" y="36" width="10" height="16" rx="2"><title>AWS Academy Cloud Architecting, Nov 2022</title></rect><rect class="b1" x="330.0" y="36" width="10" height="16" rx="2"><title>NPTEL Cloud Computing, IIT Kharagpur, Oct 2022</title></rect><rect class="b1" x="140.0" y="36" width="10" height="16" rx="2"><title>Usable Security, Mar 2021</title></rect><rect class="b1" x="30.0" y="36" width="10" height="16" rx="2"><title>Algorithmic Toolbox, Apr 2020</title></rect><rect class="b2" x="360.0" y="76" width="30.0" height="16" rx="2"><title>Python intern, A Plus Topper, Jan - Mar 2023</title></rect><rect class="b2" x="290.0" y="76" width="20.0" height="16" rx="2"><title>Python developer intern, RFM Marketers, Jun - Jul 2022</title></rect><rect x="240.0" y="116" width="240.0" height="16" rx="2" fill="none" stroke="var(--orange)" stroke-dasharray="4 3"><title>Three-factor authentication system, dates approximate</title></rect><rect x="240.0" y="116" width="240.0" height="16" rx="2" fill="none" stroke="var(--orange)" stroke-dasharray="4 3"><title>Smart Dairy, dates approximate</title></rect><rect class="b3" x="770.0" y="116" width="60.0" height="16" rx="2" fill-opacity=".75"><title>DAKA, from 2026-06</title></rect><rect class="b3" x="780.0" y="116" width="50.0" height="16" rx="2" fill-opacity=".75"><title>Kubernetes homelab, from 2026-07</title></rect>      </g>
+    </svg>
+    <div class="legend"><span><i style="background:var(--blue)"></i>courses and certificates</span><span><i style="background:var(--green)"></i>internships</span><span><i style="background:var(--orange)"></i>projects (dashed: earlier projects with approximate dates)</span></div>
+  </div></section>
+
+    <section class="panel s6" aria-labelledby="dc-h"><div class="ph"><h2 id="dc-h">Decisions</h2><small>ADR log</small></div>
+  <div class="pb"><ul class="plain">
+<li class="rule"><span class="id">ADR-007</span><div><b>Typed answers never press keys</b><span>A newline in typed text acted as Enter and submitted a form. Found by a browser test, fixed, asserted.</span></div></li><li class="rule"><span class="id">ADR-008</span><div><b>Say &#34;not enough yet&#34; until it is true</b><span>No success rate is shown below five decided applications. Small samples are not findings.</span></div></li><li class="rule"><span class="id">ADR-001</span><div><b>Structure by funnel stage</b><span>Module boundaries live in config and a test fails the build when they are crossed.</span></div></li>  </ul></div></section>
+
+    <section class="panel s3" aria-labelledby="cr-h"><div class="ph"><h2 id="cr-h">Credentials</h2><small>5</small></div>
+  <div class="pb"><ul class="plain">
+<li class="rule"><span class="id">2022</span><div><b>Google Compute Engine</b></div></li><li class="rule"><span class="id">2022</span><div><b>AWS Academy Architecting</b></div></li><li class="rule"><span class="id">2022</span><div><b>NPTEL Cloud Computing</b><span>85%</span></div></li><li class="rule"><span class="id">2021</span><div><b>Usable Security</b></div></li><li class="rule"><span class="id">2020</span><div><b>Algorithmic Toolbox</b></div></li>  </ul></div></section>
+
+    <section class="panel s3" aria-labelledby="sk-h"><div class="ph"><h2 id="sk-h">Stack</h2><small>tags</small></div>
+  <div class="pb"><ul class="chips"><li>Python</li><li>SQLite</li><li>Django</li><li>Kubernetes</li><li>k3d</li><li>Helm</li><li>Prometheus</li><li>Grafana</li></ul></div></section>
+
+    <section class="panel s12" aria-labelledby="ct-h"><div class="ph"><h2 id="ct-h">Contact</h2><small>open</small></div>
+  <div class="pb"><dl class="kv"><dt>email</dt><dd><a href="mailto:01vipulrpatel@gmail.com">01vipulrpatel@gmail.com</a></dd><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/vip13/">vip13</a></dd><dt>github</dt><dd><a href="https://github.com/vrpatel01">vrpatel01</a></dd></dl></div></section>
+
+  </div>
+</main>
+<footer>Vipul Patel · 2026 · numbers dated and sourced above</footer>
+<style>
+#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
+#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary:hover{border-color:#ffb454}
+#vp-switch[open] summary{border-color:#ffb454}
+#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
+#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
+#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
+#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
+#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
+#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
+</style>
+<details id="vp-switch">
+  <summary aria-label="Change theme. Current theme: Dashboard">Theme: Dashboard</summary>
+  <nav class="vp-panel" aria-label="Themes">    <a href="../bento/">Bento</a>    <a href="../dashboard/" aria-current="page">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/">Evidence wall</a>    <a href="../repo/">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
+    <button type="button" id="vp-shuffle">Shuffle</button>
+  </nav>
+</details>
+<script>
+(function(){var K="vp-theme",ME="dashboard",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script><script>
+(function(){var r=document.documentElement,k='pt-mode-dashboard',b=document.getElementById('theme');
+try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
+if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+</script></body>
+</html>
