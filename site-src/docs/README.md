@@ -8,6 +8,7 @@ Everything about how the portfolio site works. Start with the document that matc
 | Understand how the whole thing fits together | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Follow a process step by step (edit, publish, roll back, refresh numbers) | [FLOWS.md](FLOWS.md) |
 | Set up a machine, run commands, fix an error | [OPERATIONS.md](OPERATIONS.md) |
+| See the starting defects and first local revamp checkpoint | [2026-12-02 audit](audit/2026-12-02.md) |
 | Add, change or adapt a theme | [THEMES.md](THEMES.md) |
 | Know which theme reads which field | [FIELD-USAGE.md](FIELD-USAGE.md) (generated) |
 | Add images | [adr/ADR-002-images.md](adr/ADR-002-images.md) (proposed, not built) |

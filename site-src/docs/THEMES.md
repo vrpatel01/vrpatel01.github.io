@@ -13,7 +13,7 @@ A folder `site-src/themes/<id>/` with four files. The build turns the shared dat
 | `layout.html` | Composes the page: header, sections, order. Extends `base.html` and fills `{% block body %}` (and optionally `{% block scripts %}`) |
 | `components.html` | Jinja macros that render the pieces |
 
-`themes/_shared/` holds what every theme shares (`base.html`, `switcher.html`, `chooser.js`). `themes/_template/` is the scaffold for a new theme. Folders starting with `_` are never built as themes.
+`themes/_shared/` holds the page shell, header controls (`switcher.html` and `switcher.css`) and landing script. `themes/_template/` is the scaffold for a new theme. Folders starting with `_` are never built as themes.
 
 ### The contract
 
@@ -25,10 +25,10 @@ A folder `site-src/themes/<id>/` with four files. The build turns the shared dat
 - a skip link (`class="skip"`) to the main content;
 - a light/dark toggle button with `id="theme"` (the shared script wires it up);
 - visible keyboard focus;
-- no horizontal overflow at 390, 820 and 1440 px;
+- no horizontal overflow at 320, 390, 820 and 1440 px;
 - real content only from the data (no facts, numbers, dates or links typed into a theme). Design wording such as "Let's talk about your systems" is allowed.
 
-Everything else (palette, type, structure, motion) is free. The theme menu is added by the shared base; do not build your own.
+Everything else (palette, type, structure, motion) is free. Include `{% include "switcher.html" %}` once in the header; it supplies the theme menu and mode button. Leave enough room for both controls to wrap on narrow screens. Do not add a second switcher.
 
 ### Rules for writing templates
 
@@ -74,7 +74,7 @@ Everything else (palette, type, structure, motion) is free. The theme menu is ad
 
 ### repo
 - Header with a repository-style path, tabs, a file-tree table, the README body (Projects, Decisions, History, Credentials, Contact) and an About sidebar. No GitHub logo or branding.
-- The "latest commit" line in the tree is decorative text, not real history.
+- The file tree is an index of page sections. Its rows link to real anchors, not commits or file modification dates.
 
 ### evidence-wall
 - A pinboard. Cards have ids `c-<project id>` and `c-ADR-xxx`. Red strings are drawn by an inline script from `data-links`: each decision note links to its `project`, and a project links to its `related` projects.

@@ -69,7 +69,7 @@ Re-measure it from the real source, then edit `facts.json` (`value`, `as_of`, `s
 ### Change a theme's look
 Edit only that theme's `theme.css`, `layout.html` or `components.html`. Rules:
 - Keep the seven required macros: `hero`, `featured`, `projects`, `history`, `notes`, `credentials`, `contact`. A test checks this.
-- Keep: one `h1`, a skip link, the light/dark toggle (`id="theme"`), visible focus, no horizontal overflow at 390, 820 and 1440 px.
+- Keep one `h1`, a skip link and visible focus. Include `switcher.html` once in the header for the shared controls. Check 320, 390, 820 and 1440 px. Let page content grow, wrap navigation instead of nesting a scroller, and keep page scrolling usable without a default scrollbar.
 - A macro named like a data variable (`projects`, `history`, `notes`, `credentials`, `featured`) hides that data inside its own file. Pass data in as macro arguments.
 - Something every theme should share goes in `themes/_shared/` or in the data, not copied into one theme.
 
@@ -91,13 +91,13 @@ From the repository root:
 ```bash
 python site-src/build.py build
 python -m unittest discover -s site-src/tests -t site-src
-python site-src/scripts/check_browser.py --visits 30     # needs Playwright and Chromium; takes a few minutes
+python site-src/scripts/check_browser.py --require-scrollbars  # on Windows with native bars
 ```
 
 - `build` must print no error. It refuses bad data (missing fields, a number without date or source, two featured projects).
-- All tests must pass. A skipped banned-strings test means `.banned.json` is missing: tell the owner.
-- The browser check covers overflow at three widths, the random landing, stickiness, the `?theme=` override, shuffle and the no-JavaScript fallback. If you cannot run it, say so; do not claim it passed.
-- Look at the result. Open `index.html`, or the theme you touched, at desktop and phone width.
+- All tests must pass. A skipped private-list test is not a privacy pass. For a match, use the page and list entry number to find the source locally. Never paste the value, the page dump or the private list into a report.
+- The browser check builds a temporary copy. It tests each weight interval directly; `--visits N` adds an optional sample, not a requirement to see every theme by chance. It also checks layouts, saved mode, theme selection and the no-JavaScript path.
+- For a UI change, keep viewport screenshots outside the checkout and inspect the affected views in both colours. See [OPERATIONS.md](OPERATIONS.md) for the Windows capture command, the scrollbar probe and the release checklist. Report missing checks rather than counting them as passes.
 
 Windows notes: `LF will be replaced by CRLF` warnings are harmless. If port 8000 is busy, use another port for previews (`python site-src/build.py serve 8123`).
 

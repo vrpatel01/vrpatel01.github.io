@@ -3,21 +3,21 @@
 {% block body %}
 <a class="skip" href="#readme">Skip to README</a>
 <header class="gh"><div class="in">
-  <div class="path">{{ c.folder() }}<a href="{{ profile.links.github }}">{{ profile.handle }}</a><span aria-hidden="true">/</span><b>portfolio</b><span class="badge">Public</span><span class="sp"></span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div>
+  <div class="path">{{ c.folder() }}<a href="{{ profile.links.github }}">{{ profile.handle }}</a><span aria-hidden="true">/</span><b>portfolio</b><span class="badge">Public</span>{% include "switcher.html" %}</div>
   <nav class="tabs" aria-label="Repository sections"><a href="#readme" aria-current="page">README</a><a href="#projects">Projects <span class="c">{{ projects | length }}</span></a><a href="#decisions">Decisions <span class="c">{{ notes | length }}</span></a><a href="#history">History</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="layout">
 <main>
   <div class="box" aria-label="Files">
-    <div class="bh"><span class="who">{{ profile.first_name | lower }}</span><span class="msg">Add {{ featured.title }} case study and homelab status</span></div>
+    <div class="bh"><span class="who">Portfolio index</span></div>
     <table class="tree"><tbody>
-      <tr><td class="nm">{{ c.folder() }}<a href="#projects">projects/</a></td><td class="ds">{{ projects | map(attribute='title') | join(', ') }}</td><td class="wh">2026</td></tr>
-      <tr><td class="nm">{{ c.folder() }}<a href="#decisions">decisions/</a></td><td class="ds">{{ notes | map(attribute='id') | join(', ') }}</td><td class="wh">2026</td></tr>
-      <tr><td class="nm">{{ c.folder() }}<a href="#history">history/</a></td><td class="ds">Internships, research, earlier projects</td><td class="wh">2022 – 2023</td></tr>
-      <tr><td class="nm">{{ c.folder() }}<a href="#credentials">credentials/</a></td><td class="ds">Cloud and security coursework</td><td class="wh">2020 – 2022</td></tr>
-      <tr><td class="nm">{{ c.file() }}<a href="#readme">README.md</a></td><td class="ds">Who I am and how I work</td><td class="wh">today</td></tr>
-      <tr><td class="nm">{{ c.file() }}<a href="#contact">CONTACT.md</a></td><td class="ds">Email, LinkedIn, GitHub</td><td class="wh">today</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#projects">projects/</a></td><td class="ds">{{ projects | map(attribute='title') | join(', ') }}</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#decisions">decisions/</a></td><td class="ds">{{ notes | map(attribute='id') | join(', ') }}</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#history">history/</a></td><td class="ds">Earlier work</td></tr>
+      <tr><td class="nm">{{ c.folder() }}<a href="#credentials">credentials/</a></td><td class="ds">Coursework</td></tr>
+      <tr><td class="nm">{{ c.file() }}<a href="#readme">README.md</a></td><td class="ds">Who I am and how I work</td></tr>
+      <tr><td class="nm">{{ c.file() }}<a href="#contact">CONTACT.md</a></td><td class="ds">How to reach me</td></tr>
     </tbody></table>
   </div>
 

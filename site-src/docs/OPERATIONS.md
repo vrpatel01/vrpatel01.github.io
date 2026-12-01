@@ -25,7 +25,7 @@ Then recreate the private-strings file, which is deliberately not in git:
 # (a phone number, an address, an employer name). Ask the owner for the contents.
 ```
 
-Without it the privacy test is skipped (the build still works). Do not guess the contents and never commit the file.
+Without it the privacy test is skipped (the build still works). A skip does not clear a release. Get the file privately from the owner; do not guess its contents, print it or commit it. An actual match reports the affected page and the one-based list entry number, not the matched text.
 
 ## 3. Commands (from the repository root)
 
@@ -36,7 +36,8 @@ Without it the privacy test is skipped (the build still works). Do not guess the
 | `python site-src/build.py themes` | List themes with rotation, weight and default mode |
 | `python site-src/build.py new-theme <name>` | Scaffold a new theme (starts out of rotation) |
 | `python -m unittest discover -s site-src/tests -t site-src` | The unit tests (25 when written), about 2 seconds |
-| `python site-src/scripts/check_browser.py [--visits N]` | Browser checks (27), a few minutes |
+| `python site-src/scripts/check_browser.py` | Serve a temporary build on loopback; check layouts, theme selection and keyboard behaviour. Does not refresh the committed pages |
+| `python site-src/scripts/check_browser.py --help` | Options for native scrollbar verification, viewport screenshots and optional random visits |
 | `python site-src/scripts/field_usage.py [--write]` | Which theme reads which data field; `--write` refreshes `docs/FIELD-USAGE.md` |
 
 ## 4. Preview
@@ -50,9 +51,22 @@ Without it the privacy test is skipped (the build still works). Do not guess the
 ```bash
 python site-src/build.py build
 python -m unittest discover -s site-src/tests -t site-src
-python site-src/scripts/check_browser.py --visits 30     # when markup, CSS or data affecting layout changed
+python site-src/scripts/check_browser.py                 # when markup, CSS or data affecting layout changed
 git status                                                # source and rebuilt pages should both be listed
 ```
+
+For Windows UI acceptance, run the browser check with these flags **instead of** the plain invocation:
+
+```powershell
+$shots = Join-Path $env:TEMP 'portfolio-review'
+python site-src\scripts\check_browser.py --require-scrollbars --screenshots "$shots"
+```
+
+The probe must measure a non-zero native scrollbar. The page edge should then have no scrollbar gutter, and the Repo tabs should wrap. Inspect the viewport captures, not full-page screenshots. An overlay-scrollbar device can still run the ordinary checks, but a `SKIP native scrollbar check` is not Windows scrollbar acceptance. Toggle colour mode in the local preview and inspect the second palette too.
+
+The `INFO` lines at 390 px are diagnostics, not release gates: they count small controls outside running text and sample text on solid backgrounds in each colour mode. They do not measure text over images, gradients, or SVGs and do not replace a keyboard or screen-reader review. `FAIL` lines affect the exit code.
+
+**Handoff and release:** review `git diff --stat` and `git status --short`. Commit only the intended source, matching pages and documentation on the topic branch. Record the commit, commands, results, skips and any remaining manual checks. This is local acceptance, not proof of a deployment. Only after owner-authorised publication, follow [FLOWS.md, sections 6 and 7](FLOWS.md) to verify the live routes and the visible change or roll back with a revert.
 
 ## 6. Troubleshooting
 
@@ -66,7 +80,9 @@ git status                                                # source and rebuilt p
 | `test_banned_strings_never_reach_output` fails | A private string is in the data or a theme | Remove it from the source. Do not paste the string into messages or commits |
 | `test_internal_links_resolve` fails | A site-relative link has no file (for example a new PDF is not in `pdf/`) | Add the file or fix the link |
 | `test_inbox_tracker_is_byte_identical_to_live` fails | Something changed `inbox-tracker/` | Restore it with `git checkout -- inbox-tracker` |
-| Browser check slow | Web fonts load for every layout visit | Expected: layout phase takes about 3 minutes. Landing phases block fonts |
+| The landing check reports an unexpected theme | A known draw near one end of a configured weight interval selected the wrong page | Inspect the rotation, weights and chooser. Extra `--visits N` counts are diagnostic; do not keep rerunning until a distribution looks right |
+| Native scrollbar probe measures zero | Browser or OS uses hidden or overlay bars | Record the limitation and repeat on Windows with native bars; do not waive a non-zero page gutter |
+| Browser check slow | Web fonts load for every layout visit | Landing checks block fonts, layout checks do not; use the local unit suite for fast feedback |
 | Browser check cannot start | Playwright or Chromium not installed | Install them (section 1), or report that the check was not run |
 | Always the same theme on `/` | The choice is kept per browser session | Use a private window, pass `?theme=...`, or press Shuffle |
 | Page looks old after a push | GitHub Pages lag or a cached copy | Wait a minute; add `?nocache=123` to the URL |

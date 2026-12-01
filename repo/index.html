@@ -6,10 +6,15 @@
 <meta name="description" content="Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.">
 <meta name="portfolio-theme" content="repo">
 <link rel="canonical" href="https://vrpatel01.github.io/">
+<script>
+(function(){try{var mode=localStorage.getItem('pt-mode-repo');if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 :root,:root[data-theme="dark"]{--bg:#0d1117;--canvas:#161b22;--line:#30363d;--ink:#c9d1d9;--strong:#f0f6fc;--muted:#8b949e;--link:#58a6ff;--ok:#3fb950;--wip:#d29922;--tag:#1f6feb33;--tag-ink:#79c0ff;color-scheme:dark}
 :root[data-theme="light"]{--bg:#ffffff;--canvas:#f6f8fa;--line:#d0d7de;--ink:#24292f;--strong:#0b0f14;--muted:#57606a;--link:#0550ae;--ok:#1a7f37;--wip:#8a5a00;--tag:#ddf4ff;--tag-ink:#0550ae;color-scheme:light}
 *{box-sizing:border-box}
@@ -17,7 +22,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 .95rem/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:0;background:var(--link);color:#fff;padding:.5rem 1rem;z-index:20}
+.skip{position:absolute;left:-999px;top:0;background:var(--link);color:var(--bg);padding:.5rem 1rem;z-index:20}
 .skip:focus{left:0}
 .m{font-family:"JetBrains Mono",ui-monospace,monospace}
 .gh{background:var(--canvas);border-bottom:1px solid var(--line)}
@@ -28,13 +33,13 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .sp{flex:1}
 .toggle{background:var(--bg);border:1px solid var(--line);color:var(--ink);font:500 .8rem Inter,sans-serif;padding:.3rem .7rem;border-radius:6px;cursor:pointer}
 .toggle:hover{border-color:var(--link)}
-.tabs{display:flex;gap:.2rem;margin-top:.9rem;overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem;margin-top:.9rem}
 .tabs a{padding:.55rem .9rem;color:var(--ink);font-size:.9rem;border-bottom:2px solid transparent;white-space:nowrap}
 .tabs a:hover{text-decoration:none;background:var(--bg);border-radius:6px 6px 0 0}
 .tabs a[aria-current]{border-bottom-color:#f78166;font-weight:600;color:var(--strong)}
 .tabs .c{background:var(--line);border-radius:999px;font-size:.72rem;padding:.02rem .45rem;margin-left:.3rem}
 .layout{max-width:80rem;margin:0 auto;padding:1.4rem clamp(1rem,3vw,2rem) 4rem;display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:2rem}
-@media (max-width:900px){.layout{grid-template-columns:1fr}}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .box{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);margin-bottom:1.2rem}
 .box .bh{background:var(--canvas);padding:.65rem 1rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:center;font-size:.88rem;flex-wrap:wrap}
 .box .bh .who{font-weight:600;color:var(--strong)}
@@ -46,10 +51,8 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .tree .nm{white-space:nowrap}
 .tree .nm a{color:var(--strong)}
 .tree .ds{color:var(--muted)}
-.tree .wh{color:var(--muted);text-align:right;white-space:nowrap}
 .ic{width:1rem;height:1rem;vertical-align:-3px;margin-right:.55rem;fill:var(--muted)}
 .ic.dir{fill:#54aeff}
-@media (max-width:620px){.tree .wh{display:none}}
 .readme .bh{font-weight:600;color:var(--strong)}
 .md{padding:1.6rem clamp(1rem,3vw,2.2rem) 2rem}
 .md h1{font:700 1.9rem/1.2 Inter,sans-serif;color:var(--strong);margin:0 0 .6rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
@@ -63,6 +66,11 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .md table{border-collapse:collapse;margin:0 0 1rem;width:100%;font-size:.9rem}
 .md th,.md td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left;vertical-align:top}
 .md th{background:var(--canvas)}
+@media (max-width:420px){
+  .tree td,.md td,.md th{padding:.45rem;overflow-wrap:anywhere}
+  .md td .st{display:inline-block;white-space:normal}
+  .side ul.l li{flex-wrap:wrap}
+}
 .st{font:500 .75rem Inter,sans-serif;padding:.05rem .55rem;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
 .st.ok{color:var(--ok)}.st.wip{color:var(--wip)}
 .side h2{font:600 1rem Inter,sans-serif;color:var(--strong);margin:0 0 .6rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
@@ -75,24 +83,59 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .side ul.l b{color:var(--ink);font-weight:500;min-width:4.6rem}
 footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:1.2rem}
 
-</style></head>
+.vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
+.vp-controls [hidden]{display:none!important}
+.vp-controls #theme,#vp-switch summary{min-height:44px}
+#vp-switch{position:relative;z-index:5;font:500 .875rem/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink)}
+#vp-switch summary{display:flex;align-items:center;gap:.5em;list-style:none;padding:0 .8rem;cursor:pointer;border:1px solid currentColor;border-radius:.45rem}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary::after{content:"";width:.4em;height:.4em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#vp-switch[open] summary::after{transform:rotate(225deg)}
+#vp-switch .vp-panel{position:absolute;right:0;top:calc(100% + .4rem);width:11rem;background:var(--tile,var(--panel,var(--canvas,var(--bg,var(--board)))));color:var(--ink);border:1px solid currentColor;border-radius:.45rem;padding:.25rem}
+#vp-switch a,#vp-switch button{display:flex;align-items:center;min-height:44px;width:100%;padding:.4rem .8rem;background:transparent;color:inherit;border:0;border-radius:.2rem;text-decoration:none;font:inherit;cursor:pointer}
+#vp-switch a[aria-current]{font-weight:700}
+#vp-switch a[aria-current]::after{content:"";width:.45em;height:.45em;margin-left:auto;border-radius:50%;background:currentColor}
+#vp-switch a:hover,#vp-switch button:hover{text-decoration:underline}
+#vp-switch :focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#vp-switch .vp-sep{border-top:1px solid currentColor;opacity:.35}</style></head>
 <body><a class="skip" href="#readme">Skip to README</a>
 <header class="gh"><div class="in">
-  <div class="path"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="https://github.com/vrpatel01">vrpatel01</a><span aria-hidden="true">/</span><b>portfolio</b><span class="badge">Public</span><span class="sp"></span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></div>
+  <div class="path"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="https://github.com/vrpatel01">vrpatel01</a><span aria-hidden="true">/</span><b>portfolio</b><span class="badge">Public</span><div class="vp-controls">
+<button hidden class="toggle" id="theme" type="button" aria-label="Dark mode">Light / dark</button>
+<details id="vp-switch">
+  <summary aria-label="Themes. Current theme: Repo">Themes</summary>
+  <div class="vp-panel" role="group" aria-label="Themes">    <a href="../bento/">Bento</a>    <a href="../dashboard/">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/">Evidence wall</a>    <a href="../repo/" aria-current="page">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
+    <button hidden type="button" id="vp-shuffle">Shuffle</button>
+  </div>
+</details>
+</div>
+<script>
+(function(){var K="vp-theme",ME="repo",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+var menu=document.getElementById('vp-switch'),shuffle=document.getElementById('vp-shuffle');
+document.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+shuffle.hidden=IDS.length<2;
+shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script></div>
   <nav class="tabs" aria-label="Repository sections"><a href="#readme" aria-current="page">README</a><a href="#projects">Projects <span class="c">4</span></a><a href="#decisions">Decisions <span class="c">3</span></a><a href="#history">History</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="layout">
 <main>
   <div class="box" aria-label="Files">
-    <div class="bh"><span class="who">vipul</span><span class="msg">Add DAKA case study and homelab status</span></div>
+    <div class="bh"><span class="who">Portfolio index</span></div>
     <table class="tree"><tbody>
-      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#projects">projects/</a></td><td class="ds">DAKA, Kubernetes homelab, Inbox Tracker, Portala</td><td class="wh">2026</td></tr>
-      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#decisions">decisions/</a></td><td class="ds">ADR-007, ADR-008, ADR-001</td><td class="wh">2026</td></tr>
-      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#history">history/</a></td><td class="ds">Internships, research, earlier projects</td><td class="wh">2022 – 2023</td></tr>
-      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#credentials">credentials/</a></td><td class="ds">Cloud and security coursework</td><td class="wh">2020 – 2022</td></tr>
-      <tr><td class="nm"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25z"/></svg><a href="#readme">README.md</a></td><td class="ds">Who I am and how I work</td><td class="wh">today</td></tr>
-      <tr><td class="nm"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25z"/></svg><a href="#contact">CONTACT.md</a></td><td class="ds">Email, LinkedIn, GitHub</td><td class="wh">today</td></tr>
+      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#projects">projects/</a></td><td class="ds">DAKA, Kubernetes homelab, Inbox Tracker, Portala</td></tr>
+      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#decisions">decisions/</a></td><td class="ds">ADR-007, ADR-008, ADR-001</td></tr>
+      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#history">history/</a></td><td class="ds">Earlier work</td></tr>
+      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#credentials">credentials/</a></td><td class="ds">Coursework</td></tr>
+      <tr><td class="nm"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25z"/></svg><a href="#readme">README.md</a></td><td class="ds">Who I am and how I work</td></tr>
+      <tr><td class="nm"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25z"/></svg><a href="#contact">CONTACT.md</a></td><td class="ds">How to reach me</td></tr>
     </tbody></table>
   </div>
 
@@ -100,7 +143,7 @@ footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:v
     <div class="bh">README.md</div>
     <div class="md">
       <h1>Vipul Patel</h1>
-<p>Software engineer: backend, platform and AI tooling. I build backend, platform and AI tooling, and document the decisions behind them.</p>
+<p>Software engineer. I build backend, platform and AI tooling, and document the decisions behind them.</p>
 <blockquote>Currently building <strong>DAKA</strong> and a <strong>Kubernetes homelab</strong>. Based in Pune, India.</blockquote>
 
 
@@ -149,36 +192,8 @@ footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:v
 </aside>
 </div>
 <footer>© 2026 Vipul Patel · a portfolio laid out like a repository</footer>
-<style>
-#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
-#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
-#vp-switch summary::-webkit-details-marker{display:none}
-#vp-switch summary:hover{border-color:#ffb454}
-#vp-switch[open] summary{border-color:#ffb454}
-#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
-#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
-#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
-#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
-#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
-#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
-</style>
-<details id="vp-switch">
-  <summary aria-label="Change theme. Current theme: Repo">Theme: Repo</summary>
-  <nav class="vp-panel" aria-label="Themes">    <a href="../bento/">Bento</a>    <a href="../dashboard/">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/">Evidence wall</a>    <a href="../repo/" aria-current="page">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
-    <button type="button" id="vp-shuffle">Shuffle</button>
-  </nav>
-</details>
 <script>
-(function(){var K="vp-theme",ME="repo",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
-try{sessionStorage.setItem(K,ME)}catch(e){}
-function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
-var links=document.querySelectorAll('#vp-switch a');
-for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
-document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
-})();
-</script><script>
 (function(){var r=document.documentElement,k='pt-mode-repo',b=document.getElementById('theme');
-try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
-if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+if(b){b.hidden=false;b.setAttribute('aria-pressed',String(r.dataset.theme==='dark'));b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem(k,n)}catch(e){}})}})();
 </script></body>
 </html>

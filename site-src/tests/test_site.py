@@ -10,6 +10,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -132,8 +133,11 @@ class SiteTests(unittest.TestCase):
         for t in themes:
             if t["id"] == self.data["site"]["fallback_theme"]:
                 t["in_rotation"] = False
-        ctx = build.context(self.data, themes, themes[0], True)
-        self.assertNotIn(self.data["site"]["fallback_theme"], ctx["theme_ids"])  # build() refuses this state (checked in build)
+        out = self.tmp / "invalid-fallback"
+        with patch.object(build, "load_themes", return_value=themes):
+            with self.assertRaisesRegex(SystemExit, "must exist and be in rotation"):
+                build.build(out)
+        self.assertFalse(out.exists(), "an invalid fallback must be refused before writing")
 
     # ---- output ---------------------------------------------------------
     def pages(self):
@@ -153,8 +157,9 @@ class SiteTests(unittest.TestCase):
             if "inbox-tracker" in p.parts:
                 continue
             text = p.read_text(encoding="utf-8")
-            for s in banned:
-                self.assertNotIn(s, text, f"{s!r} found in {p.relative_to(self.out)}")
+            for index, value in enumerate(banned, start=1):
+                if value in text:
+                    self.fail(f"{p.relative_to(self.out)} contains private-list entry {index}")
 
     def test_each_page_is_a_complete_document(self):
         for p in self.pages():

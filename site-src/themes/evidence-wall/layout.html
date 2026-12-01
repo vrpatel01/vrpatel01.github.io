@@ -2,7 +2,7 @@
 {% import "components.html" as c with context %}
 {% block body %}
 <a class="skip" href="#wall">Skip to the wall</a>
-<div class="top"><span class="t hand">the wall · {{ profile.name | lower }}</span><button class="toggle" id="theme" type="button" aria-label="Toggle board colour">Board colour</button></div>
+<div class="top"><span class="t hand">the wall · {{ profile.name | lower }}</span>{% include "switcher.html" %}</div>
 
 <main>
 <div class="wall" id="wall">

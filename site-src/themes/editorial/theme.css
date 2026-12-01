@@ -20,9 +20,10 @@ a:hover{color:var(--accent)}
 .eyebrow{font:600 .75rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 
 /* masthead */
-.mast{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--ink)}
+.mast{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--ink)}
 .mast .brand{font:500 1.15rem Fraunces,serif;text-decoration:none}
-.mast nav{display:flex;gap:1.5rem;align-items:center}
+.mast nav{display:flex;gap:1.5rem;align-items:center;margin-left:auto}
+.mast .vp-controls{margin-left:0}
 .mast nav a{font-size:.9rem;text-decoration:none;color:var(--muted)}
 .mast nav a:hover{color:var(--ink)}
 .toggle{font:500 .8rem Inter,sans-serif;background:none;border:1px solid var(--rule);color:var(--ink);padding:.35rem .7rem;border-radius:999px;cursor:pointer}

@@ -11,9 +11,9 @@ Start at [docs/README.md](docs/README.md). Editors and AI sessions: [docs/UPDATI
 ## Use it
 
 ```bash
-cd portfolio-design/site
+cd site-src                           # from the portfolio repository root
 pip install jinja2                    # only dependency
-python build.py build                 # writes dist/
+python build.py build                 # writes the generated pages into the repo root
 python build.py serve                 # build + http://localhost:8000
 python build.py themes                # list themes, rotation and weights
 python build.py new-theme my-theme    # scaffold a new theme (out of rotation)
@@ -24,10 +24,10 @@ python scripts/check_browser.py                 # overflow, random landing, no-J
 ## What gets built
 
 ```
-dist/
+repo root/
   index.html          fallback theme (full content for crawlers, link previews, no-JS) + the random-landing script
   <theme>/index.html  one page per theme, each with its own light/dark toggle and a theme switcher
-  inbox-tracker/, pdf/  copied unchanged from the live repo
+  inbox-tracker/, pdf/  left in place, unchanged
   .nojekyll
 ```
 
@@ -38,7 +38,7 @@ dist/
 - weighted random among themes with `in_rotation: true` (`weight` in `theme.json`; Swiss is 0.5)
 - stored in `sessionStorage` (`vp-theme`), so reloads and returning to `/` keep the same theme; a new session re-rolls
 - `/?theme=repo` forces a theme (use it for links you send to a specific audience), and `/repo/` is also a direct URL
-- the floating **Theme** menu lists every theme as a plain link (works without JavaScript) plus **Shuffle**
+- the header **Themes** menu lists the themes in rotation as plain links (also works without JavaScript); **Shuffle** and **Light / dark** appear when JavaScript is available
 
 ## Data (`data/*.json`)
 
@@ -77,7 +77,7 @@ A link with a null URL is left out of every page and counted in the build output
 4. `python build.py build`, `python -m unittest discover -s tests -t .`, `python scripts/check_browser.py`.
 5. Set `in_rotation: true` when happy.
 
-Every theme is a real page that some visitors will land on, so each must pass the same checks: one `h1`, skip link, light/dark toggle, no overflow at 390/820/1440, no console errors, no banned strings.
+Every theme needs one `h1`, a skip link, working appearance controls, no horizontal overflow at 320/390/820/1440, no console errors and no private-list matches.
 
 ## Publishing
 
@@ -86,10 +86,11 @@ From the repo root:
 ```bash
 python site-src/build.py build      # writes index.html, <theme>/ folders and .nojekyll into the repo root
 python -m unittest discover -s site-src/tests -t site-src
-git add -A && git commit && git push   # pushing main publishes the site
+python site-src/scripts/check_browser.py --require-scrollbars   # Windows release check
+git status --short                  # review source and generated changes together
 ```
 
-The build only replaces what it generates (`index.html`, one folder per theme, `.nojekyll`); `inbox-tracker/` and `pdf/` are never touched, and a theme id that matches a site folder is refused.
+Commit the reviewed source and rebuilt output together on a topic branch. Do not push `main` unless the owner says "publish". The [operations guide](docs/OPERATIONS.md) separates local acceptance, live checks and rollback. The build only replaces what it generates (`index.html`, one folder per theme, `.nojekyll`); `inbox-tracker/` and `pdf/` are left untouched.
 
 `site-src/.banned.json` (phone, address, employer name) is gitignored. Recreate it on a new machine, or the banned-strings test is skipped.
 

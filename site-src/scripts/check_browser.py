@@ -1,17 +1,13 @@
-"""Browser checks for the built site (needs Playwright + Chromium). Run from site/:  python scripts/check_browser.py [--visits N]
-
-1. Every theme page at 390, 820 and 1440 px: no horizontal overflow, no console errors, one h1.
-2. Random landing over real HTTP: many fresh visitors, every theme in rotation appears, weights roughly respected.
-3. Session stickiness, ?theme= override, shuffle button, and the no-JavaScript fallback.
-Exit code 1 if anything fails.
-"""
+"""Check theme layouts and visitor journeys in Chromium. See --help for optional probes."""
 from __future__ import annotations
 
+import argparse
 import functools
 import http.server
 import sys
 import threading
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
@@ -49,19 +45,98 @@ def theme_of(page) -> str:
     return page.evaluate("document.querySelector('meta[name=portfolio-theme]').content")
 
 
+def check_controls(pg, theme):
+    audit = (Path(__file__).with_name("appearance_audit.js")).read_text(encoding="utf-8")
+    def report_appearance():
+        metrics = pg.evaluate(audit)
+        mode = pg.locator("html").get_attribute("data-theme")
+        print(f"INFO {theme} @390/{mode}: low-contrast samples {metrics['lowContrast']}/{metrics['compared']}, "
+              f"controls below 44px {metrics['smallTargets']}")
+
+    report_appearance()
+    switch = pg.locator("#vp-switch")
+    trigger = switch.locator("summary")
+    trigger.focus()
+    trigger.press("Enter")
+    panel = switch.locator(".vp-panel")
+    fits = panel.evaluate("el => { const r=el.getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth }")
+    check(panel.is_visible() and fits, f"{theme}: keyboard opens the menu within the viewport")
+    controls = pg.locator("#theme, #vp-switch summary, #vp-switch a, #vp-switch button:not([hidden])")
+    ample = controls.evaluate_all("els => els.every(el => {const r=el.getBoundingClientRect(); return r.width>=44 && r.height>=44})")
+    check(ample, f"{theme}: appearance controls have 44px hit areas")
+    pg.keyboard.press("Tab")
+    pg.keyboard.press("Escape")
+    check(not panel.is_visible() and trigger.evaluate("el => el === document.activeElement"),
+          f"{theme}: Escape closes the menu and restores focus")
+    trigger.click()
+    pg.mouse.click(1, pg.viewport_size["height"] - 1)
+    check(not panel.is_visible(), f"{theme}: outside click closes the menu")
+    mode = pg.locator("html").get_attribute("data-theme")
+    pg.locator("#theme").click()
+    pg.reload(wait_until="domcontentloaded")
+    check(pg.locator("html").get_attribute("data-theme") == ("light" if mode == "dark" else "dark"),
+          f"{theme}: colour mode survives reload")
+    report_appearance()
+
+
+def weighted_landings(browser, base):
+    rotation = [t for t in build.load_themes() if t["in_rotation"]]
+    total = sum(t["weight"] for t in rotation)
+    start = 0
+    for theme in rotation:
+        # Exercise both ends of each interval, just inside the floating-point boundaries.
+        for fraction in (0.001, 0.999):
+            draw = (start + fraction * theme["weight"]) / total
+            ctx = nofonts(browser.new_context())
+            ctx.add_init_script(f"Math.random = () => {draw!r}")
+            pg = ctx.new_page()
+            pg.goto(f"{base}/", wait_until="networkidle")
+            actual = theme_of(pg)
+            check(actual == theme["id"], f"weighted landing at {draw:.6f}: expected {theme['id']}, got {actual}")
+            ctx.close()
+        start += theme["weight"]
+
+
 def main() -> int:
-    visits = int(sys.argv[sys.argv.index("--visits") + 1]) if "--visits" in sys.argv else 60
-    report = build.build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--visits", type=int, default=0, metavar="N",
+                        help="also sample N unmodified fresh visits; counts are informational")
+    parser.add_argument("--require-scrollbars", action="store_true",
+                        help="fail if Chromium cannot demonstrate a visible native scrollbar")
+    parser.add_argument("--screenshots", type=Path, metavar="DIR",
+                        help="save viewport PNGs for each theme/width (use a directory outside the checkout)")
+    args = parser.parse_args()
+    if args.visits < 0:
+        parser.error("--visits must be non-negative")
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory() as tmp:
+        report = build.build(Path(tmp))
+        with serve(Path(tmp)) as srv:
+            try:
+                return run(report, srv, args)
+            finally:
+                srv.shutdown()
+
+
+def run(report, srv, args) -> int:
     themes = report["themes"]
     rotation = report["rotation"]
-    srv = serve(Path(report["out"]))
     base = f"http://127.0.0.1:{srv.server_address[1]}"
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(ignore_default_args=["--hide-scrollbars"])
+        probe = b.new_page()
+        probe.set_content('<div id="probe" style="width:100px;height:100px;overflow:scroll"></div>')
+        gutter = probe.locator("#probe").evaluate("el => el.offsetWidth - el.clientWidth")
+        probe.close()
+        if gutter or args.require_scrollbars:
+            check(gutter > 0, f"native scrollbar probe: {gutter}px")
+        else:
+            print("SKIP native scrollbar check: overlay or hidden bars; repeat on Windows with --require-scrollbars")
 
         # 1. layout per theme
         for t in themes:
-            for w in (390, 820, 1440):
+            for w in (320, 390, 820, 1440):
                 pg = b.new_page(viewport={"width": w, "height": 900})
                 errs = []
                 pg.on("console", lambda m, e=errs: e.append(m.text) if m.type == "error" else None)
@@ -71,11 +146,22 @@ def main() -> int:
                 sw = pg.evaluate("document.documentElement.scrollWidth")
                 h1 = pg.evaluate("document.querySelectorAll('h1').length")
                 check(sw <= w + 1 and not errs and h1 == 1, f"{t} @{w}: scrollWidth {sw}, console errors {len(errs)}, h1 {h1}")
+                if gutter:
+                    root_bar = pg.evaluate("innerWidth - document.documentElement.clientWidth")
+                    check(root_bar == 0, f"{t} @{w}: page scrollbar gutter {root_bar}px")
+                if t == "repo":
+                    fits = pg.locator(".tabs").evaluate("el => el.scrollWidth <= el.clientWidth")
+                    check(fits, f"repo @{w}: all section tabs fit without horizontal scrolling")
+                if args.screenshots:
+                    pg.screenshot(path=args.screenshots / f"{t}-{w}.png")
+                if w == 390:
+                    check_controls(pg, t)
                 pg.close()
 
         # 2. random landing
+        weighted_landings(b, base)
         counts: dict[str, int] = {}
-        for _ in range(visits):
+        for _ in range(args.visits):
             ctx = nofonts(b.new_context())
             pg = ctx.new_page()
             pg.goto(f"{base}/", wait_until="load")
@@ -84,12 +170,9 @@ def main() -> int:
             tname = theme_of(pg)
             counts[tname] = counts.get(tname, 0) + 1
             ctx.close()
-        print("landing counts:", dict(sorted(counts.items())))
-        check(set(counts) <= set(rotation), "landing only ever picks a theme in rotation")
-        check(set(counts) == set(rotation), f"every theme in rotation appeared in {visits} visits")
-        if "swiss" in counts and visits >= 40:
-            others = [v for k, v in counts.items() if k != "swiss"]
-            check(counts["swiss"] <= max(others), "swiss (weight 0.5) is not the most common")
+        if args.visits:
+            print("sampled landing counts:", dict(sorted(counts.items())))
+            check(set(counts) <= set(rotation), "sampled landings only picked themes in rotation")
 
         # 3. stickiness, override, shuffle
         ctx = nofonts(b.new_context())
@@ -111,10 +194,11 @@ def main() -> int:
         before = theme_of(pg)
         with pg.expect_navigation():
             pg.click("#vp-shuffle")
-        check(theme_of(pg) != before, "shuffle moves to a different theme")
+        after = theme_of(pg)
+        check(after != before, "shuffle moves to a different theme")
         pg.goto(f"{base}/", wait_until="load")
         pg.wait_for_timeout(300)
-        check(theme_of(pg) == pg.evaluate("sessionStorage.getItem('vp-theme')"), "landing respects the stored choice after shuffle")
+        check(theme_of(pg) == after, "landing respects the stored choice after shuffle")
         ctx.close()
 
         # no-JS fallback
@@ -124,9 +208,13 @@ def main() -> int:
         check(theme_of_nojs(pg) == "editorial" and "I build backend and platform systems" in pg.content(), "no-JavaScript visitors get the full fallback theme at /")
         links = pg.query_selector_all("#vp-switch a")
         check(len(links) == len(rotation), "no-JS theme switcher still lists every theme as plain links")
+        pg.locator("#vp-switch summary").click()
+        check(pg.locator("#theme").is_hidden() and pg.locator("#vp-shuffle").is_hidden(),
+              "no-JavaScript visitors see no inert appearance buttons")
+        pg.locator('#vp-switch a[href="repo/"]').click()
+        check(theme_of_nojs(pg) == "repo", "no-JavaScript visitors can select a theme")
         ctx.close()
         b.close()
-    srv.shutdown()
     print("\n%d failure(s)" % len(failures))
     return 1 if failures else 0
 

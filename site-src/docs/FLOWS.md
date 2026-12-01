@@ -100,7 +100,7 @@ Verify the live site (PowerShell; `curl` may be blocked by a proxy on some machi
 $base = 'https://vrpatel01.github.io'
 foreach ($p in '/', '/editorial/', '/bento/', '/swiss/', '/dashboard/', '/repo/', '/evidence-wall/',
                '/inbox-tracker/', '/inbox-tracker/privacy.html', '/inbox-tracker/terms.html') {
-  try { $c = (Invoke-WebRequest -UseBasicParsing "$base$p?nocache=$(Get-Random)" -TimeoutSec 20).StatusCode }
+  try { $c = (Invoke-WebRequest -UseBasicParsing "${base}${p}?nocache=$(Get-Random)" -TimeoutSec 20).StatusCode }
   catch { $c = $_.Exception.Response.StatusCode.value__ }
   "{0,-30} {1}" -f $p, $c
 }

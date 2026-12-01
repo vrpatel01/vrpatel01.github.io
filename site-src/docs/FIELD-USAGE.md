@@ -46,9 +46,9 @@ List items are written `name[]`. Reads depend on the current data: a list that i
 | `profile.about` | x | - | - | - | - | - | - |
 | `profile.currently` | - | - | - | - | - | x | x |
 | `profile.currently_line` | - | - | - | x | - | - | - |
-| `profile.first_name` | - | - | - | - | - | x | x |
+| `profile.first_name` | - | - | - | - | - | - | x |
 | `profile.focus` | x | x | x | x | - | x | x |
-| `profile.focus_phrase` | - | x | - | - | x | x | - |
+| `profile.focus_phrase` | - | x | - | - | x | - | - |
 | `profile.handle` | - | x | x | - | - | x | - |
 | `profile.headline_em` | x | - | - | x | - | - | - |
 | `profile.headline_lead` | x | - | - | x | - | - | - |

@@ -1,7 +1,7 @@
 {# Repo components. These fill the README body; layout.html owns the header, file tree and sidebar. #}
 {% macro hero(profile) %}
 <h1>{{ profile.name }}</h1>
-<p>{{ profile.role }}: {{ profile.focus_phrase }}. {{ profile.pitch }}</p>
+<p>{{ profile.role }}. {{ profile.pitch }}</p>
 <blockquote>Currently building {% for c in profile.currently %}<strong>{{ c }}</strong>{{ ' and a ' if loop.first and not loop.last }}{% endfor %}. Based in {{ profile.location }}.</blockquote>
 {% endmacro %}
 

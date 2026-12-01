@@ -7,8 +7,8 @@
     <a class="brand" href="{{ root or './' }}">{{ profile.name }}</a>
     <nav aria-label="Primary">
       <a href="#work">Work</a><a href="#earlier">Earlier</a><a href="#notes">Notes</a><a class="keep" href="#contact">Contact</a>
-      <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode">Light / Dark</button>
     </nav>
+    {% include "switcher.html" %}
   </header>
 
   <main>

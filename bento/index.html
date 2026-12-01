@@ -6,23 +6,28 @@
 <meta name="description" content="Vipul Patel, software engineer. Backend, platform and AI tooling. Projects, decisions and history.">
 <meta name="portfolio-theme" content="bento">
 <link rel="canonical" href="https://vrpatel01.github.io/">
+<script>
+(function(){try{var mode=localStorage.getItem('pt-mode-bento');if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 :root,:root[data-theme="dark"]{
   --bg:#09090b; --tile:#121316; --tile-2:#18191d; --line:#24262b; --ink:#e7e9ec; --strong:#fff; --muted:#98a0ab;
-  --accent:#c8f25a; --accent-ink:#0b1000; color-scheme:dark;
+  --accent:#c8f25a; --accent-text:var(--accent); --accent-ink:#0b1000; color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#eceef1; --tile:#ffffff; --tile-2:#f4f6f8; --line:#dde1e6; --ink:#272c33; --strong:#0b0d10; --muted:#566170;
-  --accent:#b9e63d; --accent-ink:#0b1000; color-scheme:light;
+  --accent:#b9e63d; --accent-text:#486511; --accent-ink:#0b1000; color-scheme:light;
 }
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:clamp(.75rem,2vw,1.5rem)}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:20}
 .skip:focus{left:0}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -41,13 +46,13 @@ a{color:inherit;text-decoration:none}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .2s,transform .2s}
 a.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .k{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;display:flex;justify-content:space-between;gap:.5rem}
-.k .go{color:var(--accent)}
+.k .go{color:var(--accent-text)}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin:0}
 .tile p{margin:.5rem 0 0;color:var(--muted);font-size:.93rem}
 .tile p.k{margin:0 0 .9rem}
 .intro{grid-area:intro;justify-content:space-between;background:var(--tile)}
 .intro h1{font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:.98;letter-spacing:-.035em;font-weight:700}
-.intro h1 span{color:var(--accent);background:none}
+.intro h1 span{color:var(--accent-text);background:none}
 .intro .sub{font-size:1.1rem;color:var(--ink);max-width:28rem;margin:1rem 0 0}
 .badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
 .badge{font:500 .72rem "JetBrains Mono",monospace;border:1px solid var(--line);padding:.3rem .7rem;border-radius:999px;color:var(--ink)}
@@ -61,11 +66,11 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin
 .flow .hi{fill:var(--accent);stroke:none}
 .flow .hit{font-weight:500;fill:var(--accent-ink)}
 .flow .arr{stroke:var(--muted);stroke-width:1.2;fill:none}
-.flow .guard{stroke:var(--accent);stroke-dasharray:4 4;stroke-width:1.4}
-.flow .gl{fill:var(--accent)}
+.flow .guard{stroke:var(--accent-text);stroke-dasharray:4 4;stroke-width:1.4}
+.flow .gl{fill:var(--accent-text)}
 .stats{grid-area:stats;justify-content:space-between}
 .big{font:700 3.6rem/1 "Bricolage Grotesque",sans-serif;color:var(--strong);letter-spacing:-.04em}
-.big small{font-size:1.6rem;color:var(--accent);margin-left:.1rem}
+.big small{font-size:1.6rem;color:var(--accent-text);margin-left:.1rem}
 .p-homelab{grid-area:lab}.p-inbox-tracker{grid-area:mail}.p-portala{grid-area:port}
 .status{display:inline-flex;align-items:center;gap:.4rem;font:500 .7rem "JetBrains Mono",monospace;color:var(--muted);margin-top:auto;padding-top:.9rem}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
@@ -95,9 +100,44 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
   .grid{grid-auto-rows:auto}
 }
 
-</style></head>
+.vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
+.vp-controls [hidden]{display:none!important}
+.vp-controls #theme,#vp-switch summary{min-height:44px}
+#vp-switch{position:relative;z-index:5;font:500 .875rem/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink)}
+#vp-switch summary{display:flex;align-items:center;gap:.5em;list-style:none;padding:0 .8rem;cursor:pointer;border:1px solid currentColor;border-radius:.45rem}
+#vp-switch summary::-webkit-details-marker{display:none}
+#vp-switch summary::after{content:"";width:.4em;height:.4em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#vp-switch[open] summary::after{transform:rotate(225deg)}
+#vp-switch .vp-panel{position:absolute;right:0;top:calc(100% + .4rem);width:11rem;background:var(--tile,var(--panel,var(--canvas,var(--bg,var(--board)))));color:var(--ink);border:1px solid currentColor;border-radius:.45rem;padding:.25rem}
+#vp-switch a,#vp-switch button{display:flex;align-items:center;min-height:44px;width:100%;padding:.4rem .8rem;background:transparent;color:inherit;border:0;border-radius:.2rem;text-decoration:none;font:inherit;cursor:pointer}
+#vp-switch a[aria-current]{font-weight:700}
+#vp-switch a[aria-current]::after{content:"";width:.45em;height:.45em;margin-left:auto;border-radius:50%;background:currentColor}
+#vp-switch a:hover,#vp-switch button:hover{text-decoration:underline}
+#vp-switch :focus-visible{outline:2px solid currentColor;outline-offset:1px}
+#vp-switch .vp-sep{border-top:1px solid currentColor;opacity:.35}</style></head>
 <body><a class="skip" href="#grid">Skip to content</a>
-<div class="top"><span class="mark"><i></i>vrpatel01</span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">dark / light</button></div>
+<div class="top"><span class="mark"><i></i>vrpatel01</span><div class="vp-controls">
+<button hidden class="toggle" id="theme" type="button" aria-label="Dark mode">Light / dark</button>
+<details id="vp-switch">
+  <summary aria-label="Themes. Current theme: Bento">Themes</summary>
+  <div class="vp-panel" role="group" aria-label="Themes">    <a href="../bento/" aria-current="page">Bento</a>    <a href="../dashboard/">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/">Evidence wall</a>    <a href="../repo/">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
+    <button hidden type="button" id="vp-shuffle">Shuffle</button>
+  </div>
+</details>
+</div>
+<script>
+(function(){var K="vp-theme",ME="bento",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
+try{sessionStorage.setItem(K,ME)}catch(e){}
+function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
+var links=document.querySelectorAll('#vp-switch a');
+for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
+var menu=document.getElementById('vp-switch'),shuffle=document.getElementById('vp-shuffle');
+document.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+shuffle.hidden=IDS.length<2;
+shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
+})();
+</script></div>
 
 <main class="grid" id="grid">
   <section class="tile intro" aria-labelledby="h1">
@@ -121,7 +161,7 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
     <path class="arr" d="M230 52h34"/>
     <rect class="box" x="264" y="30" width="96" height="44" rx="8"/><text x="312" y="57" text-anchor="middle">Prepare</text>
     <line class="guard" x1="387" y1="10" x2="387" y2="104"/>
-    <text class="gl" x="387" y="118" text-anchor="middle" style="fill:var(--accent)">you decide</text>
+    <text class="gl" x="387" y="118" text-anchor="middle">you decide</text>
     <path class="arr" d="M360 52h54"/>
     <rect class="hi" x="414" y="30" width="102" height="44" rx="8"/><text class="hit" x="465" y="57" text-anchor="middle">Send / Submit</text>
   </svg>
@@ -169,36 +209,8 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
 
 </main>
 <footer>© 2026 Vipul Patel</footer>
-<style>
-#vp-switch{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:500 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4f4}
-#vp-switch summary{list-style:none;cursor:pointer;background:#141414;color:#f4f4f4;border:1px solid #444;border-radius:999px;padding:7px 13px;box-shadow:0 4px 14px rgba(0,0,0,.35);user-select:none}
-#vp-switch summary::-webkit-details-marker{display:none}
-#vp-switch summary:hover{border-color:#ffb454}
-#vp-switch[open] summary{border-color:#ffb454}
-#vp-switch .vp-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:200px;background:#141414;border:1px solid #444;border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;gap:2px}
-#vp-switch a,#vp-switch button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f4f4;font:inherit;padding:7px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
-#vp-switch a:hover,#vp-switch button:hover{background:#2a2a2a}
-#vp-switch a[aria-current]{background:#2a2a2a;color:#ffb454}
-#vp-switch a:focus-visible,#vp-switch button:focus-visible,#vp-switch summary:focus-visible{outline:2px solid #ffb454;outline-offset:2px}
-#vp-switch .vp-sep{height:1px;background:#333;margin:4px 0}
-</style>
-<details id="vp-switch">
-  <summary aria-label="Change theme. Current theme: Bento">Theme: Bento</summary>
-  <nav class="vp-panel" aria-label="Themes">    <a href="../bento/" aria-current="page">Bento</a>    <a href="../dashboard/">Dashboard</a>    <a href="../editorial/">Editorial</a>    <a href="../evidence-wall/">Evidence wall</a>    <a href="../repo/">Repo</a>    <a href="../swiss/">Swiss</a>    <div class="vp-sep" role="separator"></div>
-    <button type="button" id="vp-shuffle">Shuffle</button>
-  </nav>
-</details>
 <script>
-(function(){var K="vp-theme",ME="bento",IDS=["bento", "dashboard", "editorial", "evidence-wall", "repo", "swiss"],ROOT="../",file=location.protocol==='file:';
-try{sessionStorage.setItem(K,ME)}catch(e){}
-function go(id){location.href=ROOT+id+'/'+(file?'index.html':'')}
-var links=document.querySelectorAll('#vp-switch a');
-for(var i=0;i<links.length;i++){(function(a){var id=a.getAttribute('href').replace(ROOT,'').replace(/\/$/,'');if(file)a.href=a.getAttribute('href')+'index.html';a.addEventListener('click',function(){try{sessionStorage.setItem(K,id)}catch(e){}})})(links[i])}
-document.getElementById('vp-shuffle').addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
-})();
-</script><script>
 (function(){var r=document.documentElement,k='pt-mode-bento',b=document.getElementById('theme');
-try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
-if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+if(b){b.hidden=false;b.setAttribute('aria-pressed',String(r.dataset.theme==='dark'));b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem(k,n)}catch(e){}})}})();
 </script></body>
 </html>

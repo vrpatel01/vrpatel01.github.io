@@ -2,7 +2,7 @@
 {% import "components.html" as c with context %}
 {% block body %}
 <a class="skip" href="#grid">Skip to content</a>
-<div class="top"><span class="mark"><i></i>{{ profile.handle }}</span><button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">dark / light</button></div>
+<div class="top"><span class="mark"><i></i>{{ profile.handle }}</span>{% include "switcher.html" %}</div>
 
 <main class="grid" id="grid">
   {{ c.hero(profile) }}

@@ -5,8 +5,8 @@
 <div class="top">
   <span class="crumb">Dashboards / Portfolio / <b>{{ profile.name }}</b></span>
   <span class="sp"></span>
-  <label class="var" for="role">role <span id="role">{{ profile.focus | map('lower') | join(' · ') }}</span></label>
-  <button class="toggle" id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
+  <div class="var">role <span>{{ profile.focus | map('lower') | join(' · ') }}</span></div>
+  {% include "switcher.html" %}
 </div>
 
 <main id="main">

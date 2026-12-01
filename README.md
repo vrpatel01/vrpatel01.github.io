@@ -2,7 +2,7 @@
 
 Personal portfolio of Vipul Patel, served by GitHub Pages: https://vrpatel01.github.io/
 
-One set of content, six looks. Opening the site lands you on one of six themes at random (Editorial, Bento, Swiss, Dashboard, Repo, Evidence wall); the **Theme** menu in the corner switches or shuffles, and `/?theme=repo` picks one directly.
+One set of content, six looks. Opening the site lands you on one of six themes at random (Editorial, Bento, Swiss, Dashboard, Repo, Evidence wall). Use **Themes** in the header to switch or shuffle, or `/?theme=repo` to go straight to Repo.
 
 | Path | What it is |
 |---|---|

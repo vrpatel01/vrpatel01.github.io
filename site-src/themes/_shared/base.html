@@ -10,21 +10,25 @@
 <meta name="description" content="{{ site.description }}">
 <meta name="portfolio-theme" content="{{ theme.id }}">
 <link rel="canonical" href="{{ site.base_url }}">
+<script>
+(function(){try{var mode=localStorage.getItem('pt-mode-{{ theme.id }}');if(mode==='dark'||mode==='light')document.documentElement.dataset.theme=mode}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{{ theme.fonts_href }}" rel="stylesheet">
 <style>
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 {{ css|safe }}
+{% include "switcher.css" %}
 </style>
 {%- block head %}{% endblock %}
 </head>
 <body>
 {%- block body %}{% endblock %}
-{% include "switcher.html" %}
 <script>
 (function(){var r=document.documentElement,k='pt-mode-{{ theme.id }}',b=document.getElementById('theme');
-try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
-if(b)b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}});})();
+if(b){b.hidden=false;b.setAttribute('aria-pressed',String(r.dataset.theme==='dark'));b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem(k,n)}catch(e){}})}})();
 </script>
 {%- block scripts %}{% endblock %}
 </body>

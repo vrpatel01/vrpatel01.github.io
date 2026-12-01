@@ -3,7 +3,7 @@
 {% block body %}
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-  <header class="bar"><strong>{{ profile.name }}</strong><button id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button></header>
+  <header class="bar"><strong>{{ profile.name }}</strong>{% include "switcher.html" %}</header>
   <main id="main">
     <section>{{ c.hero(profile) }}</section>
     <section aria-labelledby="work-h"><h2 id="work-h">Work</h2>{{ c.featured(featured) }}{{ c.projects(others) }}</section>

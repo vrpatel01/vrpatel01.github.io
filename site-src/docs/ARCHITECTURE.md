@@ -98,9 +98,9 @@ Every page is one self-contained HTML file built from `themes/_shared/base.html`
 ```
 <head>   [landing page only: random-landing script]
          title, description, meta portfolio-theme, canonical link to the base URL
+         restore this theme's saved colour mode, if present
          Google Fonts link (from theme.json)   <style> theme.css inlined </style>
-<body>   {% block body %}  <- the theme's layout.html fills this
-         theme switcher (themes/_shared/switcher.html)
+<body>   {% block body %}  <- each theme includes _shared/switcher.html in its header
          light/dark toggle script (key pt-mode-<theme>)
          {% block scripts %} <- optional theme-specific script (only the Evidence wall uses it)
 ```
@@ -155,9 +155,9 @@ sequenceDiagram
 | Consistency | `test_committed_build_matches_source` | the pages GitHub serves equal a fresh build of the source |
 | Untouched files | `test_inbox_tracker_is_byte_identical_to_live` | `inbox-tracker/` is exactly as it was |
 
-### Browser checks (`site-src/scripts/check_browser.py`, 27 checks, a few minutes)
+### Browser checks (`site-src/scripts/check_browser.py`)
 
-Needs Playwright and Chromium. 18 layout checks (6 themes at 390, 820 and 1440 px: no horizontal overflow, no console errors, exactly one `h1`) and 9 behaviour checks over real HTTP: landing picks only themes in rotation, every theme appears over many visits, Swiss (weight 0.5) is not the most common, the same visitor keeps their theme across reloads, `?theme=` overrides, Shuffle changes theme, the stored choice survives, and the no-JavaScript visitor gets the full fallback page with a working link menu. Web fonts are blocked in the landing phases to keep them fast.
+Playwright serves a temporary build over local HTTP and checks each theme at 320, 390, 820 and 1440 px: document width, console errors, one `h1`, and the page-edge gutter when native scrollbars can be demonstrated. At phone width it exercises the appearance controls, keyboard dismissal and saved mode. The chooser runs with fixed random draws just inside both ends of each theme's configured interval, in fresh browser contexts. Independent checks exercise session stickiness, `?theme=`, Shuffle and navigation without JavaScript. No visitor-facing random behaviour is changed. See [OPERATIONS.md](OPERATIONS.md) for screenshots, optional sampling and handling a skipped scrollbar check.
 
 ### Field usage report (`site-src/scripts/field_usage.py`)
 
