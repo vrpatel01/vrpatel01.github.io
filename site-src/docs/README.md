@@ -4,6 +4,7 @@ Everything about how the portfolio site works. Start with the document that matc
 
 | I want to... | Read |
 |---|---|
+| Add or refresh an entry from that project's own session | [PROJECT-INTAKE.md](PROJECT-INTAKE.md) (copy the prompt) |
 | Change or add content (a project, a number, a history entry) | [UPDATING.md](UPDATING.md), then [DATA-REFERENCE.md](DATA-REFERENCE.md) |
 | Understand how the whole thing fits together | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Follow a process step by step (edit, publish, roll back, refresh numbers) | [FLOWS.md](FLOWS.md) |

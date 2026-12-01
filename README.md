@@ -13,6 +13,8 @@ One set of content, six looks. Opening the site lands you on one of six themes a
 
 Documentation: [site-src/docs/README.md](site-src/docs/README.md) (architecture, data reference, themes, flows, operations, how to update safely).
 
+To add or refresh an entry from another project's coding session, use the [project intake prompt](site-src/docs/PROJECT-INTAKE.md).
+
 Rebuild after changing anything in `site-src/`:
 
 ```bash
