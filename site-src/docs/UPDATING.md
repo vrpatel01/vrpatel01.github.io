@@ -2,6 +2,8 @@
 
 This is the runbook for anyone (a person or an AI session) who changes this site. Read it fully before editing. It is short on purpose.
 
+More detail when you need it: [ARCHITECTURE.md](ARCHITECTURE.md) (how it works), [DATA-REFERENCE.md](DATA-REFERENCE.md) (every field), [THEMES.md](THEMES.md), [FLOWS.md](FLOWS.md) (step by step), [OPERATIONS.md](OPERATIONS.md) (commands and fixes). Index: [README.md](README.md).
+
 ## Paste this into a new session
 
 ```text
@@ -75,7 +77,7 @@ Edit only that theme's `theme.css`, `layout.html` or `components.html`. Rules:
 `python site-src/build.py new-theme <name>`. It starts out of rotation. Rebuild designs from a description in your own markup; copy another site's code or assets only if the licence allows it, and record it in `theme.json` (`inspiration`, `license`). Switch it on with `"in_rotation": true` only after all checks pass. Record the decision in a new ADR under `docs/adr/`.
 
 ### Images (planned, NOT built yet)
-Do not paste `<img>` tags into a theme or put image files in the repo ad hoc. The agreed approach, to be built first as its own change:
+The design is proposed in [adr/ADR-002-images.md](adr/ADR-002-images.md). Do not paste `<img>` tags into a theme or put image files in the repo ad hoc. The agreed approach, to be built first as its own change:
 - Files in `images/<project-id>/`, web formats only (webp, jpg, png, svg), at most 1600 px wide and about 200 KB each, no EXIF data.
 - In `data/projects.json`: `"images": [{"src": "images/daka/portal.webp", "alt": "...", "caption": "...", "width": 1600, "height": 900}]`. `alt` is required.
 - A shared `figure` macro in `themes/_shared/` renders them with `loading="lazy"` and width/height set. Each theme decides where to show them, and every theme must still look right with zero images.
@@ -125,7 +127,7 @@ Windows notes: `LF will be replaced by CRLF` warnings are harmless. If port 8000
 
 ## 8. Decisions and history
 
-`docs/adr/ADR-001-data-theme-separation.md` explains why the site is built this way. Write a new ADR for any structural change.
+[adr/ADR-001-data-theme-separation.md](adr/ADR-001-data-theme-separation.md) explains why the site is built this way, and [adr/ADR-002-images.md](adr/ADR-002-images.md) is the proposed image design. Write a new ADR for any structural change.
 
 ## 9. When something is unclear
 

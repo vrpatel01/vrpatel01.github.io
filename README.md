@@ -11,6 +11,8 @@ One set of content, six looks. Opening the site lands you on one of six themes a
 | `inbox-tracker/` | Home, privacy and terms pages for a personal Gmail tool (kept as is) |
 | `pdf/` | Papers and certificates linked from the site |
 
+Documentation: [site-src/docs/README.md](site-src/docs/README.md) (architecture, data reference, themes, flows, operations, how to update safely).
+
 Rebuild after changing anything in `site-src/`:
 
 ```bash

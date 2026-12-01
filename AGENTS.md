@@ -6,6 +6,7 @@ Before changing anything, read in this order:
 
 1. [site-src/docs/UPDATING.md](site-src/docs/UPDATING.md) (the runbook: recipes, rules, checks, report format)
 2. [site-src/AGENTS.md](site-src/AGENTS.md) (the short rules list)
+3. Deeper reference when needed: [site-src/docs/README.md](site-src/docs/README.md) (architecture, data fields, themes, flows, operations)
 
 Five rules that matter most:
 

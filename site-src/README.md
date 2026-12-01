@@ -4,6 +4,10 @@ A static site for GitHub Pages. **Content lives in `data/`, looks live in `theme
 
 Status: **live** at https://vrpatel01.github.io/. Source is in `site-src/` of the `vrpatel01.github.io` repo; a build writes the pages into the repo root, which GitHub Pages serves from `main`.
 
+## Documentation
+
+Start at [docs/README.md](docs/README.md). Editors and AI sessions: [docs/UPDATING.md](docs/UPDATING.md). How it works: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Every data field: [docs/DATA-REFERENCE.md](docs/DATA-REFERENCE.md). Themes: [docs/THEMES.md](docs/THEMES.md). Step-by-step flows: [docs/FLOWS.md](docs/FLOWS.md). Commands and fixes: [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
 ## Use it
 
 ```bash

@@ -15,6 +15,7 @@ Every theme renders the same data. A theme is a folder holding:
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import shutil
@@ -33,6 +34,7 @@ RESERVED_IDS = {"inbox-tracker", "pdf", "site-src", "assets", "images", "docs", 
 REQUIRED_MACROS = ["hero", "featured", "projects", "history", "notes", "credentials", "contact"]
 THEME_KEYS = {"id", "label", "description", "fonts_href", "default_mode", "in_rotation", "weight", "inspiration", "license"}
 STATUS = {"active": "Active", "in_progress": "In progress"}
+MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")  # YYYY-MM, used by the Dashboard timeline
 
 
 def load_json(name: str):
@@ -137,7 +139,28 @@ def validate_data(data: dict) -> list[str]:
         ids.add(p.get("id"))
     if sum(1 for p in data["projects"] if p.get("featured")) != 1:
         errs.append("exactly one project must be featured")
+    for p in data["projects"]:
+        for k in ("start", "end"):
+            if k in p and not MONTH.match(str(p[k])):
+                errs.append(f"project {p.get('id')}: {k} must be YYYY-MM, got {p[k]!r}")
+        for r in p.get("related", []):
+            if r not in ids or r == p.get("id"):
+                errs.append(f"project {p.get('id')}: related {r!r} is not another project id")
+    for h in data["history"]:
+        for k in ("start", "end"):
+            if not MONTH.match(str(h.get(k, ""))):
+                errs.append(f"history {h.get('id', '?')}: {k} must be YYYY-MM, got {h.get(k)!r}")
+    for c in data["credentials"]:
+        if not MONTH.match(str(c.get("date", ""))):
+            errs.append(f"credential {c.get('title', '?')}: date must be YYYY-MM, got {c.get('date')!r}")
+    for n in data["notes"]:
+        if n.get("project") not in ids:
+            errs.append(f"note {n.get('id', '?')}: project {n.get('project')!r} is not a project id")
     for f in data["facts"]:
+        try:
+            dt.date.fromisoformat(str(f.get("as_of", "")))
+        except ValueError:
+            errs.append(f"fact {f.get('id', '?')}: as_of must be an ISO date (YYYY-MM-DD), got {f.get('as_of')!r}")
         for k in ("id", "project", "value", "label", "as_of", "source"):
             if not f.get(k):
                 errs.append(f"fact {f.get('id', '?')}: {k} missing (every number needs a date and a source)")
@@ -255,9 +278,9 @@ def main(argv: list[str]) -> int:
         import functools
         import http.server
         port = int(argv[2]) if len(argv) > 2 else 8000
-        build()
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
-        print(f"Serving dist/ at http://localhost:{port}/")
+        out = build()["out"]
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=out)
+        print(f"Serving {out} at http://localhost:{port}/")
         http.server.ThreadingHTTPServer(("127.0.0.1", port), handler).serve_forever()
         return 0
     print(__doc__)

@@ -20,6 +20,7 @@ Read `README.md` first. In the live repo this project sits in `site-src/` and bu
 
 See `README.md`. Before finishing any change: `python build.py build`, `python -m unittest discover -s tests -t .`, and `python scripts/check_browser.py` when markup or CSS changed.
 
-## Decisions
+## Documentation
 
-`docs/adr/ADR-001-data-theme-separation.md`.
+`docs/README.md` is the index (architecture, data reference, themes, flows, operations, runbook). Decisions: `docs/adr/` (ADR-001 data/theme separation; ADR-002 images, proposed).
+Keep documents true: a change to code or data rules updates the matching document in the same commit.

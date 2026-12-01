@@ -66,6 +66,26 @@ class SiteTests(unittest.TestCase):
         d["facts"][0]["as_of"] = ""
         self.assertTrue(any("needs a date and a source" in e for e in build.validate_data(d)))
 
+    def test_note_must_reference_a_real_project(self):
+        d = copy.deepcopy(self.data)
+        d["notes"][0]["project"] = "no-such-project"
+        self.assertTrue(any("not a project id" in e for e in build.validate_data(d)))
+
+    def test_related_must_reference_another_project(self):
+        d = copy.deepcopy(self.data)
+        d["projects"][1]["related"] = ["no-such-project"]
+        self.assertTrue(any("related" in e for e in build.validate_data(d)))
+
+    def test_dates_must_be_year_month_and_iso(self):
+        d = copy.deepcopy(self.data)
+        d["history"][0]["start"] = "2022"
+        d["credentials"][0]["date"] = "Nov 2022"
+        d["facts"][0]["as_of"] = "17/11/2026"
+        errs = " ".join(build.validate_data(d))
+        self.assertIn("start must be YYYY-MM", errs)
+        self.assertIn("date must be YYYY-MM", errs)
+        self.assertIn("as_of must be an ISO date", errs)
+
     def test_facts_are_not_stale(self):
         limit = dt.date.today() - dt.timedelta(days=120)
         for f in self.data["facts"]:
@@ -218,6 +238,32 @@ class SiteTests(unittest.TestCase):
             parser = Links()
             parser.feed(p.read_text(encoding="utf-8"))
             self.assertNotIn("#", parser.hrefs, f"{p.relative_to(self.out)} has a dead '#' link")
+
+    def test_doc_links_resolve(self):
+        """Relative links in the project's markdown documents must point at files that exist."""
+        repo_root = ROOT.parent
+        docs = [repo_root / "README.md", repo_root / "AGENTS.md", ROOT / "README.md", ROOT / "AGENTS.md"] + list((ROOT / "docs").rglob("*.md"))
+        broken = []
+        for md in docs:
+            if not md.exists():
+                continue
+            for target in re.findall(r"\]\(([^)\s]+)\)", md.read_text(encoding="utf-8")):
+                if re.match(r"^(https?:|mailto:|#)", target):
+                    continue
+                path = unquote(target.split("#")[0])
+                if path and not (md.parent / path).resolve().exists():
+                    broken.append(f"{md.relative_to(repo_root)} -> {target}")
+        self.assertEqual(broken, [])
+
+    def test_field_usage_doc_is_current(self):
+        """docs/FIELD-USAGE.md is generated; it must match what the themes read right now."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("field_usage", ROOT / "scripts" / "field_usage.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        generated = mod.table(self.data, self.themes)
+        doc = (ROOT / "docs" / "FIELD-USAGE.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+        self.assertTrue(generated in doc, "docs/FIELD-USAGE.md is out of date: run `python site-src/scripts/field_usage.py --write`")
 
     def test_placeholder_links_are_counted(self):
         self.assertEqual(self.report["placeholder_links"], sum(1 for p in self.data["projects"] for l in p["links"] if not l["url"]))
