@@ -188,6 +188,23 @@ class SiteTests(unittest.TestCase):
             self.skipTest("live repo not present, so passthrough files (inbox-tracker, pdf) are not copied")
         self.assertEqual(missing, [])
 
+    def test_committed_build_matches_source(self):
+        """The pages served by GitHub Pages must be exactly what the source builds.
+
+        Catches the two classic mistakes: changing data or a theme and forgetting to rebuild,
+        and editing a generated page by hand. Fix: run `python site-src/build.py build` and commit the result.
+        """
+        out_dir = (ROOT / _SITE["output_dir"]).resolve()
+        if out_dir == (ROOT / "dist").resolve() or not (out_dir / "index.html").exists():
+            self.skipTest("no committed build to compare (output_dir is the local dist folder)")
+        stale = []
+        for rel in ["index.html"] + [f"{t['id']}/index.html" for t in self.themes]:
+            built = (self.out / rel).read_bytes().replace(b"\r\n", b"\n")
+            served = (out_dir / rel).read_bytes().replace(b"\r\n", b"\n")
+            if built != served:
+                stale.append(rel)
+        self.assertEqual(stale, [], "these pages differ from a fresh build: run `python site-src/build.py build` and commit")
+
     def test_inbox_tracker_is_byte_identical_to_live(self):
         if not LIVE.exists():
             self.skipTest("live repo not present")

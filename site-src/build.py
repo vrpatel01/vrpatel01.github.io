@@ -210,8 +210,8 @@ def build(out: Path | None = None) -> dict:
     for t in themes:
         d = out / t["id"]
         d.mkdir()
-        (d / "index.html").write_text(render(data, themes, t, False), encoding="utf-8")
-    (out / "index.html").write_text(render(data, themes, by_id[fallback], True), encoding="utf-8")
+        (d / "index.html").write_text(render(data, themes, t, False), encoding="utf-8", newline="\n")
+    (out / "index.html").write_text(render(data, themes, by_id[fallback], True), encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     notes = passthrough(data["site"], out)
     todo = sum(1 for p in data["projects"] for l in p["links"] if not l["url"])
