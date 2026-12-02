@@ -122,7 +122,7 @@ shuffle.hidden=IDS.length<2;
 shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return x!==ME});if(!o.length)return;var id=o[Math.floor(Math.random()*o.length)];try{sessionStorage.setItem(K,id)}catch(e){}go(id)});
 })();
 </script></div>
-  <nav class="tabs" aria-label="Repository sections"><a href="#readme" aria-current="page">README</a><a href="#projects">Projects <span class="c">4</span></a><a href="#decisions">Decisions <span class="c">3</span></a><a href="#history">History</a><a href="#contact">Contact</a></nav>
+  <nav class="tabs" aria-label="Repository sections"><a href="#readme" aria-current="page">README</a><a href="#projects">Projects <span class="c">5</span></a><a href="#decisions">Decisions <span class="c">3</span></a><a href="#history">History</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="layout">
@@ -130,7 +130,7 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
   <div class="box" aria-label="Files">
     <div class="bh"><span class="who">Portfolio index</span></div>
     <table class="tree"><tbody>
-      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#projects">projects/</a></td><td class="ds">DAKA, Kubernetes homelab, Inbox Tracker, Portala</td></tr>
+      <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#projects">projects/</a></td><td class="ds">DAKA, Resume Workshop, Kubernetes homelab, Inbox Tracker, Portala</td></tr>
       <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#decisions">decisions/</a></td><td class="ds">ADR-007, ADR-008, ADR-001</td></tr>
       <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#history">history/</a></td><td class="ds">Earlier work</td></tr>
       <tr><td class="nm"><svg class="ic dir" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2.5A1.75 1.75 0 0 0 0 4.25v7.5C0 12.72.78 13.5 1.75 13.5h12.5c.97 0 1.75-.78 1.75-1.75v-6.5A1.75 1.75 0 0 0 14.25 3.5H8L6.5 2.5z"/></svg><a href="#credentials">credentials/</a></td><td class="ds">Coursework</td></tr>
@@ -152,6 +152,7 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
   <thead><tr><th>Project</th><th>What it is</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td>daka</td><td>A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.</td><td><span class="st ok">active</span></td></tr>
+    <tr><td><a href="https://github.com/vrpatel01/resume-workshop">resume-workshop</a></td><td>Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</td><td><span class="st ok">active</span></td></tr>
     <tr><td><a href="https://github.com/vrpatel01/homelab">homelab</a></td><td>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</td><td><span class="st wip">in progress</span></td></tr>
     <tr><td><a href="../inbox-tracker/privacy.html">inbox-tracker</a></td><td>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</td><td><span class="st ok">active</span></td></tr>
     <tr><td>portala</td><td>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</td><td><span class="st wip">in progress</span></td></tr>

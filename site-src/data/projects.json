@@ -73,6 +73,34 @@
     "related": []
   },
   {
+    "id": "resume-workshop",
+    "title": "Resume Workshop",
+    "featured": false,
+    "status": "active",
+    "kind": "Tool",
+    "year": "2026",
+    "summary": "Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.",
+    "body": [
+      "A local site and Python engine for writing a resume by hand. Every job, project and number lives in one master source. The build flags figures that are not in it, skills outside a verified list, and employer, title or date wording that has drifted from the record.",
+      "A review screen compares several wordings of each achievement and previews the real PDF. Code and data are kept apart: the public repository holds code and fictional demo data, personal files sit in a git-ignored folder, and a leak guard checks everything git would publish."
+    ],
+    "tags": [
+      "Python",
+      "ReportLab",
+      "pdfplumber",
+      "Playwright"
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/vrpatel01/resume-workshop"
+      }
+    ],
+    "related": [
+      "daka"
+    ]
+  },
+  {
     "id": "homelab",
     "title": "Kubernetes homelab",
     "featured": false,
