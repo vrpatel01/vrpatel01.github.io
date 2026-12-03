@@ -78,10 +78,10 @@ Edit only that theme's `theme.css`, `layout.html` or `components.html`. Rules:
 
 ### Add an image to a project
 Images are built ([adr/ADR-002-images.md](adr/ADR-002-images.md)). Do not paste `<img>` tags into a theme and do not put files anywhere except `images/<project-id>/`.
-1. Prepare the final file yourself: `webp`, `jpg`, `png` or `svg`, at most 1600 px wide and 200 KB, no EXIF data. One file serves both colour modes. The build does not resize or convert.
+1. Prepare the final file yourself: `webp`, `jpg`, `png` or `svg`, at most 1600 px wide and 200 KB, no EXIF data. One file serves both colour modes. The build does not resize or convert. An animated WebP is allowed within the same budget; give it a `still` (a still frame of the same size) for visitors who prefer reduced motion, and make it stop after a few plays instead of looping forever.
 2. **Look at it first.** The build cannot see pixels. Check for tokens, email addresses, phone numbers, names of people or employers, internal addresses and anything else private. Prefer images made from fictional demo data.
 3. Save it as `images/<project-id>/<name>.<ext>` (lowercase letters, digits, hyphens) and list it on the project in `data/projects.json`:
-   `"images": [{"src": "images/<project-id>/<name>.webp", "alt": "What it shows", "caption": "Optional line", "width": 1360, "height": 900}]`
+   `"images": [{"src": "images/<project-id>/<name>.webp", "alt": "What it shows", "caption": "Optional line", "still": "images/<project-id>/<name>-still.webp", "width": 1360, "height": 900}]` (`caption` and `still` are optional)
    `alt` is required. `width` and `height` must equal the real file size. Order matters: some themes show only the first image.
 4. Rebuild and run the checks (section 4). The build refuses a bad file and lists why; a test fails on any file under `images/` that no project lists.
 5. Inspect every theme at 390 and 1440 px, in both colour modes. Dashboard hides the image at phone width by design.

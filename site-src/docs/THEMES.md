@@ -62,7 +62,7 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 - The featured tile carries a hand-drawn flow diagram (Find, Reach, Prepare, you decide, Send/Submit). It is a design asset inside the theme, not data.
 - The big number tile uses the first fact of the featured project. The research tile appears for any history entry that has `research_note`.
 - Tiles become links only when the project has a link; otherwise they are plain boxes.
-- Images: the first image appears cropped (top-left) inside the project tile, 12 rem high at most; no caption.
+- Images: the first image appears cropped (top-left) inside the project tile, 12 rem high at most; no caption. For an animated image only the top-left of the frame is visible here.
 
 ### swiss
 - Numbered sections 01 Work, 02 Before, 03 Notes, 04 Credentials. First and last name as huge type. Rows invert colours on hover.

@@ -1,6 +1,7 @@
 {# A project image. Themes import this and decide where to place it; every theme must still look right with no images.
    Usage: {% from "figure.html" import figure %}  ...  {{ figure(image, root) }}  (root is the page's path prefix)
-   Size comes from the data (width and height), so the page does not jump while the file loads. #}
+   Size comes from the data (width and height), so the page does not jump while the file loads.
+   An image with a `still` is wrapped in <picture>: visitors who ask their system to reduce motion get the still instead. #}
 {% macro figure(image, root, caption=true, cls="") %}
-<figure class="fig{{ ' ' ~ cls if cls }}"><img src="{{ root }}{{ image.src }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">{% if caption and image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>
+<figure class="fig{{ ' ' ~ cls if cls }}">{% if image.still is defined and image.still %}<picture><source media="(prefers-reduced-motion: reduce)" srcset="{{ root }}{{ image.still }}"><img src="{{ root }}{{ image.src }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async"></picture>{% else %}<img src="{{ root }}{{ image.src }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">{% endif %}{% if caption and image.caption is defined and image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>
 {% endmacro %}

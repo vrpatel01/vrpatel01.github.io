@@ -101,6 +101,41 @@ def inspect(path: Path) -> tuple[int | None, int | None, bool]:
     raise ImageProblem("has an unsupported type")
 
 
+def _check_file(who: str, field: str, src: str, image: dict, pid: str, images_dir: Path, seen: set, errs: list[str]) -> None:
+    """The file rules for one image path: `src`, or the optional `still` that stands in for it. Both use the listed size."""
+    found = NAME.match(src)
+    if not found or found["project"] != pid:
+        errs.append(f"{who}: {field} must look like images/{pid}/<file name>, got {src!r}")
+        return
+    if src in seen:
+        errs.append(f"{who}: {src} is listed twice")
+    seen.add(src)
+    path = images_dir.parent / src
+    if path.suffix.lower() not in ALLOWED:
+        errs.append(f"{who}: {src} must be one of {', '.join(sorted(ALLOWED))}")
+        return
+    if not path.is_file():
+        errs.append(f"{who}: file {src} does not exist")
+        return
+    if path.stat().st_size > MAX_BYTES:
+        errs.append(f"{who}: {src} is {path.stat().st_size // 1024} KB, over the {MAX_BYTES // 1024} KB budget")
+    try:
+        width, height, exif = inspect(path)
+    except ImageProblem as problem:
+        errs.append(f"{who}: {src} {problem}")
+        return
+    if exif:
+        errs.append(f"{who}: {src} carries an EXIF block (camera, time, place); strip it")
+    for key, real in (("width", width), ("height", height)):
+        given = image.get(key)
+        if not isinstance(given, int) or given <= 0:
+            errs.append(f"{who}: {key} must be a positive whole number")
+        elif real is not None and given != real:
+            errs.append(f"{who}: {key} says {given} but {src} is {real}")
+    if isinstance(image.get("width"), int) and image["width"] > MAX_WIDTH:
+        errs.append(f"{who}: wider than {MAX_WIDTH} px")
+
+
 def check_project_images(project: dict, images_dir: Path) -> list[str]:
     """Problems with one project's `images` list, as readable sentences. `images_dir` is the repository's images/ folder."""
     pid, images, errs = project.get("id", "?"), project.get("images", []), []
@@ -120,38 +155,10 @@ def check_project_images(project: dict, images_dir: Path) -> list[str]:
             errs.append(f"{who}: alt must be text that describes the image")
         if "caption" in image and not isinstance(image["caption"], str):
             errs.append(f"{who}: caption must be text")
-        src = str(image.get("src") or "")
-        found = NAME.match(src)
-        if not found or found["project"] != pid:
-            errs.append(f"{who}: src must look like images/{pid}/<file name>, got {src!r}")
-            continue
-        if src in seen:
-            errs.append(f"{who}: {src} is listed twice")
-        seen.add(src)
-        path = images_dir.parent / src
-        if path.suffix.lower() not in ALLOWED:
-            errs.append(f"{who}: {src} must be one of {', '.join(sorted(ALLOWED))}")
-            continue
-        if not path.is_file():
-            errs.append(f"{who}: file {src} does not exist")
-            continue
-        if path.stat().st_size > MAX_BYTES:
-            errs.append(f"{who}: {src} is {path.stat().st_size // 1024} KB, over the {MAX_BYTES // 1024} KB budget")
-        try:
-            width, height, exif = inspect(path)
-        except ImageProblem as problem:
-            errs.append(f"{who}: {src} {problem}")
-            continue
-        if exif:
-            errs.append(f"{who}: {src} carries an EXIF block (camera, time, place); strip it")
-        for key, real in (("width", width), ("height", height)):
-            given = image.get(key)
-            if not isinstance(given, int) or given <= 0:
-                errs.append(f"{who}: {key} must be a positive whole number")
-            elif real is not None and given != real:
-                errs.append(f"{who}: {key} says {given} but the file is {real}")
-        if isinstance(image.get("width"), int) and image["width"] > MAX_WIDTH:
-            errs.append(f"{who}: wider than {MAX_WIDTH} px")
+        for field in ("src", "still"):
+            if field == "still" and "still" not in image:
+                continue
+            _check_file(who, field, str(image.get(field) or ""), image, pid, images_dir, seen, errs)
     return errs
 
 
@@ -159,7 +166,7 @@ def orphans(projects: list[dict], images_dir: Path) -> list[str]:
     """Files under images/ that no project lists (they would be published for nothing)."""
     if not images_dir.is_dir():
         return []
-    listed = {i.get("src") for p in projects for i in p.get("images", []) if isinstance(i, dict)}
+    listed = {i.get(k) for p in projects for i in p.get("images", []) if isinstance(i, dict) for k in ("src", "still")}
     root = images_dir.parent
     return sorted(f.relative_to(root).as_posix() for f in images_dir.rglob("*")
                   if f.is_file() and f.relative_to(root).as_posix() not in listed)

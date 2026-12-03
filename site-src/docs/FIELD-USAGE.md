@@ -87,6 +87,7 @@ List items are written `name[]`. Reads depend on the current data: a list that i
 | `projects[].images[].caption` | - | - | - | x | - | x | x |
 | `projects[].images[].height` | - | x | x | x | x | x | x |
 | `projects[].images[].src` | - | x | x | x | x | x | x |
+| `projects[].images[].still` | - | x | x | x | x | x | x |
 | `projects[].images[].width` | - | x | x | x | x | x | x |
 | `projects[].kind` | x | x | - | x | x | - | x |
 | `projects[].links` | x | x | x | x | x | x | - |

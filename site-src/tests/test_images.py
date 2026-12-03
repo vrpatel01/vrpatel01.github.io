@@ -86,8 +86,8 @@ class ImageRules(unittest.TestCase):
 
     def test_width_and_height_must_match_the_file(self):
         self.put("shot.png", png(40, 30))
-        self.assertTrue(any("width says 99 but the file is 40" in e for e in self.problems(width=99)))
-        self.assertTrue(any("height says 5 but the file is 30" in e for e in self.problems(height=5)))
+        self.assertTrue(any("width says 99 but images/demo/shot.png is 40" in e for e in self.problems(width=99)))
+        self.assertTrue(any("height says 5 but images/demo/shot.png is 30" in e for e in self.problems(height=5)))
 
     def test_a_missing_file_is_reported(self):
         self.assertTrue(any("does not exist" in e for e in self.problems()))
@@ -126,6 +126,21 @@ class ImageRules(unittest.TestCase):
         self.assertEqual(self.problems(src="images/demo/good.svg", width=4, height=3), [])
         self.assertTrue(any("script" in e for e in self.problems(src="images/demo/script.svg")))
         self.assertTrue(any("another site" in e for e in self.problems(src="images/demo/remote.svg")))
+
+    def test_a_still_is_checked_like_the_image_it_stands_in_for(self):
+        self.put("shot.png", png(40, 30))
+        self.put("still.png", png(40, 30))
+        self.assertEqual(self.problems(still="images/demo/still.png"), [])
+        self.assertTrue(any("does not exist" in e for e in self.problems(still="images/demo/gone.png")))
+        self.put("small.png", png(20, 15))
+        self.assertTrue(any("width says 40 but images/demo/small.png is 20" in e for e in self.problems(still="images/demo/small.png")))
+        self.assertTrue(any("still must look like" in e for e in self.problems(still="images/other/still.png")))
+
+    def test_a_still_is_not_an_orphan(self):
+        self.put("shot.png", png(40, 30))
+        self.put("still.png", png(40, 30))
+        project = self.project(still="images/demo/still.png")
+        self.assertEqual(imagecheck.orphans([project], self.images), [])
 
     def test_unlisted_files_are_reported_as_orphans(self):
         self.put("shot.png", png(40, 30))
@@ -179,6 +194,9 @@ class FigureAndBuild(unittest.TestCase):
                 self.assertNotRegex(img.get("src", ""), r"^(https?:)?//", where + ": remote image")
                 self.assertEqual(img.get("loading"), "lazy", where)
                 self.assertTrue((page.parent / img["src"]).resolve().is_file(), where + ": file not in the build")
+            for source in re.findall(r'<source[^>]*srcset="([^"]+)"', page.read_text(encoding="utf-8")):
+                self.assertNotRegex(source, r"^(https?:)?//", f"{page.name}: remote still")
+                self.assertTrue((page.parent / source).resolve().is_file(), f"{page.relative_to(self.out)} {source}: still not in the build")
 
     def test_listed_images_are_copied_next_to_the_pages(self):
         for project in self.data["projects"]:
@@ -195,6 +213,16 @@ class FigureAndBuild(unittest.TestCase):
         self.assertIn("Alt &lt;text&gt;", first)
         self.assertIn("<figcaption>Cap</figcaption>", first)
         self.assertNotIn("figcaption", second)
+
+    def test_an_image_with_a_still_is_wrapped_for_people_who_prefer_reduced_motion(self):
+        env = build.make_env(build.THEMES / "bento")
+        macro = env.from_string('{% from "figure.html" import figure %}{{ figure(i, "../") }}')
+        image = {"src": "images/demo/a.webp", "still": "images/demo/a-still.webp", "alt": "x", "width": 10, "height": 5}
+        html = macro.render(i=image)
+        self.assertIn('<source media="(prefers-reduced-motion: reduce)" srcset="../images/demo/a-still.webp">', html)
+        self.assertIn('<img src="../images/demo/a.webp"', html)
+        plain = macro.render(i={k: v for k, v in image.items() if k != "still"})
+        self.assertNotIn("picture", plain)
 
     def test_every_project_gets_an_images_list_even_without_images(self):
         ctx = build.context(self.data, build.load_themes(), build.load_themes()[0], True)

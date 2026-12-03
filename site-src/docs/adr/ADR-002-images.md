@@ -52,7 +52,7 @@ Built in two steps, as proposed: first the data field, the build checks, the sha
 
 - The owner supplies final files. The build does not resize or convert anything (no new dependency).
 - One image serves both colour modes. There are no light and dark variants.
-- Resume Workshop is the first project with images (two screenshots of the fictional demo data).
+- Resume Workshop is the first project with images. It first received two still screenshots, then one animated tour (see the addendum).
 - Hand-drawn SVG is allowed. The build refuses an SVG that contains script or loads from another site.
 
 **What was built**
@@ -64,3 +64,10 @@ Built in two steps, as proposed: first the data field, the build checks, the sha
 - Tests in `tests/test_images.py` cover each rule with tiny synthetic files, and check that every `<img>` in every built page has alt text, a size and a local source that exists.
 
 **Still human:** the build cannot see inside the pixels. Whoever adds an image looks at it first for tokens, email addresses, phone numbers, names of people or employers, and internal addresses.
+
+**Addendum, same day: animation.** The owner asked for a slideshow of the Resume Workshop screens. A GIF of it was 526 KB, over the budget, so the tour is an animated WebP of 184 KB at 1000 x 720 px, which fits the existing rules without a new format or pipeline (the file header parser already reads animated WebP). Two accessibility rules came with it:
+
+- An optional `still` field names a still image of the same size. The shared figure macro wraps such an image in `<picture>` with a `prefers-reduced-motion: reduce` source, so people who ask their system for less motion see the still, not the animation.
+- The animation plays three times and then rests on the draft editor, instead of looping for ever.
+
+Known limit: a plain animated image has no pause button, so it does not fully meet WCAG 2.2.2 (pause, stop, hide) for motion lasting more than five seconds. The reduced-motion fallback and the three-play limit reduce the harm; a real `<video>` with controls would be the next step if this matters. The only generator is `scripts/make_slideshow.py` in the Resume Workshop repository (`--webp` and `--still`).

@@ -92,18 +92,12 @@
     ],
     "images": [
       {
-        "src": "images/resume-workshop/draft-editor.webp",
-        "alt": "The draft editor: an editable resume on the left and the rendered PDF on the right, shown with fictional demo data.",
-        "caption": "Draft editor, with the real PDF beside it (demo data).",
-        "width": 1360,
-        "height": 900
-      },
-      {
-        "src": "images/resume-workshop/review-wording.webp",
-        "alt": "The review screen: one achievement with several wordings to choose from and the evidence behind each, shown with fictional demo data.",
-        "caption": "Review wording, one achievement at a time (demo data).",
-        "width": 1360,
-        "height": 900
+        "src": "images/resume-workshop/tour.webp",
+        "still": "images/resume-workshop/tour-still.webp",
+        "alt": "A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data.",
+        "caption": "A short tour of the screens (demo data). It plays three times and stops on the draft editor.",
+        "width": 1000,
+        "height": 720
       }
     ],
     "links": [
