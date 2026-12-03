@@ -52,3 +52,6 @@ svg.strings path{fill:none;stroke:var(--string);stroke-width:2;stroke-linecap:ro
 footer{max-width:84rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 2.5rem;color:var(--muted);font-size:.82rem}
 .polaroid{margin:0 0 .8rem;background:#fff;padding:.4rem .4rem 1.3rem;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top left}
+.more{margin-top:.7rem;background:none;border:1px solid #26231d;border-radius:99px;padding:.12rem .7rem;font:500 .72rem "JetBrains Mono",monospace;color:#26231d;cursor:pointer}
+.more:hover{background:#26231d;color:#fffdf5}
+dialog.pd{--dlg-bg:#fffdf5;--dlg-ink:#26231d;--dlg-strong:#26231d;--dlg-muted:#4a443a;--dlg-line:#b9b1a1;--dlg-accent:#d3281b;--dlg-accent-ink:#ffffff;--dlg-radius:2px}

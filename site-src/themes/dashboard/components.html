@@ -29,7 +29,7 @@
     <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="hide-s">What it does</th></tr></thead>
     <tbody>
       {% for p in items %}
-      <tr><td class="n">{% if p.links %}<a href="{{ p.links[0].url | href }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</td><td><span class="pill {{ 'ok' if p.status == 'active' else 'wip' }}">{{ p.status | status | lower }}</span></td><td class="hide-s">{{ p.summary }}{% if p.images %}{{ figure(p.images[0], root, false, "shot") }}{% endif %}</td></tr>
+      <tr><td class="n">{% if p.featured %}{{ p.title }}{% elif p.links %}<a href="{{ p.links[0].url | href }}" data-project="{{ p.id }}">{{ p.title }}</a>{% else %}<button class="popen" type="button" data-project="{{ p.id }}">{{ p.title }}</button>{% endif %}</td><td><span class="pill {{ 'ok' if p.status == 'active' else 'wip' }}">{{ p.status | status | lower }}</span></td><td class="hide-s">{{ p.summary }}{% if p.images %}{{ figure(p.images[0], root, false, "shot") }}{% endif %}</td></tr>
       {% endfor %}
     </tbody></table></div></section>
 {% endmacro %}

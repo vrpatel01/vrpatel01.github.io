@@ -21,11 +21,13 @@ html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
 {{ css|safe }}
 {% include "switcher.css" %}
+{% include "details.css" %}
 </style>
 {%- block head %}{% endblock %}
 </head>
 <body>
 {%- block body %}{% endblock %}
+{% include "details.html" %}
 <script>
 (function(){var r=document.documentElement,k='pt-mode-{{ theme.id }}',b=document.getElementById('theme');
 if(b){b.hidden=false;b.setAttribute('aria-pressed',String(r.dataset.theme==='dark'));b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem(k,n)}catch(e){}})}})();

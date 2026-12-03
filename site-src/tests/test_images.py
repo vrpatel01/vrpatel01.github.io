@@ -177,7 +177,7 @@ class FigureAndBuild(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def pages(self):
-        return [self.out / "index.html"] + sorted(self.out.glob("*/index.html"))
+        return [self.out / "index.html"] + [self.out / th["id"] / "index.html" for th in build.load_themes()]
 
     def test_every_listed_image_exists_and_nothing_is_unlisted(self):
         self.assertEqual(imagecheck.orphans(self.data["projects"], REPO / "images"), [])

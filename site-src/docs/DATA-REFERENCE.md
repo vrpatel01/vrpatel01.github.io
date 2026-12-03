@@ -62,7 +62,7 @@ A list. **Order is display order, newest first.** Exactly one project has `featu
 | `kind` | text | required | One or two words: "Tool", "Platform", "Infrastructure", "Case study" |
 | `year` | text | required | Display year |
 | `summary` | text | required, at most 160 characters | One line for small tiles and tables |
-| `body` | list of text | required | Paragraphs. No theme reads it today; kept for future themes and image captions |
+| `body` | list of text | required | Paragraphs, shown in the project's details card (opened from the project in every theme). Public copy: write it as you would for a page |
 | `tags` | list of text | required | Technology tags |
 | `links` | list of link objects | required (may be empty) | Where the project can be seen. Null URLs are dropped |
 | `case_study` | object | needed by Editorial (featured only) | `problem`, `built`, `principle`, `pride_title`, `pride`, `stack_title`, `stack` |

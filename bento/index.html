@@ -42,8 +42,8 @@ a{color:inherit;text-decoration:none}
    "intro intro daka daka"
    "stats lab mail port"
    "rw rw early early"
-   "research cred now principle"
-   "contact contact contact contact";}
+   "rw rw research cred"
+   "now principle contact contact";}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .2s,transform .2s}
 a.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .k{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;display:flex;justify-content:space-between;gap:.5rem}
@@ -101,7 +101,13 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
   .grid{grid-auto-rows:auto}
 }
 .tile .shot{margin:.9rem 0 0}
-.tile .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:12rem;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:10px}
+.tile .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.tile:has(.tile-open):hover{border-color:var(--accent);transform:translateY(-2px)}
+.tile-open{all:unset;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit}
+.tile-open::after{content:"";position:absolute;inset:0;border-radius:16px}
+.tile-open:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
+.tile .go{font-size:1rem;line-height:1}
+dialog.pd{--dlg-radius:16px}
 
 .vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
 .vp-controls [hidden]{display:none!important}
@@ -117,7 +123,38 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
 #vp-switch a[aria-current]::after{content:"";width:.45em;height:.45em;margin-left:auto;border-radius:50%;background:currentColor}
 #vp-switch a:hover,#vp-switch button:hover{text-decoration:underline}
 #vp-switch :focus-visible{outline:2px solid currentColor;outline-offset:1px}
-#vp-switch .vp-sep{border-top:1px solid currentColor;opacity:.35}</style></head>
+#vp-switch .vp-sep{border-top:1px solid currentColor;opacity:.35}/* Project details card (see details.html). Colours come from the theme's own variables through a fallback chain; a theme
+   may set --dlg-bg, --dlg-ink, --dlg-muted, --dlg-line, --dlg-accent, --dlg-accent-ink, --dlg-radius or --dlg-border on dialog.pd. */
+dialog.pd{padding:0;margin:auto;width:min(46rem,calc(100vw - 1.5rem));max-width:none;max-height:calc(100vh - 1.5rem);overflow:hidden;
+  border:var(--dlg-border,1px) solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);
+  background:var(--dlg-bg,var(--tile,var(--panel,var(--canvas,var(--bg,var(--board))))));color:var(--dlg-ink,var(--ink));
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+dialog.pd::backdrop{background:rgba(0,0,0,.62)}
+html:has(dialog.pd[open]){overflow:hidden}
+.pd-card{position:relative;max-height:calc(100vh - 1.5rem);overflow:auto;padding:clamp(1.1rem,3.4vw,2rem);
+  scrollbar-width:thin;scrollbar-color:var(--dlg-line,var(--line,var(--rule))) transparent}
+.pd-card::-webkit-scrollbar{width:8px}
+.pd-card::-webkit-scrollbar-track{background:transparent}
+.pd-card::-webkit-scrollbar-thumb{background:var(--dlg-line,var(--line,var(--rule)));border-radius:8px}
+.pd-x{position:absolute;top:.5rem;right:.5rem;display:grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;
+  color:inherit;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);font:400 1.6rem/1 system-ui,sans-serif;cursor:pointer}
+.pd-x:hover{border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))))}
+.pd-k{margin:0 3.5rem .5rem 0;font:500 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dlg-muted,var(--muted))}
+dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
+dialog.pd p{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--dlg-ink,var(--ink))}
+dialog.pd p.pd-k{margin:0 3.5rem .5rem 0;color:var(--dlg-muted,var(--muted))}
+.pd-card .fig{margin:1rem 0}
+.pd-card .fig img{display:block;width:100%;height:auto;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:calc(var(--dlg-radius,8px) / 2)}
+.pd-card .fig figcaption{margin-top:.45rem;font-size:.85rem;line-height:1.4;text-transform:none;letter-spacing:normal;color:var(--dlg-muted,var(--muted))}
+.pd-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.pd-tags li{padding:.2rem .65rem;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:999px;font-size:.78rem;color:var(--dlg-muted,var(--muted))}
+.pd-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:0}
+.pd-link{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);
+  color:inherit;text-decoration:none;font-weight:600;font-size:.95rem}
+.pd-link:hover{border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))))}
+.pd-link.pd-main{background:var(--dlg-accent,var(--accent,var(--blue,var(--link))));border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))));
+  color:var(--dlg-accent-ink,var(--accent-ink,var(--bg,var(--board))))}
+.pd-x:focus-visible,.pd-link:focus-visible{outline:2px solid var(--dlg-accent,var(--accent,var(--blue,var(--link))));outline-offset:2px}</style></head>
 <body><a class="skip" href="#grid">Skip to content</a>
 <div class="top"><span class="mark"><i></i>vrpatel01</span><div class="vp-controls">
 <button hidden class="toggle" id="theme" type="button" aria-label="Dark mode">Light / dark</button>
@@ -176,11 +213,11 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
   <p>automated tests, as of 2026-11-17.</p>
 </section>
 
-  <a class="tile p-resume-workshop" href="https://github.com/vrpatel01/resume-workshop"><p class="k"><span>Tool</span><span class="go">↗</span></p><h3>Resume Workshop</h3><p>Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</p><figure class="fig shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/resume-workshop/tour-still.webp"><img src="../images/resume-workshop/tour.webp" alt="A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data." width="1000" height="720" loading="lazy" decoding="async"></picture></figure>
-<span class="status">active</span></a>
-<a class="tile p-homelab" href="https://github.com/vrpatel01/homelab"><p class="k"><span>Infrastructure</span><span class="go">↗</span></p><h3>Kubernetes homelab</h3><p>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</p><span class="status">in progress</span></a>
-<a class="tile p-inbox-tracker" href="../inbox-tracker/privacy.html"><p class="k"><span>Tool</span><span class="go">↗</span></p><h3>Inbox Tracker</h3><p>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</p><span class="status">active</span></a>
-<div class="tile p-portala"><p class="k"><span>Platform</span></p><h3>Portala</h3><p>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p><span class="status">in progress</span></div>
+  <div class="tile p-resume-workshop"><p class="k"><span>Tool</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="https://github.com/vrpatel01/resume-workshop" data-project="resume-workshop">Resume Workshop</a></h3><p>Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</p><figure class="fig shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/resume-workshop/tour-still.webp"><img src="../images/resume-workshop/tour.webp" alt="A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data." width="1000" height="720" loading="lazy" decoding="async"></picture></figure>
+<span class="status">active</span></div>
+<div class="tile p-homelab"><p class="k"><span>Infrastructure</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="https://github.com/vrpatel01/homelab" data-project="homelab">Kubernetes homelab</a></h3><p>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</p><span class="status">in progress</span></div>
+<div class="tile p-inbox-tracker"><p class="k"><span>Tool</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="../inbox-tracker/privacy.html" data-project="inbox-tracker">Inbox Tracker</a></h3><p>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</p><span class="status">active</span></div>
+<div class="tile p-portala"><p class="k"><span>Platform</span><span class="go" aria-hidden="true">+</span></p><h3><button class="tile-open" type="button" data-project="portala">Portala</button></h3><p>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p><span class="status">in progress</span></div>
 
   <section class="tile early" aria-labelledby="eh">
   <p class="k"><span id="eh">Earlier work</span><span>2022 – 2023</span></p>
@@ -214,7 +251,60 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
 
 </main>
 <footer>© 2026 Vipul Patel</footer>
+<dialog class="pd" id="pd-resume-workshop" aria-labelledby="pd-resume-workshop-t">
+<div class="pd-card">
+<button type="button" class="pd-x" data-close aria-label="Close details for Resume Workshop">×</button>
+<p class="pd-k">Tool · 2026 · Active</p>
+<h2 id="pd-resume-workshop-t">Resume Workshop</h2>
+<p class="pd-links"><a class="pd-link pd-main" href="https://github.com/vrpatel01/resume-workshop">Repository ↗</a></p>
+<figure class="fig pd-fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/resume-workshop/tour-still.webp"><img src="../images/resume-workshop/tour.webp" alt="A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data." width="1000" height="720" loading="lazy" decoding="async"></picture><figcaption>A short tour of the screens (demo data). It plays three times and stops on the draft editor.</figcaption></figure>
+
+<p>A local site and Python engine for writing a resume by hand. Every job, project and number lives in one master source. The build flags figures that are not in it, skills outside a verified list, and employer, title or date wording that has drifted from the record.</p>
+<p>A review screen compares several wordings of each achievement and previews the real PDF. Code and data are kept apart: the public repository holds code and fictional demo data, personal files sit in a git-ignored folder, and a leak guard checks everything git would publish.</p>
+<ul class="pd-tags"><li>Python</li><li>ReportLab</li><li>pdfplumber</li><li>Playwright</li></ul>
+</div>
+</dialog>
+<dialog class="pd" id="pd-homelab" aria-labelledby="pd-homelab-t">
+<div class="pd-card">
+<button type="button" class="pd-x" data-close aria-label="Close details for Kubernetes homelab">×</button>
+<p class="pd-k">Infrastructure · 2026 · In progress</p>
+<h2 id="pd-homelab-t">Kubernetes homelab</h2>
+<p class="pd-links"><a class="pd-link pd-main" href="https://github.com/vrpatel01/homelab">Repository ↗</a></p>
+<p>Three-node k3d cluster on WSL2 with Traefik ingress, kube-prometheus-stack, a custom Grafana dashboard and an alert rule. GitOps with Argo CD is next.</p>
+<ul class="pd-tags"><li>k3d</li><li>Helm</li><li>Prometheus</li><li>Grafana</li></ul>
+</div>
+</dialog>
+<dialog class="pd" id="pd-inbox-tracker" aria-labelledby="pd-inbox-tracker-t">
+<div class="pd-card">
+<button type="button" class="pd-x" data-close aria-label="Close details for Inbox Tracker">×</button>
+<p class="pd-k">Tool · 2026 · Active</p>
+<h2 id="pd-inbox-tracker-t">Inbox Tracker</h2>
+<p class="pd-links"><a class="pd-link pd-main" href="../inbox-tracker/privacy.html">Privacy policy</a></p>
+<p>A read-only Gmail tracker for bills, subscriptions and application updates. It cannot send, label or delete, and the data stays on my own machine.</p>
+<ul class="pd-tags"><li>Python</li><li>Gmail API (read-only)</li><li>Privacy by design</li></ul>
+</div>
+</dialog>
+<dialog class="pd" id="pd-portala" aria-labelledby="pd-portala-t">
+<div class="pd-card">
+<button type="button" class="pd-x" data-close aria-label="Close details for Portala">×</button>
+<p class="pd-k">Platform · 2026 · In progress</p>
+<h2 id="pd-portala-t">Portala</h2>
+<p>A zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p>
+<ul class="pd-tags"><li>Kubernetes</li><li>Zero trust</li></ul>
+</div>
+</dialog>
 <script>
+(function(){
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var t=e.target.closest&&e.target.closest('[data-project]');
+  if(t){var d=document.getElementById('pd-'+t.getAttribute('data-project'));if(d&&d.showModal){e.preventDefault();d.showModal()}return}
+  var c=e.target.closest&&e.target.closest('[data-close]');
+  if(c){c.closest('dialog').close();return}
+  if(e.target.tagName==='DIALOG'&&e.target.classList.contains('pd'))e.target.close();
+});
+})();
+</script><script>
 (function(){var r=document.documentElement,k='pt-mode-bento',b=document.getElementById('theme');
 if(b){b.hidden=false;b.setAttribute('aria-pressed',String(r.dataset.theme==='dark'));b.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;b.setAttribute('aria-pressed',String(n==='dark'));try{localStorage.setItem(k,n)}catch(e){}})}})();
 </script></body>

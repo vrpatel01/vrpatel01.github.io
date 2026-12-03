@@ -95,3 +95,6 @@ footer{padding:1.5rem 0 2.5rem;font-size:.85rem;color:var(--muted);display:flex;
 .figs .fig{margin:0;flex:1 1 14rem;max-width:26rem}
 .fig img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
 .fig figcaption{font-size:.82rem;line-height:1.4;color:var(--muted);margin-top:.4rem}
+.more{background:none;border:0;padding:.55rem 0;font:600 .85rem Inter,sans-serif;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.more:hover{color:var(--ink)}
+dialog.pd{--dlg-radius:2px}

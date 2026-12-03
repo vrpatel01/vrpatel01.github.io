@@ -79,6 +79,28 @@ def check_controls(pg, theme):
     report_appearance()
 
 
+def check_details(pg, theme):
+    """The project details card: opens from a visitor's click, fits the screen, closes on Escape and returns focus."""
+    trigger = pg.locator('[data-project="resume-workshop"]:visible').first
+    trigger.scroll_into_view_if_needed()
+    before = pg.url
+    trigger.click()
+    card = pg.locator("dialog#pd-resume-workshop")
+    pg.wait_for_timeout(150)
+    check(card.evaluate("el => el.open") and pg.url == before, f"{theme}: clicking a project opens its details card without leaving the page")
+    fits = card.evaluate("el => { const r=el.getBoundingClientRect(); return r.left>=0 && r.right<=innerWidth && r.top>=0 && r.bottom<=innerHeight }")
+    check(fits, f"{theme}: the details card fits inside the viewport")
+    link = card.locator("a.pd-main")
+    check(link.is_visible() and (link.get_attribute("href") or "").startswith("https://github.com/"),
+          f"{theme}: the details card shows the repository link without scrolling")
+    pg.keyboard.press("Escape")
+    check(not card.evaluate("el => el.open"), f"{theme}: Escape closes the details card")
+    check(pg.evaluate("document.activeElement.hasAttribute('data-project')"), f"{theme}: focus returns to the project after closing")
+    trigger.click()
+    pg.mouse.click(2, 2)
+    check(not card.evaluate("el => el.open"), f"{theme}: clicking outside closes the details card")
+
+
 def weighted_landings(browser, base):
     rotation = [t for t in build.load_themes() if t["in_rotation"]]
     total = sum(t["weight"] for t in rotation)
@@ -156,6 +178,7 @@ def run(report, srv, args) -> int:
                     pg.screenshot(path=args.screenshots / f"{t}-{w}.png")
                 if w == 390:
                     check_controls(pg, t)
+                    check_details(pg, t)
                 pg.close()
 
         # 2. random landing

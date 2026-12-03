@@ -44,7 +44,7 @@
 
 {% macro projects(items) %}
 {% for p in items %}
-<{{ 'a' if p.links else 'div' }} class="tile p-{{ p.id }}"{% if p.links %} href="{{ p.links[0].url | href }}"{% endif %}><p class="k"><span>{{ p.kind }}</span>{% if p.links %}<span class="go">↗</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p>{% if p.images %}{{ figure(p.images[0], root, false, "shot") }}{% endif %}<span class="status">{{ p.status | status | lower }}</span></{{ 'a' if p.links else 'div' }}>
+<div class="tile p-{{ p.id }}"><p class="k"><span>{{ p.kind }}</span><span class="go" aria-hidden="true">+</span></p><h3>{% if p.links %}<a class="tile-open" href="{{ p.links[0].url | href }}" data-project="{{ p.id }}">{{ p.title }}</a>{% else %}<button class="tile-open" type="button" data-project="{{ p.id }}">{{ p.title }}</button>{% endif %}</h3><p>{{ p.summary }}</p>{% if p.images %}{{ figure(p.images[0], root, false, "shot") }}{% endif %}<span class="status">{{ p.status | status | lower }}</span></div>
 {% endfor %}
 {% endmacro %}
 

@@ -67,7 +67,7 @@ List items are written `name[]`. Reads depend on the current data: a list that i
 | `profile.role` | x | x | x | - | x | x | x |
 | `profile.stack` | - | x | x | - | - | x | - |
 | `profile.tagline` | - | x | - | - | - | - | - |
-| `projects[].body` | x | - | - | - | - | - | - |
+| `projects[].body` | x | x | x | x | x | x | x |
 | `projects[].case_study.built` | - | - | - | x | - | - | - |
 | `projects[].case_study.pride` | - | - | - | x | - | - | - |
 | `projects[].case_study.pride_title` | - | - | - | x | - | - | - |
@@ -76,29 +76,29 @@ List items are written `name[]`. Reads depend on the current data: a list that i
 | `projects[].case_study.stack` | - | - | - | x | - | - | - |
 | `projects[].case_study.stack_title` | - | - | - | x | - | - | - |
 | `projects[].end` | - | - | x | - | - | - | - |
-| `projects[].featured` | x | - | - | - | - | - | - |
+| `projects[].featured` | x | - | x | - | - | x | - |
 | `projects[].features` | - | - | - | - | - | - | - |
 | `projects[].full_title` | - | x | - | - | - | - | - |
 | `projects[].guardrails[].id` | - | - | x | - | - | - | - |
 | `projects[].guardrails[].text` | - | - | x | - | - | - | - |
 | `projects[].guardrails[].title` | - | - | x | - | - | - | - |
-| `projects[].id` | x | x | - | x | x | x | x |
+| `projects[].id` | x | x | x | x | x | x | x |
 | `projects[].images[].alt` | - | x | x | x | x | x | x |
-| `projects[].images[].caption` | - | - | - | x | - | x | x |
+| `projects[].images[].caption` | - | x | x | x | x | x | x |
 | `projects[].images[].height` | - | x | x | x | x | x | x |
 | `projects[].images[].src` | - | x | x | x | x | x | x |
 | `projects[].images[].still` | - | x | x | x | x | x | x |
 | `projects[].images[].width` | - | x | x | x | x | x | x |
-| `projects[].kind` | x | x | - | x | x | - | x |
-| `projects[].links` | x | x | x | x | x | x | - |
-| `projects[].links[].label` | x | - | - | - | - | - | - |
-| `projects[].links[].url` | x | x | x | - | - | x | - |
+| `projects[].kind` | x | x | x | x | x | x | x |
+| `projects[].links` | x | x | x | x | x | x | x |
+| `projects[].links[].label` | x | x | x | x | x | x | x |
+| `projects[].links[].url` | x | x | x | x | x | x | x |
 | `projects[].related` | - | - | - | - | x | - | - |
 | `projects[].start` | - | - | x | - | - | - | - |
 | `projects[].status` | x | x | x | x | x | x | x |
 | `projects[].summary` | x | x | x | x | x | x | x |
-| `projects[].tags` | x | - | - | x | - | - | x |
+| `projects[].tags` | x | x | x | x | x | x | x |
 | `projects[].title` | x | x | x | x | x | x | x |
-| `projects[].year` | x | - | - | x | - | - | x |
+| `projects[].year` | x | x | x | x | x | x | x |
 
 Fields nothing reads (kept for future themes): `history[].approx`, `history[].id`, `history[].incident`, `history[].incident_detail`, `history[].resolved`, `notes[].detail`, `projects[].features`

@@ -68,3 +68,8 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 .figs .fig{margin:0}
 .figs img{display:block;width:100%;height:auto;border:2px solid var(--line)}
 .figs figcaption{font:700 .72rem "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;margin-top:.4rem}
+.more{background:none;color:inherit;cursor:pointer}
+.more:hover{background:var(--hover);color:var(--hover-ink)}
+.proj:hover .more{border-color:var(--hover-ink)}
+dialog.pd{--dlg-radius:0;--dlg-border:2px}
+dialog.pd .pd-k,dialog.pd .pd-tags li,dialog.pd .pd-link{font-family:"Space Mono",monospace}

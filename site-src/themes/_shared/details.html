@@ -1,0 +1,34 @@
+{# Project details: one <dialog> per project, opened by any element that carries data-project="<id>" (ADR-003).
+   Without JavaScript nothing opens, and a trigger that is a link still goes to its own address. #}
+{% from "figure.html" import figure %}
+{% for p in others %}
+<dialog class="pd" id="pd-{{ p.id }}" aria-labelledby="pd-{{ p.id }}-t">
+<div class="pd-card">
+<button type="button" class="pd-x" data-close aria-label="Close details for {{ p.title }}">×</button>
+<p class="pd-k">{{ p.kind }} · {{ p.year }} · {{ p.status | status }}</p>
+<h2 id="pd-{{ p.id }}-t">{{ p.title }}</h2>
+{% if p.links %}
+<p class="pd-links">{% for l in p.links %}<a class="pd-link{{ ' pd-main' if loop.first }}" href="{{ l.url | href }}">{{ l.label }}{{ ' ↗' if l.url.startswith('http') }}</a>{% endfor %}</p>
+{% endif %}
+{% for i in p.images %}
+{{ figure(i, root, true, "pd-fig") }}
+{% endfor %}
+{% for para in p.body %}
+<p>{{ para }}</p>
+{% endfor %}
+<ul class="pd-tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+</div>
+</dialog>
+{% endfor %}
+<script>
+(function(){
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var t=e.target.closest&&e.target.closest('[data-project]');
+  if(t){var d=document.getElementById('pd-'+t.getAttribute('data-project'));if(d&&d.showModal){e.preventDefault();d.showModal()}return}
+  var c=e.target.closest&&e.target.closest('[data-close]');
+  if(c){c.closest('dialog').close();return}
+  if(e.target.tagName==='DIALOG'&&e.target.classList.contains('pd'))e.target.close();
+});
+})();
+</script>

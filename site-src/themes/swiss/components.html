@@ -26,7 +26,7 @@
 
 {% macro projects(items) %}
 {% for p in items %}
-<article class="proj"><div class="l"><span class="yr">{{ p.kind }} · {{ p.year }}</span><h3>{{ p.title }}</h3></div><div class="r"><p>{{ p.summary }}</p><ul class="tags">{% for t in p.tags[:2] %}<li class="tag">{{ t }}</li>{% endfor %}<li class="st">{{ p.status | status }}</li></ul>{% if p.images %}<div class="figs">{% for i in p.images %}{{ figure(i, root) }}{% endfor %}</div>{% endif %}</div></article>
+<article class="proj"><div class="l"><span class="yr">{{ p.kind }} · {{ p.year }}</span><h3>{{ p.title }}</h3></div><div class="r"><p>{{ p.summary }}</p><ul class="tags">{% for t in p.tags[:2] %}<li class="tag">{{ t }}</li>{% endfor %}<li class="st">{{ p.status | status }}</li><li><button class="tag more" type="button" data-project="{{ p.id }}">Details +</button></li></ul>{% if p.images %}<div class="figs">{% for i in p.images %}{{ figure(i, root) }}{% endfor %}</div>{% endif %}</div></article>
 {% endfor %}
 {% endmacro %}
 

@@ -76,6 +76,9 @@ Edit only that theme's `theme.css`, `layout.html` or `components.html`. Rules:
 ### Add a theme
 `python site-src/build.py new-theme <name>`. It starts out of rotation. Rebuild designs from a description in your own markup; copy another site's code or assets only if the licence allows it, and record it in `theme.json` (`inspiration`, `license`). Switch it on with `"in_rotation": true` only after all checks pass. Record the decision in a new ADR under `docs/adr/`.
 
+### The project details card
+Every project except the featured one has a details card (`themes/_shared/details.html`) with its kind, title, links, images, `body` and tags. Do not add card markup to a theme. A theme only needs an element with `data-project="{{ p.id }}"` to open it; see [adr/ADR-003-project-details-card.md](adr/ADR-003-project-details-card.md). The first link is the main button, so put the repository first. `body` is public copy.
+
 ### Add an image to a project
 Images are built ([adr/ADR-002-images.md](adr/ADR-002-images.md)). Do not paste `<img>` tags into a theme and do not put files anywhere except `images/<project-id>/`.
 1. Prepare the final file yourself: `webp`, `jpg`, `png` or `svg`, at most 1600 px wide and 200 KB, no EXIF data. One file serves both colour modes. The build does not resize or convert. An animated WebP is allowed within the same budget; give it a `still` (a still frame of the same size) for visitors who prefer reduced motion, and make it stop after a few plays instead of looping forever.

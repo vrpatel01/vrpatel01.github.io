@@ -12,7 +12,8 @@ Everything about how the portfolio site works. Start with the document that matc
 | See the starting defects and first local revamp checkpoint | [2026-12-02 audit](audit/2026-12-02.md) |
 | Add, change or adapt a theme | [THEMES.md](THEMES.md) |
 | Know which theme reads which field | [FIELD-USAGE.md](FIELD-USAGE.md) (generated) |
-| Add images | [adr/ADR-002-images.md](adr/ADR-002-images.md) (proposed, not built) |
+| Add images | [UPDATING.md](UPDATING.md), [adr/ADR-002-images.md](adr/ADR-002-images.md) |
+| Understand the project details card | [adr/ADR-003-project-details-card.md](adr/ADR-003-project-details-card.md) |
 | Know why it is built this way | [adr/ADR-001-data-theme-separation.md](adr/ADR-001-data-theme-separation.md) |
 
 ## For AI sessions
