@@ -119,12 +119,43 @@ def weighted_landings(browser, base):
         start += theme["weight"]
 
 
+def stress_projects(total: int) -> None:
+    """Make the build see `total` projects: the real ones plus copies (with the real project's images), with dates running
+    into 2027 and 2028 and some long titles. Only this process is affected; nothing on disk changes."""
+    import copy
+
+    import imagecheck
+
+    real = build.load_data
+
+    def stressed():
+        data = real()
+        projects = data["projects"]
+        originals = [p for p in projects if not p["featured"]]
+        extra, k = [], 0
+        while len(projects) + len(extra) < total:
+            k += 1
+            src = originals[k % len(originals)]
+            clone = copy.deepcopy(src)
+            clone.update({"id": f"{src['id']}-sample-{k}", "related": [], "start": f"{2026 + k % 3}-0{1 + k % 9}", "end": f"{2027 + k % 2}-1{k % 3}"})
+            clone["title"] = src["title"] + (" with a deliberately long project name to test wrapping" if k % 4 == 0 else f" {k}")
+            extra.append(clone)
+        data["projects"] = projects + extra
+        return data
+
+    build.load_data = stressed
+    imagecheck.check_project_images = lambda project, images_dir: []
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--visits", type=int, default=0, metavar="N",
                         help="also sample N unmodified fresh visits; counts are informational")
     parser.add_argument("--require-scrollbars", action="store_true",
                         help="fail if Chromium cannot demonstrate a visible native scrollbar")
+    parser.add_argument("--stress", type=int, default=0, metavar="N",
+                        help="build with N projects in total (copies of the real ones, with their images, later dates and some long titles) to check "
+                             "that every theme scales; the committed pages are not touched")
     parser.add_argument("--screenshots", type=Path, metavar="DIR",
                         help="save viewport PNGs for each theme/width (use a directory outside the checkout)")
     args = parser.parse_args()
@@ -132,6 +163,8 @@ def main() -> int:
         parser.error("--visits must be non-negative")
     if args.screenshots:
         args.screenshots.mkdir(parents=True, exist_ok=True)
+    if args.stress:
+        stress_projects(args.stress)
     with TemporaryDirectory() as tmp:
         report = build.build(Path(tmp))
         with serve(Path(tmp)) as srv:

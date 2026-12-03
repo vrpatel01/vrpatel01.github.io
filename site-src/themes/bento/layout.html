@@ -7,8 +7,10 @@
 <main class="grid" id="grid">
   {{ c.hero(profile) }}
   {{ c.featured(featured) }}
-  {{ c.stat(facts_for(featured.id)[0]) }}
-  {{ c.projects(others) }}
+  <div class="plist">
+    {{ c.stat(facts_for(featured.id)[0]) }}
+    {{ c.projects(others) }}
+  </div>
   {{ c.history(history) }}
   {{ c.credentials(credentials) }}
   {{ c.now(profile) }}

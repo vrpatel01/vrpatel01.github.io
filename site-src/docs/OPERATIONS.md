@@ -36,7 +36,7 @@ Without it the privacy test is skipped (the build still works). A skip does not 
 | `python site-src/build.py themes` | List themes with rotation, weight and default mode |
 | `python site-src/build.py new-theme <name>` | Scaffold a new theme (starts out of rotation) |
 | `python -m unittest discover -s site-src/tests -t site-src` | The unit tests (25 when written), about 2 seconds |
-| `python site-src/scripts/check_browser.py` | Serve a temporary build on loopback; check layouts, theme selection and keyboard behaviour. Does not refresh the committed pages |
+| `python site-src/scripts/check_browser.py` | Serve a temporary build on loopback; check layouts, theme selection, the details card and keyboard behaviour. Does not refresh the committed pages. Add `--stress 14` to run it on 14 projects |
 | `python site-src/scripts/check_browser.py --help` | Options for native scrollbar verification, viewport screenshots and optional random visits |
 | `python site-src/scripts/field_usage.py [--write]` | Which theme reads which data field; `--write` refreshes `docs/FIELD-USAGE.md` |
 

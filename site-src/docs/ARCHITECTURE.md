@@ -182,8 +182,8 @@ GitHub Pages serves the `main` branch from the repo root. **Pushing `main` publi
 ## 9. Known limits
 
 - **Images:** only Resume Workshop has any so far. Each theme places them differently (see [THEMES.md](THEMES.md)); Dashboard hides its thumbnail at phone width. One image serves both colour modes; the build does not resize.
-- **Dashboard timeline** covers 2020 to 2026 on a fixed scale. A later date needs the range extended in `themes/dashboard/components.html`.
-- **Bento** uses fixed tile areas named after projects; five projects have areas (the fifth, `resume-workshop`, is two tiles wide); a sixth would land on a row of its own.
+- **Dashboard timeline** starts in 2020 and ends in the year of the latest date in the data; every dated project has its own row.
+- **Many projects:** there is no limit. Bento flows projects in a grid and the Dashboard timeline grows ([adr/ADR-004-many-projects.md](adr/ADR-004-many-projects.md)). A very long list is a long page.
 - **Evidence wall** hides its strings below 1000 px wide (cards stack instead).
 - **Fonts need a network connection**; offline pages fall back to system fonts.
 - **No analytics**, so nothing here claims any theme performs better than another.

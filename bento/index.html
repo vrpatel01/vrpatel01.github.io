@@ -40,10 +40,11 @@ a{color:inherit;text-decoration:none}
   grid-template-areas:
    "intro intro daka daka"
    "intro intro daka daka"
-   "stats lab mail port"
-   "rw rw early early"
-   "rw rw research cred"
+   "plist plist plist plist"
+   "early early research cred"
    "now principle contact contact";}
+.plist{grid-area:plist;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;grid-auto-rows:minmax(11rem,auto);grid-auto-flow:dense}
+.plist .tile:has(.shot){grid-column:span 2;grid-row:span 2}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .2s,transform .2s}
 a.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .k{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;display:flex;justify-content:space-between;gap:.5rem}
@@ -69,13 +70,12 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin
 .flow .arr{stroke:var(--muted);stroke-width:1.2;fill:none}
 .flow .guard{stroke:var(--accent-text);stroke-dasharray:4 4;stroke-width:1.4}
 .flow .gl{fill:var(--accent-text)}
-.stats{grid-area:stats;justify-content:space-between}
+.stats{justify-content:space-between}
 .big{font:700 3.6rem/1 "Bricolage Grotesque",sans-serif;color:var(--strong);letter-spacing:-.04em}
 .big small{font-size:1.6rem;color:var(--accent-text);margin-left:.1rem}
-.p-homelab{grid-area:lab}.p-inbox-tracker{grid-area:mail}.p-portala{grid-area:port}.p-resume-workshop{grid-area:rw}
 .status{display:inline-flex;align-items:center;gap:.4rem;font:500 .7rem "JetBrains Mono",monospace;color:var(--muted);margin-top:auto;padding-top:.9rem}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
-.tile h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
+.tile h3{font-size:clamp(1.55rem,2.3vw,1.95rem);letter-spacing:-.03em;line-height:1.08}
 .early{grid-area:early}.research{grid-area:research}.cred{grid-area:cred}
 .early ul,.cred ul{list-style:none;margin:.3rem 0 0;padding:0}
 .early li,.cred li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--line);font-size:.92rem}
@@ -94,11 +94,14 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin
 .btn.p:hover{filter:brightness(1.07)}
 footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetBrains Mono",monospace;padding:.5rem .25rem}
 @media (max-width:1000px){
-  .grid{grid-template-columns:repeat(2,1fr);grid-template-areas:"intro intro" "daka daka" "stats lab" "mail port" "rw rw" "early early" "research cred" "now principle" "contact contact"}
+  .grid{grid-template-columns:repeat(2,1fr);grid-template-areas:"intro intro" "daka daka" "plist plist" "early early" "research cred" "now principle" "contact contact"}
+  .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plist .tile:has(.shot){grid-column:1/-1;grid-row:auto}
 }
 @media (max-width:560px){
-  .grid{grid-template-columns:1fr;grid-template-areas:"intro" "daka" "stats" "lab" "mail" "port" "rw" "early" "research" "cred" "now" "principle" "contact"}
+  .grid{grid-template-columns:1fr;grid-template-areas:"intro" "daka" "plist" "early" "research" "cred" "now" "principle" "contact"}
   .grid{grid-auto-rows:auto}
+  .plist{grid-template-columns:1fr;grid-auto-rows:auto}
 }
 .tile .shot{margin:.9rem 0 0}
 .tile .shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
@@ -140,7 +143,7 @@ html:has(dialog.pd[open]){overflow:hidden}
   color:inherit;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);font:400 1.6rem/1 system-ui,sans-serif;cursor:pointer}
 .pd-x:hover{border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))))}
 .pd-k{margin:0 3.5rem .5rem 0;font:500 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dlg-muted,var(--muted))}
-dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
+dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.1;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
 dialog.pd p{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--dlg-ink,var(--ink))}
 dialog.pd p.pd-k{margin:0 3.5rem .5rem 0;color:var(--dlg-muted,var(--muted))}
 .pd-card .fig{margin:1rem 0}
@@ -207,18 +210,20 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
   </svg>
 </div>
 
-  <section class="tile stats" aria-label="automated tests">
+  <div class="plist">
+    <section class="tile stats" aria-label="automated tests">
   <p class="k"><span>Tests</span></p>
   <div class="big">2,600<small>+</small></div>
   <p>automated tests, as of 2026-11-17.</p>
 </section>
 
-  <div class="tile p-resume-workshop"><p class="k"><span>Tool</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="https://github.com/vrpatel01/resume-workshop" data-project="resume-workshop">Resume Workshop</a></h3><p>Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</p><figure class="fig shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/resume-workshop/tour-still.webp"><img src="../images/resume-workshop/tour.webp" alt="A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data." width="1000" height="720" loading="lazy" decoding="async"></picture></figure>
+    <div class="tile p-resume-workshop"><p class="k"><span>Tool</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="https://github.com/vrpatel01/resume-workshop" data-project="resume-workshop">Resume Workshop</a></h3><p>Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</p><figure class="fig shot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../images/resume-workshop/tour-still.webp"><img src="../images/resume-workshop/tour.webp" alt="A slideshow of the Resume Workshop screens: overview, review wording, templates, source library, owner questions, a phone view and the draft editor with the rendered PDF beside it, all with fictional demo data." width="1000" height="720" loading="lazy" decoding="async"></picture></figure>
 <span class="status">active</span></div>
 <div class="tile p-homelab"><p class="k"><span>Infrastructure</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="https://github.com/vrpatel01/homelab" data-project="homelab">Kubernetes homelab</a></h3><p>3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</p><span class="status">in progress</span></div>
 <div class="tile p-inbox-tracker"><p class="k"><span>Tool</span><span class="go" aria-hidden="true">+</span></p><h3><a class="tile-open" href="../inbox-tracker/privacy.html" data-project="inbox-tracker">Inbox Tracker</a></h3><p>Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</p><span class="status">active</span></div>
 <div class="tile p-portala"><p class="k"><span>Platform</span><span class="go" aria-hidden="true">+</span></p><h3><button class="tile-open" type="button" data-project="portala">Portala</button></h3><p>Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</p><span class="status">in progress</span></div>
 
+  </div>
   <section class="tile early" aria-labelledby="eh">
   <p class="k"><span id="eh">Earlier work</span><span>2022 – 2023</span></p>
   <ul>

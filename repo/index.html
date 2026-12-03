@@ -90,6 +90,16 @@ footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:v
 .popen:hover{text-decoration:underline}
 .popen:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
 dialog.pd{--dlg-radius:8px}
+.projects-table td:first-child{font-size:1.15rem;font-weight:600}
+@media (max-width:640px){
+  .projects-table,.projects-table tbody,.projects-table tr,.projects-table td{display:block}
+  .projects-table thead{display:none}
+  .projects-table tr{padding:.85rem 0;border-top:1px solid var(--line)}
+  .projects-table tr:first-child{border-top:0}
+  .projects-table td{padding:.15rem 0;border:0}
+  .projects-table td:first-child{font-size:1.35rem}
+  .projects-table td:last-child{margin-top:.35rem}
+}
 
 .vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
 .vp-controls [hidden]{display:none!important}
@@ -122,7 +132,7 @@ html:has(dialog.pd[open]){overflow:hidden}
   color:inherit;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);font:400 1.6rem/1 system-ui,sans-serif;cursor:pointer}
 .pd-x:hover{border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))))}
 .pd-k{margin:0 3.5rem .5rem 0;font:500 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dlg-muted,var(--muted))}
-dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
+dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.1;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
 dialog.pd p{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--dlg-ink,var(--ink))}
 dialog.pd p.pd-k{margin:0 3.5rem .5rem 0;color:var(--dlg-muted,var(--muted))}
 .pd-card .fig{margin:1rem 0}
@@ -187,7 +197,7 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
 
 
       <h2 id="projects">Projects</h2>
-      <table>
+      <table class="projects-table">
   <thead><tr><th>Project</th><th>What it is</th><th>Status</th></tr></thead>
   <tbody>
     <tr><td>daka</td><td>A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.</td><td><span class="st ok">active</span></td></tr>

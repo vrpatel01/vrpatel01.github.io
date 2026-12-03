@@ -54,7 +54,7 @@ A list. **Order is display order, newest first.** Exactly one project has `featu
 
 | Field | Type | Validated | Meaning |
 |---|---|---|---|
-| `id` | text | required, unique | Machine name; used by facts, notes, `related`, Bento tile area |
+| `id` | text | required, unique | Machine name; used by facts, notes, `related` and the card's `pd-<id>` |
 | `title` | text | required | Display name |
 | `full_title` | text | no | Long title (Bento featured tile); only the featured project needs it |
 | `featured` | true/false | required; exactly one `true` | The case-study project |

@@ -34,20 +34,29 @@
     </tbody></table></div></section>
 {% endmacro %}
 
-{# history: a state timeline drawn from the dates in the data. 120px per year, origin 2020. #}
+{# history: a state timeline drawn from the dates in the data. The scale starts in 2020 and grows with the latest date, so a
+   later year never falls off the chart. Each project with dates gets its own row, so many projects stay readable. #}
 {% macro history(items, creds=[], projs=[]) %}
-{% macro xpos(s) %}{{ (120 * ((s[:4] | int) - 2020 + ((s[5:7] | int) - 1) / 12)) | round(1) }}{% endmacro %}
-<section class="panel s12" aria-labelledby="tl-h"><div class="ph"><h2 id="tl-h">Career timeline</h2><small>2020 – 2026</small></div>
+{% macro xpos(s, ppy) %}{{ (ppy * ((s[:4] | int) - 2020 + ((s[5:7] | int) - 1) / 12)) | round(1) }}{% endmacro %}
+{% set dated = projs | selectattr('start', 'defined') | list %}
+{% set ns = namespace(last=2026) %}
+{% for c in creds %}{% if (c.date[:4] | int) > ns.last %}{% set ns.last = c.date[:4] | int %}{% endif %}{% endfor %}
+{% for h in items %}{% if (h.end[:4] | int) > ns.last %}{% set ns.last = h.end[:4] | int %}{% endif %}{% endfor %}
+{% for d in dated %}{% set e = d.end if d.end is defined else d.start %}{% if (e[:4] | int) > ns.last %}{% set ns.last = e[:4] | int %}{% endif %}{% endfor %}
+{% set years = ns.last - 2020 + 1 %}
+{% set ppy = 840 / years %}
+{% set extra = ([dated | length - 1, 0] | max) * 22 %}
+<section class="panel s12" aria-labelledby="tl-h"><div class="ph"><h2 id="tl-h">Career timeline</h2><small>2020 – {{ ns.last }}</small></div>
   <div class="pb">
-    <svg class="tl" viewBox="0 0 960 190" role="img" aria-label="Timeline of certificates, internships and projects from 2020 to 2026. Dashed bars have approximate dates.">
+    <svg class="tl" viewBox="0 0 960 {{ 190 + extra }}" role="img" aria-label="Timeline of certificates, internships and projects from 2020 to {{ ns.last }}. Dashed bars have approximate dates.">
       <text class="lab" x="0" y="48">Courses</text><text class="lab" x="0" y="88">Internships</text><text class="lab" x="0" y="128">Projects</text>
       <g transform="translate(90 0)">
-        <g class="grid">{% for y in range(7) %}<line x1="{{ y * 120 }}" y1="20" x2="{{ y * 120 }}" y2="150"/>{% endfor %}</g>
-        {% for y in range(7) %}<text x="{{ y * 120 }}" y="172" text-anchor="middle">{{ 2020 + y }}</text>{% endfor %}
-        {% for c in creds %}<rect class="b1" x="{{ xpos(c.date) }}" y="36" width="10" height="16" rx="2"><title>{{ c.title }}, {{ c.date_label }}</title></rect>{% endfor %}
-        {% for h in items if h.kind == 'internship' %}{% set x0 = xpos(h.start) | float %}{% set x1 = xpos(h.end) | float %}<rect class="b2" x="{{ x0 }}" y="76" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2"><title>{{ h.title }}, {{ h.period }}</title></rect>{% endfor %}
-        {% for h in items if h.kind == 'project' %}{% set x0 = xpos(h.start) | float %}{% set x1 = xpos(h.end) | float %}<rect x="{{ x0 }}" y="116" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill="none" stroke="var(--orange)" stroke-dasharray="4 3"><title>{{ h.title }}, dates approximate</title></rect>{% endfor %}
-        {% for p in projs if p.start is defined %}{% set x0 = xpos(p.start) | float %}{% set x1 = xpos(p.end) | float %}<rect class="b3" x="{{ x0 }}" y="116" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill-opacity=".75"><title>{{ p.title }}, from {{ p.start }}</title></rect>{% endfor %}
+        <g class="grid">{% for y in range(years) %}<line x1="{{ (y * ppy) | round(1) }}" y1="20" x2="{{ (y * ppy) | round(1) }}" y2="{{ 150 + extra }}"/>{% endfor %}</g>
+        {% for y in range(years) %}<text x="{{ (y * ppy) | round(1) }}" y="{{ 172 + extra }}" text-anchor="middle">{{ 2020 + y }}</text>{% endfor %}
+        {% for c in creds %}<rect class="b1" x="{{ xpos(c.date, ppy) }}" y="36" width="10" height="16" rx="2"><title>{{ c.title }}, {{ c.date_label }}</title></rect>{% endfor %}
+        {% for h in items if h.kind == 'internship' %}{% set x0 = xpos(h.start, ppy) | float %}{% set x1 = xpos(h.end, ppy) | float %}<rect class="b2" x="{{ x0 }}" y="76" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2"><title>{{ h.title }}, {{ h.period }}</title></rect>{% endfor %}
+        {% for h in items if h.kind == 'project' %}{% set x0 = xpos(h.start, ppy) | float %}{% set x1 = xpos(h.end, ppy) | float %}<rect x="{{ x0 }}" y="116" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill="none" stroke="var(--orange)" stroke-dasharray="4 3"><title>{{ h.title }}, dates approximate</title></rect>{% endfor %}
+        {% for p in dated %}{% set x0 = xpos(p.start, ppy) | float %}{% set x1 = xpos(p.end if p.end is defined else p.start, ppy) | float %}<rect class="b3" x="{{ x0 }}" y="{{ 116 + loop.index0 * 22 }}" width="{{ [x1 - x0 + 10, 10] | max }}" height="16" rx="2" fill-opacity=".75"><title>{{ p.title }}, from {{ p.start }}</title></rect>{% endfor %}
       </g>
     </svg>
     <div class="legend"><span><i style="background:var(--blue)"></i>courses and certificates</span><span><i style="background:var(--green)"></i>internships</span><span><i style="background:var(--orange)"></i>projects (dashed: earlier projects with approximate dates)</span></div>

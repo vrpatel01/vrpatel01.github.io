@@ -59,11 +59,11 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 
 ### bento
 - Opening a project: the whole tile opens the details card; the title is the stretched link (or button) that does it.
-- A CSS grid with **named areas**: `intro`, `daka`, `stats`, `lab`, `mail`, `port`, `rw`, `early`, `research`, `cred`, `now`, `principle`, `contact`. Project tiles take their area from the project id (`p-homelab`, `p-inbox-tracker`, `p-portala`, `p-resume-workshop`). A project with a different id is placed automatically on a new row.
+- A CSS grid with **named areas** for the fixed tiles: `intro`, `daka`, `plist`, `early`, `research`, `cred`, `now`, `principle`, `contact`. The projects are not placed one by one: they flow inside `plist`, a grid of their own (four columns, two on a tablet, one on a phone) that starts with the big number tile. A project with an image spans two columns and two rows. Any number of projects fits ([adr/ADR-004-many-projects.md](adr/ADR-004-many-projects.md)).
 - The featured tile carries a hand-drawn flow diagram (Find, Reach, Prepare, you decide, Send/Submit). It is a design asset inside the theme, not data.
 - The big number tile uses the first fact of the featured project. The research tile appears for any history entry that has `research_note`.
 - Tiles become links only when the project has a link; otherwise they are plain boxes.
-- Images: the first image appears cropped (top-left) inside the project tile, 12 rem high at most; no caption. For an animated image only the top-left of the frame is visible here.
+- Images: the first image appears at full width inside its (larger) project tile; no caption.
 
 ### swiss
 - Numbered sections 01 Work, 02 Before, 03 Notes, 04 Credentials. First and last name as huge type. Rows invert colours on hover.
@@ -72,7 +72,7 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 
 ### dashboard
 - Panels in a 12-column grid. **Stat panels show the facts whose ids are `tests`, `adrs`, `readers`, `nodes`** (set in `layout.html`). A new fact needs a layout change to appear here.
-- **Career timeline** is drawn as SVG from data: 120 px per year from 2020 to 2026. Certificates are short marks at their `date`; internships are bars from `start` to `end`; early projects are dashed bars; projects with `start`/`end` are solid bars. **Dates outside 2020 to 2026 fall off the chart:** extend the range in `components.html` first.
+- **Career timeline** is drawn as SVG from data, starting in 2020 and ending in the year of the latest date (840 px shared between the years). Certificates are short marks at their `date`; internships are bars from `start` to `end`; early projects are dashed bars; projects with `start`/`end` are solid bars. Each project with dates has its own row, so the chart grows taller with many projects.
 - The "Guardrails" panel reads `guardrails` from the featured project.
 - Images: the first image as a thumbnail under the description in the projects table. That column is hidden below the small breakpoint, so the thumbnail is too.
 

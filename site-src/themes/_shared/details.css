@@ -15,7 +15,7 @@ html:has(dialog.pd[open]){overflow:hidden}
   color:inherit;border:1px solid var(--dlg-line,var(--line,var(--rule)));border-radius:var(--dlg-radius,8px);font:400 1.6rem/1 system-ui,sans-serif;cursor:pointer}
 .pd-x:hover{border-color:var(--dlg-accent,var(--accent,var(--blue,var(--link))))}
 .pd-k{margin:0 3.5rem .5rem 0;font:500 .72rem/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dlg-muted,var(--muted))}
-dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
+dialog.pd h2{margin:0 3.5rem .9rem 0;font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.1;color:var(--dlg-strong,var(--strong,var(--dlg-ink,var(--ink))))}
 dialog.pd p{margin:.8rem 0 0;font-size:1rem;line-height:1.6;color:var(--dlg-ink,var(--ink))}
 dialog.pd p.pd-k{margin:0 3.5rem .5rem 0;color:var(--dlg-muted,var(--muted))}
 .pd-card .fig{margin:1rem 0}

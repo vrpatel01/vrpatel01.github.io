@@ -57,7 +57,7 @@ One set of content renders in six themes. A visitor lands on a random theme. So 
 2. Order in the file is the order on the page. Newest first.
 3. Exactly one project is `featured: true` (it has the long `case_study`). Do not add a second.
 4. Optional: `start` / `end` as `YYYY-MM` (Dashboard timeline), `related: ["other-project-id"]` (a string on the Evidence wall), `images` (see "Add an image to a project").
-5. Layout limits (tested with a fifth project): all six themes render it without overflow. Bento is built on fixed tile areas named after project ids (the four existing ones plus `resume-workshop`), so any other new project drops onto a row of its own and leaves empty space beside it, and needs its own area in `themes/bento/theme.css`; Evidence wall adds one more pinned card. Check the pages at 390 and 1440 px and tell the owner what you see. More than six projects: ask first.
+5. There is no limit on the number of projects ([adr/ADR-004-many-projects.md](adr/ADR-004-many-projects.md)). Bento flows them in a grid, the Dashboard timeline gives each dated project its own row and extends its years, and the other themes are lists or boards that grow. Run `python site-src/scripts/check_browser.py --require-scrollbars --stress 14` to check the layouts with many projects, and look at the real pages at 390 and 1440 px.
 6. Add its numbers to `data/facts.json` only if a theme should show them. Facts are shown for the featured project and a few named ones; check where `facts` is used before assuming a new fact appears.
 
 ### Change a number or claim

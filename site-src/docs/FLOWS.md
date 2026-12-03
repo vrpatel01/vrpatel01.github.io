@@ -53,7 +53,7 @@ Rules that apply throughout:
 2. Link only to a public page (check it logged out). If there is no public page yet, use an empty `links` list or a link with `"url": null`.
 3. If the project has numbers worth showing, add facts to `facts.json` with `as_of` and `source`. Remember where facts appear: [DATA-REFERENCE.md](DATA-REFERENCE.md).
 4. Optional: `start` and `end` (`YYYY-MM`) for the Dashboard timeline; `related` (other project ids) for Evidence wall strings.
-5. Build, test, look at all six themes at 390 and 1440 px, then commit and continue with flow 2. A fifth project fits in every theme; Bento has an area for `resume-workshop`, and any other new id gets a row of its own.
+5. Build, test, look at all six themes at 390 and 1440 px, then commit and continue with flow 2. Any number of projects fits: Bento flows them in a grid and the Dashboard timeline grows ([adr/ADR-004-many-projects.md](adr/ADR-004-many-projects.md)).
 
 Updating an existing project is the same flow with fewer edits. Remember to refresh any fact that changed.
 

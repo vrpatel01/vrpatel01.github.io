@@ -35,7 +35,7 @@ svg.strings path{fill:none;stroke:var(--string);stroke-width:2;stroke-linecap:ro
 .c-adr h3{font-size:1.02rem;margin:.1rem 0 0;line-height:1.25}
 .c-adr:nth-of-type(odd){--r:-1.4deg}.c-adr:nth-of-type(even){--r:1.1deg}
 .c-proj{grid-column:span 2}
-.c-proj h3{font-size:1.15rem}
+.c-proj h3{font-size:1.55rem;line-height:1.15}
 .stat{display:inline-block;margin-top:.7rem;font:500 .72rem "JetBrains Mono",monospace;padding:.12rem .55rem;border:1px solid #26231d;border-radius:99px}
 .c-hist{grid-column:span 3;grid-row:span 2;--r:-.6deg;background:#f1f5ff}
 .c-hist ul{margin:.3rem 0 0;padding:0;list-style:none}

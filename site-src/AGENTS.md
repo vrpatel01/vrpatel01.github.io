@@ -22,5 +22,5 @@ See `README.md`. Before finishing any change: `python build.py build`, `python -
 
 ## Documentation
 
-`docs/README.md` is the index (architecture, data reference, themes, flows, operations, runbook). Decisions: `docs/adr/` (ADR-001 data/theme separation; ADR-002 project images, accepted; ADR-003 project details card).
+`docs/README.md` is the index (architecture, data reference, themes, flows, operations, runbook). Decisions: `docs/adr/` (ADR-001 data/theme separation; ADR-002 project images, accepted; ADR-003 project details card; ADR-004 many projects).
 Keep documents true: a change to code or data rules updates the matching document in the same commit.

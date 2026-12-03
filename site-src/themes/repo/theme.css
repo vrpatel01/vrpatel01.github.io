@@ -73,3 +73,13 @@ footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:v
 .popen:hover{text-decoration:underline}
 .popen:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px}
 dialog.pd{--dlg-radius:8px}
+.projects-table td:first-child{font-size:1.15rem;font-weight:600}
+@media (max-width:640px){
+  .projects-table,.projects-table tbody,.projects-table tr,.projects-table td{display:block}
+  .projects-table thead{display:none}
+  .projects-table tr{padding:.85rem 0;border-top:1px solid var(--line)}
+  .projects-table tr:first-child{border-top:0}
+  .projects-table td{padding:.15rem 0;border:0}
+  .projects-table td:first-child{font-size:1.35rem}
+  .projects-table td:last-child{margin-top:.35rem}
+}
