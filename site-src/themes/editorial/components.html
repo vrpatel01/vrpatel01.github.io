@@ -1,3 +1,4 @@
+{% from "figure.html" import figure %}
 {# Editorial components. Contract: hero, featured, projects, history, notes, credentials, contact. #}
 {% macro hero(profile) %}
 <div class="hero">
@@ -42,7 +43,7 @@
 {% macro projects(items) %}
 <ul class="rows">
   {% for p in items %}
-  <li><span class="when">{{ p.year }}</span><div><h3>{{ p.title }}</h3><p>{{ p.summary }}</p></div><span class="st live">{{ p.status | status }}</span></li>
+  <li><span class="when">{{ p.year }}</span><div><h3>{{ p.title }}</h3><p>{{ p.summary }}</p>{% if p.images %}<div class="figs">{% for i in p.images %}{{ figure(i, root) }}{% endfor %}</div>{% endif %}</div><span class="st live">{{ p.status | status }}</span></li>
   {% endfor %}
 </ul>
 {% endmacro %}

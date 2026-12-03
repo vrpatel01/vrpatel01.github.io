@@ -1,3 +1,4 @@
+{% from "figure.html" import figure %}
 {# Evidence wall components. Each macro renders pinned cards. data-links names the cards a string should join. #}
 {% macro hero(profile) %}
 <section class="card c-intro" id="intro" aria-labelledby="h1"><span class="pin"></span>
@@ -26,7 +27,7 @@
 
 {% macro projects(items) %}
 {% for p in items %}
-<article class="card c-proj" id="c-{{ p.id }}"{% if p.related %} data-links="{% for r in p.related %}c-{{ r }}{{ ',' if not loop.last }}{% endfor %}"{% endif %}><span class="pin"></span><p class="label">{{ p.kind }}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="stat">{{ p.status | status | lower }}</span></article>
+<article class="card c-proj" id="c-{{ p.id }}"{% if p.related %} data-links="{% for r in p.related %}c-{{ r }}{{ ',' if not loop.last }}{% endfor %}"{% endif %}><span class="pin"></span>{% if p.images %}{{ figure(p.images[0], root, false, "polaroid") }}{% endif %}<p class="label">{{ p.kind }}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="stat">{{ p.status | status | lower }}</span></article>
 {% endfor %}
 {% endmacro %}
 

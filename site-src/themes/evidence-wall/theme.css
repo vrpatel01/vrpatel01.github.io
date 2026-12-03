@@ -50,3 +50,5 @@ svg.strings path{fill:none;stroke:var(--string);stroke-width:2;stroke-linecap:ro
 @media (max-width:1000px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.c-hist{grid-row:auto}.c-intro,.c-daka,.c-hist{grid-column:1/-1}.c-adr,.c-proj,.c-cred,.c-contact{grid-column:span 1}svg.strings{display:none}}
 @media (max-width:620px){.wall{grid-template-columns:1fr}.c-adr,.c-proj,.c-cred,.c-contact{grid-column:1}.card{transform:none}}
 footer{max-width:84rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 2.5rem;color:var(--muted);font-size:.82rem}
+.polaroid{margin:0 0 .8rem;background:#fff;padding:.4rem .4rem 1.3rem;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top left}

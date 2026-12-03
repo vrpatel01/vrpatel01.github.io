@@ -64,3 +64,7 @@ a{color:inherit}
 .contact a{display:inline-block;margin-top:1.6rem;font:700 clamp(1.1rem,2.4vw,1.8rem) "Space Mono",monospace;border-bottom:3px solid currentColor;text-decoration:none}
 .contact a:hover{background:var(--accent-ink);color:var(--accent)}
 footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1rem,3vw,2rem);font:700 .75rem "Space Mono",monospace;text-transform:uppercase}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin-top:1.2rem}
+.figs .fig{margin:0}
+.figs img{display:block;width:100%;height:auto;border:2px solid var(--line)}
+.figs figcaption{font:700 .72rem "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;margin-top:.4rem}

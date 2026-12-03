@@ -1,6 +1,6 @@
-# ADR-002: Project images (proposed)
+# ADR-002: Project images
 
-- **Status:** Proposed, 2026-12-02. **Not implemented.** Nobody should add images to the repository until this is built and accepted.
+- **Status:** Accepted and implemented, 2026-12-03 (proposed 2026-12-02). See "Outcome" at the end.
 - **Context:** The owner wants to show images with projects (screenshots, diagrams). Today `projects.json` has no image field and no theme renders an image. Six themes, a random landing and a public repository raise four concerns: layout (every theme places images differently), weight (a heavy image slows every visitor), accessibility (every image needs alt text) and privacy (a screenshot can leak a token, email address, phone number or employer name).
 
 ## Decision (proposed)
@@ -33,7 +33,7 @@
 - The repository grows with each image; the budget keeps it small. Removing an image later does not shrink git history.
 - `FIELD-USAGE.md` and `DATA-REFERENCE.md` must be updated with the new fields.
 
-## Open questions for the owner
+## Open questions (answered, see Outcome)
 
 - Who prepares the images (owner supplies final files, or the build should resize)?
 - Light and dark variants of a screenshot, or one image for both?
@@ -43,3 +43,24 @@
 ## Acceptance
 
 Done when a project with two images renders correctly in all six themes, a project with none looks the same as today, the new tests pass, and the owner has reviewed every image in the repository.
+
+## Outcome (2026-12-03)
+
+Built in two steps, as proposed: first the data field, the build checks, the shared macro and the tests, then each theme's placement.
+
+**Answers to the open questions** (the owner asked for the feature to be built and left these to the proposal's defaults):
+
+- The owner supplies final files. The build does not resize or convert anything (no new dependency).
+- One image serves both colour modes. There are no light and dark variants.
+- Resume Workshop is the first project with images (two screenshots of the fictional demo data).
+- Hand-drawn SVG is allowed. The build refuses an SVG that contains script or loads from another site.
+
+**What was built**
+
+- `site-src/imagecheck.py` (standard library only): reads the width, height and EXIF flag from the file header of a PNG, JPEG or WebP, and refuses a missing file, a path outside `images/<project-id>/`, an unsupported type, a file over 200 KB, an image wider than 1600 px, a size in the data that differs from the file, an EXIF block, or empty alt text. `orphans()` lists files nobody references (a test fails on any).
+- `build.py` validates `images`, gives every project an `images` list (empty by default) and copies `images/` next to the pages when it builds into a folder other than the repository root. `site.json` is unchanged.
+- `themes/_shared/figure.html`: the `figure(image, root, caption, cls)` macro renders `<img>` with `width`, `height`, `alt`, `loading="lazy"`, `decoding="async"` and an optional caption.
+- Placement, one decision per theme: Bento shows the first image cropped inside the project tile; Dashboard shows the first as a thumbnail under the description (hidden at phone width with that column); Editorial shows all images with captions under the summary; Evidence wall pins the first as a photograph at the top of the card; Repo lists all images with captions under the projects table; Swiss shows all images in the project's right-hand column. A project with no images looks the same as before in every theme.
+- Tests in `tests/test_images.py` cover each rule with tiny synthetic files, and check that every `<img>` in every built page has alt text, a size and a local source that exists.
+
+**Still human:** the build cannot see inside the pixels. Whoever adds an image looks at it first for tokens, email addresses, phone numbers, names of people or employers, and internal addresses.

@@ -70,6 +70,21 @@ A list. **Order is display order, newest first.** Exactly one project has `featu
 | `features` | list of text | no | Short feature lines (no theme reads it today) |
 | `start`, `end` | `YYYY-MM` | validated if present | Dashboard timeline bar |
 | `related` | list of project ids | validated: must be other projects | Evidence wall draws a string between related projects |
+| `images` | list of image objects | validated (see below) | Screenshots or diagrams. Optional; a project without images looks the same as before |
+
+### Images
+
+Each entry of `images` is `{src, alt, caption, width, height}`. The files live in `images/<project-id>/` at the repository root. The build checks every rule below and stops with a message when one fails.
+
+| Field | Rule |
+|---|---|
+| `src` | `images/<project-id>/<file>`, the project's own folder; `webp`, `jpg`, `png` or `svg`; the file must exist and nothing else may be in `images/` |
+| `alt` | required, describes what the image shows |
+| `caption` | optional one line |
+| `width`, `height` | required whole numbers; must equal the real size of the file (not checked for an SVG) |
+| file | at most 200 KB and 1600 px wide; no EXIF block; an SVG may contain no script and load nothing from another site |
+
+Which images a theme shows: Editorial, Repo and Swiss show all of them; Bento, Dashboard and Evidence wall show the first only. The order in the list matters. A person must look at each image for private details first: the build cannot read pixels. See [UPDATING.md](UPDATING.md) for the steps.
 
 ### Minimal new project
 

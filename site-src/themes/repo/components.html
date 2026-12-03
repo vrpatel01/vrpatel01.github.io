@@ -1,3 +1,4 @@
+{% from "figure.html" import figure %}
 {# Repo components. These fill the README body; layout.html owns the header, file tree and sidebar. #}
 {% macro hero(profile) %}
 <h1>{{ profile.name }}</h1>
@@ -21,6 +22,9 @@
     {% endfor %}
   </tbody>
 </table>
+{% for p in items if p.images %}
+<div class="shots"><h3>{{ p.title }}</h3>{% for i in p.images %}{{ figure(i, root) }}{% endfor %}</div>
+{% endfor %}
 {% endmacro %}
 
 {% macro history(items) %}

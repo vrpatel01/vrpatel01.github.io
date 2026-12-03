@@ -60,6 +60,7 @@ Details that matter:
 
 - **Validation first, writing second.** If anything fails, the build prints every error and writes nothing. Rules are in [DATA-REFERENCE.md](DATA-REFERENCE.md) and `validate_data` / `validate_theme`.
 - **Output folder.** `site.json` sets `output_dir`. In this repo it is `..` (the repo root). The build then removes only what it generates (`index.html`, `.nojekyll`, one folder per theme id) and never anything else. A theme id that matches a site folder (`pdf`, `inbox-tracker`, `images`, `docs`...) is refused (`RESERVED_IDS`). If `output_dir` is the local `dist/` folder, that folder is wiped and recreated.
+- **Images.** `images/<project-id>/` at the repo root holds project images. When the build writes into the repo root they are already in place; when it writes elsewhere (a temporary `dist/`) the build copies the folder. `imagecheck.py` validates them.
 - **Passthrough.** `inbox-tracker/` and `pdf/` are copied from `passthrough_from`. In this repo that is the repo root itself, so the build skips the copy; they are never touched. Tests check `inbox-tracker/` is byte-identical.
 - **Same renderer for every page.** Theme pages are rendered with `is_index = false` (links back to the site use `../`). The landing page renders the **fallback theme** with `is_index = true` and gets the random-landing script in its `<head>`.
 - **Line endings.** Pages are written with LF on every platform so builds are identical on Windows and Linux.
@@ -171,7 +172,7 @@ Renders every theme with the data wrapped so each field read is recorded, and wr
 - **Browser storage.** `sessionStorage["vp-theme"]` (chosen theme, per session) and `localStorage["pt-mode-<theme>"]` (light or dark). No personal data.
 - **Escaping.** Jinja autoescape is on; data is never rendered as markup.
 - **Headers.** GitHub Pages does not let a site set its own HTTP headers, so there is no Content-Security-Policy.
-- **Private-looking screenshots.** The planned image support (ADR-002) adds a human review step for exactly this reason.
+- **Private-looking screenshots.** Image support (ADR-002) refuses unsafe files (EXIF metadata, SVG with script) but cannot read pixels, so a person reviews each image for private details before it is committed.
 
 ## 8. Publishing and hosting
 
@@ -179,7 +180,7 @@ GitHub Pages serves the `main` branch from the repo root. **Pushing `main` publi
 
 ## 9. Known limits
 
-- **No images yet** (ADR-002 is proposed).
+- **Images:** only Resume Workshop has any so far. Each theme places them differently (see [THEMES.md](THEMES.md)); Dashboard hides its thumbnail at phone width. One image serves both colour modes; the build does not resize.
 - **Dashboard timeline** covers 2020 to 2026 on a fixed scale. A later date needs the range extended in `themes/dashboard/components.html`.
 - **Bento** uses fixed tile areas named after projects; five projects have areas (the fifth, `resume-workshop`, is two tiles wide); a sixth would land on a row of its own.
 - **Evidence wall** hides its strings below 1000 px wide (cards stack instead).

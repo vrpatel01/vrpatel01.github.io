@@ -91,3 +91,7 @@ footer{padding:1.5rem 0 2.5rem;font-size:.85rem;color:var(--muted);display:flex;
 
 .rows.adr li{grid-template-columns:5rem 1fr}
 @media (max-width:640px){.rows.adr li{grid-template-columns:1fr}}
+.figs{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.figs .fig{margin:0;flex:1 1 14rem;max-width:26rem}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.fig figcaption{font-size:.82rem;line-height:1.4;color:var(--muted);margin-top:.4rem}

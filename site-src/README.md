@@ -52,6 +52,8 @@ repo root/
 | `credentials.json` | courses and certificates |
 | `site.json` | base URL, fallback theme, session key, passthrough folders, **banned strings** |
 
+Project images are separate files in `images/<project-id>/` at the repository root, listed in `projects.json` (`images`). See `docs/DATA-REFERENCE.md`.
+
 Rules the build and tests enforce: every fact has a date and a source and is under 120 days old; exactly one featured project; summaries stay short; phone, address and employer name never reach the output.
 
 A link with a null URL is left out of every page and counted in the build output, so no theme can show a dead link.

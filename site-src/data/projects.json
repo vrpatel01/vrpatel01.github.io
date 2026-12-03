@@ -90,6 +90,22 @@
       "pdfplumber",
       "Playwright"
     ],
+    "images": [
+      {
+        "src": "images/resume-workshop/draft-editor.webp",
+        "alt": "The draft editor: an editable resume on the left and the rendered PDF on the right, shown with fictional demo data.",
+        "caption": "Draft editor, with the real PDF beside it (demo data).",
+        "width": 1360,
+        "height": 900
+      },
+      {
+        "src": "images/resume-workshop/review-wording.webp",
+        "alt": "The review screen: one achievement with several wordings to choose from and the evidence behind each, shown with fictional demo data.",
+        "caption": "Review wording, one achievement at a time (demo data).",
+        "width": 1360,
+        "height": 900
+      }
+    ],
     "links": [
       {
         "label": "Repository",

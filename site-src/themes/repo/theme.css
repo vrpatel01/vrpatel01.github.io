@@ -65,3 +65,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .side ul.l li{padding:.2rem 0;display:flex;gap:.5rem;color:var(--muted)}
 .side ul.l b{color:var(--ink);font-weight:500;min-width:4.6rem}
 footer{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 3rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.shots h3{font-size:1rem;margin:1.6rem 0 0;color:var(--strong)}
+.shots .fig{margin:.8rem 0 0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.shots figcaption{font-size:.85rem;color:var(--muted);margin-top:.4rem}

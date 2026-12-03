@@ -87,6 +87,8 @@ ul.plain{list-style:none;margin:0;padding:0}
 .kv{display:grid;grid-template-columns:7rem 1fr;gap:.45rem .8rem;font-size:.9rem;margin:0}
 .kv dt{color:var(--muted);font:.72rem "JetBrains Mono",monospace;padding-top:.15rem}.kv dd{margin:0;color:var(--strong)}
 footer{padding:1.2rem clamp(.8rem,2vw,1.4rem) 2rem;font:.72rem "JetBrains Mono",monospace;color:var(--muted);text-align:center}
+.shot{margin:.6rem 0 0}
+.shot img{display:block;width:100%;max-width:18rem;height:auto;border:1px solid var(--line);border-radius:3px}
 
 .vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
 .vp-controls [hidden]{display:none!important}
@@ -148,7 +150,8 @@ shuffle.addEventListener('click',function(){var o=IDS.filter(function(x){return 
     <thead><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col" class="hide-s">What it does</th></tr></thead>
     <tbody>
       <tr><td class="n">DAKA</td><td><span class="pill ok">active</span></td><td class="hide-s">A job-search assistant that finds roles, tracks referrers and prepares an honest answer sheet, then stops at Submit.</td></tr>
-      <tr><td class="n"><a href="https://github.com/vrpatel01/resume-workshop">Resume Workshop</a></td><td><span class="pill ok">active</span></td><td class="hide-s">Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.</td></tr>
+      <tr><td class="n"><a href="https://github.com/vrpatel01/resume-workshop">Resume Workshop</a></td><td><span class="pill ok">active</span></td><td class="hide-s">Local tool that builds resume PDFs from one master source and flags any claim the source does not back up. Personal data stays out of the public repo.<figure class="fig shot"><img src="../images/resume-workshop/draft-editor.webp" alt="The draft editor: an editable resume on the left and the rendered PDF on the right, shown with fictional demo data." width="1360" height="900" loading="lazy" decoding="async"></figure>
+</td></tr>
       <tr><td class="n"><a href="https://github.com/vrpatel01/homelab">Kubernetes homelab</a></td><td><span class="pill wip">in progress</span></td><td class="hide-s">3-node k3d on WSL2 with Traefik, Prometheus, Grafana and an alert rule. Argo CD GitOps is next.</td></tr>
       <tr><td class="n"><a href="../inbox-tracker/privacy.html">Inbox Tracker</a></td><td><span class="pill ok">active</span></td><td class="hide-s">Read-only Gmail tracker for bills, subscriptions and application updates. Cannot send, label or delete; data stays on my machine.</td></tr>
       <tr><td class="n">Portala</td><td><span class="pill wip">in progress</span></td><td class="hide-s">Zero-trust platform on a local cluster, built to practise network policy, identity and observability end to end.</td></tr>

@@ -1,3 +1,4 @@
+{% from "figure.html" import figure %}
 {# Bento components. Every component renders one or more grid tiles. #}
 {% macro hero(profile) %}
 {% set tw = profile.tagline.split(' ') %}
@@ -43,7 +44,7 @@
 
 {% macro projects(items) %}
 {% for p in items %}
-<{{ 'a' if p.links else 'div' }} class="tile p-{{ p.id }}"{% if p.links %} href="{{ p.links[0].url | href }}"{% endif %}><p class="k"><span>{{ p.kind }}</span>{% if p.links %}<span class="go">↗</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="status">{{ p.status | status | lower }}</span></{{ 'a' if p.links else 'div' }}>
+<{{ 'a' if p.links else 'div' }} class="tile p-{{ p.id }}"{% if p.links %} href="{{ p.links[0].url | href }}"{% endif %}><p class="k"><span>{{ p.kind }}</span>{% if p.links %}<span class="go">↗</span>{% endif %}</p><h3>{{ p.title }}</h3><p>{{ p.summary }}</p>{% if p.images %}{{ figure(p.images[0], root, false, "shot") }}{% endif %}<span class="status">{{ p.status | status | lower }}</span></{{ 'a' if p.links else 'div' }}>
 {% endfor %}
 {% endmacro %}
 

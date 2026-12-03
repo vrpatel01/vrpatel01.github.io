@@ -83,3 +83,5 @@ footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetB
   .grid{grid-template-columns:1fr;grid-template-areas:"intro" "daka" "stats" "lab" "mail" "port" "rw" "early" "research" "cred" "now" "principle" "contact"}
   .grid{grid-auto-rows:auto}
 }
+.tile .shot{margin:.9rem 0 0}
+.tile .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:12rem;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:10px}

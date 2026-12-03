@@ -56,7 +56,7 @@ One set of content renders in six themes. A visitor lands on a random theme. So 
 1. Add an object to `data/projects.json`. Copy an existing non-featured project and change every field. Required: `id` (lowercase, hyphens, unique), `title`, `status`, `kind` (one or two words, e.g. "Tool", "Platform"), `year`, `summary`, `body` (list of paragraphs), `tags`, `links`, `featured: false`.
 2. Order in the file is the order on the page. Newest first.
 3. Exactly one project is `featured: true` (it has the long `case_study`). Do not add a second.
-4. Optional: `start` / `end` as `YYYY-MM` (Dashboard timeline), `related: ["other-project-id"]` (a string on the Evidence wall).
+4. Optional: `start` / `end` as `YYYY-MM` (Dashboard timeline), `related: ["other-project-id"]` (a string on the Evidence wall), `images` (see "Add an image to a project").
 5. Layout limits (tested with a fifth project): all six themes render it without overflow. Bento is built on fixed tile areas named after project ids (the four existing ones plus `resume-workshop`), so any other new project drops onto a row of its own and leaves empty space beside it, and needs its own area in `themes/bento/theme.css`; Evidence wall adds one more pinned card. Check the pages at 390 and 1440 px and tell the owner what you see. More than six projects: ask first.
 6. Add its numbers to `data/facts.json` only if a theme should show them. Facts are shown for the featured project and a few named ones; check where `facts` is used before assuming a new fact appears.
 
@@ -76,13 +76,16 @@ Edit only that theme's `theme.css`, `layout.html` or `components.html`. Rules:
 ### Add a theme
 `python site-src/build.py new-theme <name>`. It starts out of rotation. Rebuild designs from a description in your own markup; copy another site's code or assets only if the licence allows it, and record it in `theme.json` (`inspiration`, `license`). Switch it on with `"in_rotation": true` only after all checks pass. Record the decision in a new ADR under `docs/adr/`.
 
-### Images (planned, NOT built yet)
-The design is proposed in [adr/ADR-002-images.md](adr/ADR-002-images.md). Do not paste `<img>` tags into a theme or put image files in the repo ad hoc. The agreed approach, to be built first as its own change:
-- Files in `images/<project-id>/`, web formats only (webp, jpg, png, svg), at most 1600 px wide and about 200 KB each, no EXIF data.
-- In `data/projects.json`: `"images": [{"src": "images/daka/portal.webp", "alt": "...", "caption": "...", "width": 1600, "height": 900}]`. `alt` is required.
-- A shared `figure` macro in `themes/_shared/` renders them with `loading="lazy"` and width/height set. Each theme decides where to show them, and every theme must still look right with zero images.
-- The build and tests will check that files exist, `alt` is present, sizes are within budget, and that no screenshot shows private data (tokens, email addresses, phone numbers, employer names).
-Until that exists, tell the owner it is not built and stop.
+### Add an image to a project
+Images are built ([adr/ADR-002-images.md](adr/ADR-002-images.md)). Do not paste `<img>` tags into a theme and do not put files anywhere except `images/<project-id>/`.
+1. Prepare the final file yourself: `webp`, `jpg`, `png` or `svg`, at most 1600 px wide and 200 KB, no EXIF data. One file serves both colour modes. The build does not resize or convert.
+2. **Look at it first.** The build cannot see pixels. Check for tokens, email addresses, phone numbers, names of people or employers, internal addresses and anything else private. Prefer images made from fictional demo data.
+3. Save it as `images/<project-id>/<name>.<ext>` (lowercase letters, digits, hyphens) and list it on the project in `data/projects.json`:
+   `"images": [{"src": "images/<project-id>/<name>.webp", "alt": "What it shows", "caption": "Optional line", "width": 1360, "height": 900}]`
+   `alt` is required. `width` and `height` must equal the real file size. Order matters: some themes show only the first image.
+4. Rebuild and run the checks (section 4). The build refuses a bad file and lists why; a test fails on any file under `images/` that no project lists.
+5. Inspect every theme at 390 and 1440 px, in both colour modes. Dashboard hides the image at phone width by design.
+6. Commit the image, the data and the rebuilt pages together.
 
 ## 4. Verify before you finish
 

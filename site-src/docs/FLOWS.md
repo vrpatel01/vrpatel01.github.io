@@ -2,7 +2,7 @@
 
 Every recurring process, step by step. For the reasons behind them see [ARCHITECTURE.md](ARCHITECTURE.md); for commands and fixes see [OPERATIONS.md](OPERATIONS.md). Paths are from the repository root.
 
-Contents: 1 Visitor, 2 Edit content, 3 Add a project, 4 Refresh the numbers, 5 Add or adapt a theme, 6 Publish and verify, 7 Roll back, 8 Add images (planned), 9 When the build refuses.
+Contents: 1 Visitor, 2 Edit content, 3 Add a project, 4 Refresh the numbers, 5 Add or adapt a theme, 6 Publish and verify, 7 Roll back, 8 Add images, 9 When the build refuses.
 
 ## 1. A visitor opens the site
 
@@ -119,9 +119,15 @@ If a published change is wrong:
 
 Never force-push and never rewrite history; a revert is safe and keeps the record. If the site is down or badly broken and the cause is unclear, revert the latest commit first and investigate afterwards.
 
-## 8. Add images (planned, not built)
+## 8. Add images
 
-The design is in [adr/ADR-002-images.md](adr/ADR-002-images.md) (status: Proposed). Until it is built, nobody adds images to the repo. When it exists the flow will be: prepare the image (size, format, no private data, alt text) → place it in `images/<project-id>/` → reference it in `projects.json` → build (the build checks the file, the size budget and the alt text) → owner reviews the image for private content → flow 2 from the look step.
+The design and decisions are in [adr/ADR-002-images.md](adr/ADR-002-images.md). Steps:
+
+1. Prepare the final file (web format, at most 1600 px wide and 200 KB, no EXIF data) from fictional or already-public material.
+2. **Look at the image.** The build cannot detect a token, an email address, a phone number or a name in pixels. A person reviews it before it is committed.
+3. Save it as `images/<project-id>/<name>.<ext>` and add it to the project's `images` list with `alt`, `width` and `height`; `caption` is optional ([DATA-REFERENCE.md](DATA-REFERENCE.md)).
+4. Build and test. The build checks the file, size, dimensions, EXIF and alt text; the tests check that no image is unlisted and that every `<img>` on every page has alt text, a size and a local source.
+5. Look at all six themes at 390 and 1440 px in both colour modes, then continue with flow 6.
 
 ## 9. When the build refuses
 
@@ -135,6 +141,10 @@ The design is in [adr/ADR-002-images.md](adr/ADR-002-images.md) (status: Propose
 | `note X: project ... is not a project id` | Decision note points nowhere | Use an existing project id |
 | `related ... is not another project id` | `related` names a missing project or itself | Fix the id |
 | `start/end must be YYYY-MM` | Wrong date format on a project, history entry or credential | Use `2022-06` style |
+| `project X: image N: ... does not exist` / `src must look like images/X/...` | The file is missing, misspelt or in the wrong folder | Put it at `images/<project-id>/<file>` and fix `src` |
+| `project X: image N: alt missing` | Alt text is required | Describe what the image shows |
+| `... width says A but the file is B` | The size in the data differs from the file | Copy the real size |
+| `... over the 200 KB budget` / `wider than 1600` / `carries an EXIF block` | The file breaks the image budget | Re-export it smaller, and strip metadata |
 | `theme X: components.html is missing macro Y()` | A required macro was removed or renamed | Restore it |
 | `theme id 'X' is reserved` | A theme named like a site folder | Choose another name |
 | `fallback_theme ... must exist and be in rotation` | The fallback theme is missing or switched off | Fix `site.json` or the theme |
