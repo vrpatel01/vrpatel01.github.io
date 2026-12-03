@@ -72,6 +72,9 @@ footer{max-width:84rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem) 2.5rem;color
 .more{margin-top:.7rem;background:none;border:1px solid #26231d;border-radius:99px;padding:.12rem .7rem;font:500 .72rem "JetBrains Mono",monospace;color:#26231d;cursor:pointer}
 .more:hover{background:#26231d;color:#fffdf5}
 dialog.pd{--dlg-bg:#fffdf5;--dlg-ink:#26231d;--dlg-strong:#26231d;--dlg-muted:#4a443a;--dlg-line:#b9b1a1;--dlg-accent:#d3281b;--dlg-accent-ink:#ffffff;--dlg-radius:2px}
+.wall{grid-auto-flow:dense}
+.c-proj:has(.polaroid){grid-row:span 2}
+@media (max-width:1000px){.c-proj:has(.polaroid){grid-row:auto}}
 
 .vp-controls{display:flex;align-items:center;gap:.45rem;margin-inline-start:auto}
 .vp-controls [hidden]{display:none!important}

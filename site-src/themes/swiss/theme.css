@@ -73,3 +73,4 @@ footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;paddin
 .proj:hover .more{border-color:var(--hover-ink)}
 dialog.pd{--dlg-radius:0;--dlg-border:2px}
 dialog.pd .pd-k,dialog.pd .pd-tags li,dialog.pd .pd-link{font-family:"Space Mono",monospace}
+.proj>.figs{grid-column:1/-1;max-width:68rem;margin:0;padding:0 clamp(1rem,3vw,2rem) 1.6rem}

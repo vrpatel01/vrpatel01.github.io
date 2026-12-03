@@ -68,7 +68,7 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 ### swiss
 - Numbered sections 01 Work, 02 Before, 03 Notes, 04 Credentials. First and last name as huge type. Rows invert colours on hover.
 - Credentials were added to this theme when it was built from data; the original prototype had none.
-- Images: all of a project's images, with captions, in a row under its tags (the right-hand column).
+- Images: all of a project's images, with captions, in a row of their own under the title and text (spanning both columns, at most 68 rem wide), so the left column is not left empty.
 
 ### dashboard
 - Panels in a 12-column grid. **Stat panels show the facts whose ids are `tests`, `adrs`, `readers`, `nodes`** (set in `layout.html`). A new fact needs a layout change to appear here.
@@ -79,13 +79,13 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 ### repo
 - Header with a repository-style path, tabs, a file-tree table, the README body (Projects, Decisions, History, Credentials, Contact) and an About sidebar. No GitHub logo or branding.
 - The file tree is an index of page sections. Its rows link to real anchors, not commits or file modification dates.
-- Images: every image of a project, with captions, under the projects table, like images in a README.
+- Images: every image of a project, with captions, under the projects table, like images in a README. On a phone the projects table stacks into one card per project, and a project name stays on one line when there is room.
 
 ### evidence-wall
 - A pinboard. Cards have ids `c-<project id>` and `c-ADR-xxx`. Red strings are drawn by an inline script from `data-links`: each decision note links to its `project`, and a project links to its `related` projects.
 - The script (in `layout.html`, `{% block scripts %}`) redraws on resize and font load. **Below 1000 px wide the strings are hidden** and the cards stack.
 - Strings run from the bottom of the upper card to the pin of the lower card so they do not cross text.
-- Images: the first image is pinned as a white-bordered photograph at the top of the project card.
+- Images: the first image is pinned as a white-bordered photograph at the top of the project card. A card with a photograph spans two rows (one on a tablet or phone) and the wall packs densely, so its neighbours fill the space beside it.
 
 ## 3. Adding a new theme
 
