@@ -41,8 +41,9 @@ a{color:inherit;text-decoration:none}
    "intro intro daka daka"
    "intro intro daka daka"
    "stats lab mail port"
-   "early early research cred"
-   "now principle contact contact";}
+   "rw rw early early"
+   "research cred now principle"
+   "contact contact contact contact";}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .2s,transform .2s}
 a.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
 .k{font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;display:flex;justify-content:space-between;gap:.5rem}
@@ -71,7 +72,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin
 .stats{grid-area:stats;justify-content:space-between}
 .big{font:700 3.6rem/1 "Bricolage Grotesque",sans-serif;color:var(--strong);letter-spacing:-.04em}
 .big small{font-size:1.6rem;color:var(--accent-text);margin-left:.1rem}
-.p-homelab{grid-area:lab}.p-inbox-tracker{grid-area:mail}.p-portala{grid-area:port}
+.p-homelab{grid-area:lab}.p-inbox-tracker{grid-area:mail}.p-portala{grid-area:port}.p-resume-workshop{grid-area:rw}
 .status{display:inline-flex;align-items:center;gap:.4rem;font:500 .7rem "JetBrains Mono",monospace;color:var(--muted);margin-top:auto;padding-top:.9rem}
 .status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent)}
 .tile h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.15}
@@ -93,10 +94,10 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--strong);margin
 .btn.p:hover{filter:brightness(1.07)}
 footer{max-width:84rem;margin:.75rem auto 0;color:var(--muted);font:.75rem "JetBrains Mono",monospace;padding:.5rem .25rem}
 @media (max-width:1000px){
-  .grid{grid-template-columns:repeat(2,1fr);grid-template-areas:"intro intro" "daka daka" "stats lab" "mail port" "early early" "research cred" "now principle" "contact contact"}
+  .grid{grid-template-columns:repeat(2,1fr);grid-template-areas:"intro intro" "daka daka" "stats lab" "mail port" "rw rw" "early early" "research cred" "now principle" "contact contact"}
 }
 @media (max-width:560px){
-  .grid{grid-template-columns:1fr;grid-template-areas:"intro" "daka" "stats" "lab" "mail" "port" "early" "research" "cred" "now" "principle" "contact"}
+  .grid{grid-template-columns:1fr;grid-template-areas:"intro" "daka" "stats" "lab" "mail" "port" "rw" "early" "research" "cred" "now" "principle" "contact"}
   .grid{grid-auto-rows:auto}
 }
 

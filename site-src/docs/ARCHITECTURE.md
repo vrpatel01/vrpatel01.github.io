@@ -181,7 +181,7 @@ GitHub Pages serves the `main` branch from the repo root. **Pushing `main` publi
 
 - **No images yet** (ADR-002 is proposed).
 - **Dashboard timeline** covers 2020 to 2026 on a fixed scale. A later date needs the range extended in `themes/dashboard/components.html`.
-- **Bento** uses fixed tile areas named after projects; a fifth project lands on a row of its own.
+- **Bento** uses fixed tile areas named after projects; five projects have areas (the fifth, `resume-workshop`, is two tiles wide); a sixth would land on a row of its own.
 - **Evidence wall** hides its strings below 1000 px wide (cards stack instead).
 - **Fonts need a network connection**; offline pages fall back to system fonts.
 - **No analytics**, so nothing here claims any theme performs better than another.

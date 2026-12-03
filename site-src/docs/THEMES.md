@@ -58,7 +58,7 @@ Everything else (palette, type, structure, motion) is free. Include `{% include 
 - Buttons come from the first two links of the featured project; with no links there are none.
 
 ### bento
-- A CSS grid with **named areas**: `intro`, `daka`, `stats`, `lab`, `mail`, `port`, `early`, `research`, `cred`, `now`, `principle`, `contact`. Project tiles take their area from the project id (`p-homelab`, `p-inbox-tracker`, `p-portala`). A project with a different id is placed automatically on a new row.
+- A CSS grid with **named areas**: `intro`, `daka`, `stats`, `lab`, `mail`, `port`, `rw`, `early`, `research`, `cred`, `now`, `principle`, `contact`. Project tiles take their area from the project id (`p-homelab`, `p-inbox-tracker`, `p-portala`, `p-resume-workshop`). A project with a different id is placed automatically on a new row.
 - The featured tile carries a hand-drawn flow diagram (Find, Reach, Prepare, you decide, Send/Submit). It is a design asset inside the theme, not data.
 - The big number tile uses the first fact of the featured project. The research tile appears for any history entry that has `research_note`.
 - Tiles become links only when the project has a link; otherwise they are plain boxes.
