@@ -1,0 +1,6 @@
+{# A project image. Themes import this and decide where to place it; every theme must still look right with no images.
+   Usage: {% from "figure.html" import figure %}  ...  {{ figure(image, root) }}  (root is the page's path prefix)
+   Size comes from the data (width and height), so the page does not jump while the file loads. #}
+{% macro figure(image, root, caption=true, cls="") %}
+<figure class="fig{{ ' ' ~ cls if cls }}"><img src="{{ root }}{{ image.src }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" decoding="async">{% if caption and image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}</figure>
+{% endmacro %}

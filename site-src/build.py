@@ -24,11 +24,14 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, pass_context
 
+import imagecheck
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 THEMES = ROOT / "themes"
 SHARED = THEMES / "_shared"
 DIST = ROOT / "dist"
+IMAGES = ROOT.parent / "images"  # project images live at the repository root (ADR-002)
 
 RESERVED_IDS = {"inbox-tracker", "pdf", "site-src", "assets", "images", "docs", "dist", "tests", "themes", "data", "scripts"}
 REQUIRED_MACROS = ["hero", "featured", "projects", "history", "notes", "credentials", "contact"]
@@ -92,7 +95,8 @@ def context(data: dict, themes: list[dict], theme: dict, is_index: bool) -> dict
         .replace("__KEY__", json.dumps(data["site"]["session_key"]))
     )
     # Links without a URL are dropped from what themes see, so no theme can render a dead link.
-    projects = [{**p, "links": [l for l in p["links"] if l["url"]]} for p in projects]
+    # Every project also gets an `images` list (possibly empty), so a theme can always read p.images.
+    projects = [{**p, "links": [l for l in p["links"] if l["url"]], "images": p.get("images", [])} for p in projects]
     return {
         "profile": data["profile"],
         "site": data["site"],
@@ -119,8 +123,9 @@ def render(data: dict, themes: list[dict], theme: dict, is_index: bool) -> str:
     return env.get_template("layout.html").render(**context(data, themes, theme, is_index))
 
 
-def validate_data(data: dict) -> list[str]:
+def validate_data(data: dict, images_dir: Path | None = None) -> list[str]:
     errs = []
+    images_dir = IMAGES if images_dir is None else images_dir
     prof = data["profile"]
     for k in ("name", "role", "lead", "headline_lead", "headline_em", "links", "focus", "about"):
         if k not in prof:
@@ -137,6 +142,7 @@ def validate_data(data: dict) -> list[str]:
         if p.get("id") in ids:
             errs.append(f"duplicate project id {p.get('id')}")
         ids.add(p.get("id"))
+        errs += imagecheck.check_project_images(p, images_dir)
     if sum(1 for p in data["projects"] if p.get("featured")) != 1:
         errs.append("exactly one project must be featured")
     for p in data["projects"]:
@@ -204,6 +210,12 @@ def passthrough(site: dict, out: Path) -> list[str]:
     return notes
 
 
+def copy_images(out: Path) -> None:
+    """Put images/ next to the pages. Building into the repository root needs no copy: the folder is already there."""
+    if IMAGES.is_dir() and (out / "images").resolve() != IMAGES.resolve():
+        shutil.copytree(IMAGES, out / "images", dirs_exist_ok=True)
+
+
 def build(out: Path | None = None) -> dict:
     data = load_data()
     if out is None:
@@ -236,6 +248,7 @@ def build(out: Path | None = None) -> dict:
         (d / "index.html").write_text(render(data, themes, t, False), encoding="utf-8", newline="\n")
     (out / "index.html").write_text(render(data, themes, by_id[fallback], True), encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    copy_images(out)
     notes = passthrough(data["site"], out)
     todo = sum(1 for p in data["projects"] for l in p["links"] if not l["url"])
     return {"themes": [t["id"] for t in themes], "rotation": [t["id"] for t in themes if t["in_rotation"]],
